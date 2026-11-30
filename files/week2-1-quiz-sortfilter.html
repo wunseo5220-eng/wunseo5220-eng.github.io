@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>컴활 2급 필기 | 정렬 및 필터 기출 복원 7문항 퀴즈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Non-Latin font ordering: Noto Sans KR first, Public Sans fallback */
+      --font-headline: 'Noto Sans KR', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans KR', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans KR', 'Public Sans', sans-serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* 3. Shared semantic, scale, spacing & motion tokens */
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --positive-container: #e6f3ec;
+      --on-positive-container: #004e2a;
+      --error-container: #fbedea;
+      --on-error-container: #941f0c;
+      --warning: #8a4b00;
+      --warning-container: #fdf4e7;
+      --focus: var(--focus-yellow);
+
+      /* Focused Tool type scale */
+      --display-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index header (Handbook Treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .index-header__meta {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero / Title block - flush left */
+    .quiz-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-lg);
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      line-height: 1.3;
+    }
+
+    .status-tag--retry {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-left: 4px solid var(--warning);
+    }
+
+    .status-tag--pass {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .status-tag--fail {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Key figures / live status row */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .metric-inset__label {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .metric-inset__value {
+      display: block;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+      margin-top: var(--space-xs);
+    }
+
+    .metric-inset__sub {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Main workspace asymmetric 2-col layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Question navigator strip */
+    .q-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .q-nav-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .q-nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .q-step-btn {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 var(--space-sm);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .q-step-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+
+    .q-step-btn.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .q-step-btn.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .q-step-btn.is-correct.is-current {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .q-step-btn.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .q-step-btn.is-wrong.is-current {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Active Question Section */
+    .question-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .question-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .question-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .question-stem {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .question-example-box {
+      width: 100%;
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--on-surface);
+      padding: var(--space-md);
+      font-size: var(--body-size);
+    }
+
+    .question-example-box__title {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Hint control & callout (Handbook Treatment 2) */
+    .hint-area {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .inset {
+      width: 100%;
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .inset__body {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* 4-choice options */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-btn__main {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+
+    .choice-btn__num {
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .choice-btn__badge {
+      flex-shrink: 0;
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .choice-btn.is-correct-choice {
+      border-color: var(--positive);
+      background: var(--positive-container);
+      box-shadow: inset 6px 0 0 var(--positive);
+    }
+
+    .choice-btn.is-correct-choice .choice-btn__num {
+      color: var(--on-positive-container);
+    }
+
+    .choice-btn.is-correct-choice .choice-btn__badge {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .choice-btn.is-wrong-choice {
+      border-color: var(--error);
+      background: var(--error-container);
+      box-shadow: inset 6px 0 0 var(--error);
+    }
+
+    .choice-btn.is-wrong-choice .choice-btn__num {
+      color: var(--on-error-container);
+    }
+
+    .choice-btn.is-wrong-choice .choice-btn__badge {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .choice-btn.is-dimmed {
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    .choice-btn.is-dimmed .choice-btn__num {
+      color: var(--on-surface-variant);
+    }
+
+    /* Immediate feedback & detailed explanation panel */
+    .feedback-panel {
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: 6px solid var(--tertiary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .feedback-panel--correct {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    .feedback-panel--wrong {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .feedback-verdict {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .feedback-verdict--correct { color: var(--on-positive-container); }
+    .feedback-verdict--wrong { color: var(--on-error-container); }
+
+    .feedback-body {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+      background: var(--background);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .feedback-takeaway {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      padding-top: var(--space-xs);
+    }
+
+    /* Grounded action buttons (Handbook Treatment 3) */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Handbook Treatment 4: Loud Yellow Focus */
+    .button:focus-visible,
+    .choice-btn:focus-visible,
+    .q-step-btn:focus-visible,
+    details summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Side study reference panel */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+    }
+
+    .side-section-title {
+      margin: 0 0 var(--space-sm) 0;
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+    }
+
+    .ref-table th,
+    .ref-table td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .ref-table th {
+      font-weight: 700;
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+    }
+
+    .ref-table td.num-col {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      width: 2.2rem;
+      color: var(--primary);
+    }
+
+    .rule-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: var(--label-size);
+    }
+
+    .rule-list li {
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+
+    /* Summary View */
+    .summary-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .summary-banner {
+      border-left: 6px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .summary-banner--perfect {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    .summary-banner--needs-retry {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+    }
+
+    .summary-score-line {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .review-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .review-item__header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .review-item__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+
+    .review-item__detail {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .review-item__explain {
+      margin: 0;
+      font-size: var(--label-size);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 4px solid var(--tertiary);
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .is-hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .metrics-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .button {
+        width: 100%;
+      }
+      .action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Handbook Treatment 1: Heavy top index rule -->
+    <header class="index-header" role="banner">
+      <span>컴활 2급 필기 · 2과목 스프레드시트 일반</span>
+      <span class="index-header__meta" id="header-mode-label">전체 연습 모드 · 7문항</span>
+    </header>
+
+    <!-- Title & context -->
+    <section class="quiz-intro" aria-labelledby="quiz-title">
+      <div id="mode-badge" class="status-tag">2024~2025 기출 복원 핵심</div>
+      <h1 id="quiz-title">정렬 및 필터 기출 복원 7문항 퀴즈</h1>
+      <p class="lede">
+        정렬 기본 규칙, 오름차순 정렬 순서, 숨겨진 행·열 처리, 사용자 지정 목록 제약, 자동 필터 및 고급 필터 비교까지 시험에 반복 출제되는 7가지 핵심 포인트를 즉시 해설과 오답 재도전으로 점검합니다.
+      </p>
+    </section>
+
+    <!-- Live Status Metrics -->
+    <section class="metrics-strip" aria-label="풀이 현황 요약">
+      <div class="metric-inset">
+        <span class="metric-inset__label">현재 진행</span>
+        <span class="metric-inset__value" id="metric-progress">1 / 7문항</span>
+        <span class="metric-inset__sub" id="metric-answered-count">풀이 완료 0문항</span>
+      </div>
+      <div class="metric-inset">
+        <span class="metric-inset__label">현재 라운드 정답</span>
+        <span class="metric-inset__value" id="metric-correct">0문항</span>
+        <span class="metric-inset__sub" id="metric-accuracy">정답률 0% (합격 기준 60%)</span>
+      </div>
+      <div class="metric-inset">
+        <span class="metric-inset__label">오답 누적</span>
+        <span class="metric-inset__value" id="metric-wrong">0문항</span>
+        <span class="metric-inset__sub" id="metric-retry-hint">완료 후 틀린 문제만 재도전 가능</span>
+      </div>
+    </section>
+
+    <!-- Main 2-column Workspace -->
+    <div class="workspace-grid">
+      <main id="quiz-main">
+        <!-- Active Question View -->
+        <div id="active-quiz-view" class="question-stage">
+          <nav class="q-nav-panel" aria-label="문항 번호 이동">
+            <span class="q-nav-label" id="nav-strip-label">문항 이동 (현재 라운드)</span>
+            <div class="q-nav-list" id="q-nav-list"></div>
+          </nav>
+
+          <article aria-labelledby="question-stem-text">
+            <div class="question-head">
+              <div class="question-meta-row">
+                <span class="step-badge" id="q-step-badge">01</span>
+                <span class="status-tag" id="q-topic-tag">정렬 기본 규칙</span>
+                <span class="index-header__meta" id="q-year-tag">기출 복원</span>
+              </div>
+              <h2 class="question-stem" id="question-stem-text">문항을 불러오는 중입니다…</h2>
+            </div>
+
+            <div id="question-example-container" class="question-example-box is-hidden" aria-label="참고 데이터"></div>
+
+            <!-- Hint toggle & callout -->
+            <div class="hint-area" style="margin-top: var(--space-md);">
+              <button
+                type="button"
+                id="btn-toggle-hint"
+                class="button button--secondary"
+                aria-expanded="false"
+                aria-controls="hint-callout"
+                onclick="toggleHint()"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>
+                </svg>
+                <span id="hint-btn-label">힌트 보기</span>
+              </button>
+              <div id="hint-callout" class="inset is-hidden" role="region" aria-label="문항 힌트">
+                <p class="inset__title">핵심 힌트</p>
+                <p class="inset__body" id="hint-text"></p>
+              </div>
+            </div>
+
+            <!-- 4-Choice Options -->
+            <ul class="choices-list" id="choices-list" style="margin-top: var(--space-lg);" role="list"></ul>
+
+            <!-- Immediate Feedback & Detailed Explanation -->
+            <div id="feedback-panel" class="feedback-panel is-hidden" style="margin-top: var(--space-lg);" aria-live="polite">
+              <p class="feedback-verdict" id="feedback-verdict-text"></p>
+              <p class="feedback-body" id="feedback-explanation-text"></p>
+              <p class="feedback-takeaway" id="feedback-takeaway-text"></p>
+            </div>
+
+            <!-- Navigation Actions -->
+            <div class="action-row" style="margin-top: var(--space-lg);">
+              <button type="button" id="btn-next-question" class="button" onclick="goNextOrSummary()">
+                <span id="btn-next-label">다음 문항으로</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </button>
+              <button type="button" id="btn-prev-question" class="button button--secondary" onclick="goPrevQuestion()">
+                이전 문항
+              </button>
+              <button type="button" id="btn-reset-mid" class="button button--secondary" onclick="confirmResetQuiz(this)">
+                처음부터 다시 풀기
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Completion Summary & Retry View -->
+        <section id="summary-view" class="summary-stage is-hidden" aria-labelledby="summary-title">
+          <div id="summary-banner" class="summary-banner">
+            <span id="summary-status-tag" class="status-tag">라운드 완료</span>
+            <h2 id="summary-title" class="summary-score-line">7문항 중 0문항 정답</h2>
+            <p class="lede" id="summary-description"></p>
+            <div class="action-row" style="margin-top: var(--space-sm);">
+              <button type="button" id="btn-retry-wrong" class="button" onclick="startWrongRetry()">
+                틀린 문제만 다시 풀기
+              </button>
+              <button type="button" id="btn-restart-all" class="button button--secondary" onclick="restartFullQuiz()">
+                전체 7문항 처음부터 다시 풀기
+              </button>
+              <button type="button" id="btn-export-notes" class="button button--secondary" onclick="exportStudyNotes()">
+                오답·해설 요약 저장 (.txt)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="side-section-title">문항별 정답 및 해설 모아보기</h3>
+            <ul class="review-list" id="review-list"></ul>
+          </div>
+        </section>
+      </main>
+
+      <!-- Side Reference Panel -->
+      <aside class="side-panel" aria-label="정렬·필터 핵심 암기표">
+        <div>
+          <h2 class="side-section-title">오름차순 정렬 우선순위</h2>
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th scope="col">순위</th>
+                <th scope="col">데이터 형식</th>
+                <th scope="col">정렬 기준</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-col">1</td>
+                <td>숫자</td>
+                <td>작은 수 → 큰 수</td>
+              </tr>
+              <tr>
+                <td class="num-col">2</td>
+                <td>문자</td>
+                <td>특수문자 → 영문(소→대) → 한글(ㄱ→ㅎ)</td>
+              </tr>
+              <tr>
+                <td class="num-col">3</td>
+                <td>논리값</td>
+                <td>FALSE → TRUE</td>
+              </tr>
+              <tr>
+                <td class="num-col">4</td>
+                <td>오류값</td>
+                <td>오류값이 발견된 순</td>
+              </tr>
+              <tr>
+                <td class="num-col">5</td>
+                <td>빈 셀</td>
+                <td>오름·내림차순 모두 <strong>항상 마지막</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h2 class="side-section-title">시험장 1초 함정 체크</h2>
+          <ul class="rule-list">
+            <li><strong>병합된 셀 포함 시:</strong> 정렬 불가 (셀 크기 동일 필요)</li>
+            <li><strong>숨겨진 행·열:</strong> 원칙적으로 정렬에서 제외됨</li>
+            <li><strong>사용자 지정 목록:</strong> 정렬 기준이 ‘값’일 때만 사용 가능</li>
+            <li><strong>자동 필터:</strong> 필드명 필수, 다른 열 조건은 AND, 불일치 행은 숨김</li>
+            <li><strong>고급 필터:</strong> 다른 행 입력 시 OR 조건, 별도 위치 복사 가능</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="footer-note">
+      출처: 제공된 컴활 2급 필기 요약노트(2과목 스프레드시트 일반), 핵심 요약집(121 정렬·122 오름차순 정렬 순서·123~124 자동 필터), 기출 복원 학습 자료를 바탕으로 재구성한 자가점검 퀴즈입니다.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: `정렬 기본 규칙`,
+        yearTag: `기출 복원 01`,
+        stem: `Excel에서 데이터 목록을 정렬(Sort)할 때 적용되는 기본 규칙으로 옳지 않은 것은?`,
+        example: ``,
+        hint: `정렬하려는 범위 안에 셀 크기가 서로 다른 칸이 섞여 있다면 Excel이 행·열 단위로 데이터를 재배열할 수 있을까요?`,
+        choices: [
+          `셀의 값뿐만 아니라 셀 색, 글꼴 색, 셀 아이콘을 기준으로도 정렬할 수 있다.`,
+          `데이터 목록에 병합된 셀이 포함되어 있어도 병합을 해제하지 않고 자동으로 정렬된다.`,
+          `‘정렬 옵션’ 대화상자에서 정렬 방향을 ‘위쪽에서 아래쪽’ 또는 ‘왼쪽에서 오른쪽’으로 지정할 수 있다.`,
+          `특정 영역만 블록으로 지정하여 정렬하면 선택하지 않은 인접 데이터는 정렬 대상에서 제외된다.`
+        ],
+        correctIndex: 1,
+        explanation: `데이터 목록에 병합된 셀이 포함되어 있으면 정렬 대상 범위의 모든 셀 크기가 동일하지 않아 정렬을 수행할 수 없습니다. 정렬하기 전에 반드시 셀 병합을 해제해야 합니다. 값·셀 색·글꼴 색·셀 아이콘 기준 정렬, 정렬 방향 설정(위→아래 / 왼→오), 특정 영역 단독 정렬은 모두 올바른 설명입니다.`,
+        takeaway: `암기 한 줄: 병합된 셀이 있으면 정렬 불가! 정렬 전 병합 해제가 필수입니다.`
+      },
+      {
+        id: 2,
+        topic: `오름차순 정렬 순서`,
+        yearTag: `기출 복원 02`,
+        stem: `Excel에서 다음 다섯 가지 데이터 형식을 오름차순으로 정렬할 때 올바른 순서로 나열된 것은?`,
+        example: `<div class="question-example-box__title">정렬 대상 데이터 형식</div><div>숫자 · 문자 · 논리값 · 오류값 · 빈 셀</div>`,
+        hint: `숫자가 가장 먼저 배치되고, 값이 비어 있는 빈 셀은 오름차순이든 내림차순이든 항상 맨 끝에 위치합니다.`,
+        choices: [
+          `숫자 → 문자 → 논리값 → 오류값 → 빈 셀`,
+          `문자 → 숫자 → 논리값 → 오류값 → 빈 셀`,
+          `숫자 → 논리값 → 문자 → 빈 셀 → 오류값`,
+          `빈 셀 → 숫자 → 문자 → 논리값 → 오류값`
+        ],
+        correctIndex: 0,
+        explanation: `Excel의 오름차순 정렬 기본 순서는 ‘숫자(작은 수 → 큰 수) → 문자(특수문자 → 영문 → 한글) → 논리값(FALSE → TRUE) → 오류값 → 빈 셀’입니다. 숫자 다음이 문자, 그다음이 논리값·오류값이며, 빈 셀은 항상 맨 마지막에 옵니다.`,
+        takeaway: `암기 한 줄: 숫 · 문 · 논 · 오 · 빈 (숫자 → 문자 → 논리값 → 오류값 → 빈 셀)`
+      },
+      {
+        id: 3,
+        topic: `오름차순 세부 순서·빈 셀`,
+        yearTag: `기출 복원 03`,
+        stem: `Excel의 오름차순 및 내림차순 정렬 세부 순서에 관한 설명으로 옳지 않은 것은?`,
+        example: ``,
+        hint: `오름차순을 내림차순으로 바꾸면 모든 항목이 역순으로 뒤집히지만, 단 하나만은 위치를 그대로 지킵니다.`,
+        choices: [
+          `문자 데이터 내부에서는 특수문자 → 영문 → 한글 순으로 오름차순 정렬된다.`,
+          `논리값은 거짓(FALSE)이 참(TRUE)보다 먼저 오름차순 정렬된다.`,
+          `내림차순으로 정렬하면 빈 셀이 가장 첫 번째 행으로 올라와 배치된다.`,
+          `영문자는 A에서 Z 순으로 정렬되며 소문자가 대문자보다 먼저 정렬된다.`
+        ],
+        correctIndex: 2,
+        explanation: `내림차순으로 정렬하면 오류값 → 논리값 → 문자 → 숫자 순으로 순서가 반전되지만, 빈 셀만은 정렬 방식(오름차순·내림차순)과 무관하게 항상 가장 마지막에 정렬됩니다. 따라서 빈 셀이 맨 첫 번째 행에 오는 경우는 없습니다.`,
+        takeaway: `암기 한 줄: 빈 셀은 오름차순이든 내림차순이든 무조건 맨 마지막!`
+      },
+      {
+        id: 4,
+        topic: `숨겨진 행/열 처리`,
+        yearTag: `기출 복원 04`,
+        stem: `Excel 워크시트에서 일부 행이나 열이 ‘숨기기’ 상태인 데이터 목록을 정렬할 때의 처리 원칙으로 옳은 것은?`,
+        example: ``,
+        hint: `Excel의 정렬 기능은 현재 화면에 표시되어 보이는 데이터를 기준으로 동작합니다.`,
+        choices: [
+          `원칙적으로 숨겨진 행이나 열에 있는 데이터는 정렬에 포함되지 않는다.`,
+          `숨겨진 행과 열은 정렬 실행과 동시에 자동으로 숨김 해제된 뒤 함께 정렬된다.`,
+          `숨겨진 행의 데이터는 정렬 기준과 무관하게 항상 표의 맨 아래로 이동한다.`,
+          `숨겨진 열이 하나라도 있으면 ‘위쪽에서 아래쪽’ 방향 정렬은 실행할 수 없다.`
+        ],
+        correctIndex: 0,
+        explanation: `정렬(Sort)을 실행할 때 원칙적으로 숨겨진 행이나 열에 들어 있는 데이터는 정렬 대상에 포함되지 않고 원래 위치에 그대로 남습니다. 숨겨진 데이터까지 모두 정렬하려면 먼저 숨김을 취소한 뒤 정렬해야 합니다.`,
+        takeaway: `암기 한 줄: 숨겨진 행/열에 있는 데이터는 원칙적으로 정렬에서 제외됩니다.`
+      },
+      {
+        id: 5,
+        topic: `사용자 지정 목록 정렬 제약`,
+        yearTag: `기출 복원 05`,
+        stem: `Excel의 ‘사용자 지정 목록’을 이용한 정렬 기능의 제약 사항 및 특징으로 옳지 않은 것은?`,
+        example: ``,
+        hint: `사용자 지정 목록은 요일이나 직급처럼 특정 글자 순서를 정해 두는 기능입니다. 셀 배경색을 기준으로 삼을 때도 적용할 수 있을까요?`,
+        choices: [
+          `‘정렬 기준’을 ‘값’으로 지정한 경우에만 사용자 지정 목록을 사용할 수 있다.`,
+          `‘정렬 기준’이 ‘셀 색’이나 ‘글꼴 색’인 경우에도 사용자 지정 목록으로 정렬 순서를 지정할 수 있다.`,
+          `사용자가 직접 추가해 등록한 사용자 지정 목록은 수정하거나 삭제할 수 있다.`,
+          `Excel에 기본으로 내장된 요일·월 등의 사용자 지정 목록은 사용자가 삭제할 수 없다.`
+        ],
+        correctIndex: 1,
+        explanation: `‘정렬’ 대화상자에서 사용자 지정 목록은 ‘정렬 기준’을 ‘값’으로 지정했을 때만 선택할 수 있습니다. ‘셀 색’, ‘글꼴 색’, ‘셀 아이콘’을 정렬 기준으로 선택한 경우에는 정렬 순서가 ‘위에 표시 / 아래에 표시’로만 제공되며 사용자 지정 목록을 쓸 수 없습니다.`,
+        takeaway: `암기 한 줄: 사용자 지정 목록은 정렬 기준이 ‘값’일 때만 사용 가능!`
+      },
+      {
+        id: 6,
+        topic: `자동 필터 특징`,
+        yearTag: `기출 복원 06`,
+        stem: `Excel의 ‘자동 필터(AutoFilter)’ 기능에 관한 설명으로 옳지 않은 것은?`,
+        example: ``,
+        hint: `필터를 적용했을 때 조건에 맞지 않는 행들이 아예 사라져 복구가 불가능할지, 아니면 잠시 가려지는 것일지 생각해 보세요.`,
+        choices: [
+          `자동 필터를 사용하려면 데이터 목록 첫 행에 반드시 필드명(열 이름표)이 있어야 한다.`,
+          `두 개 이상의 필드(열)에 조건을 설정하면 각 조건은 AND 조건으로 결합된다.`,
+          `지정한 조건에 맞지 않는 행은 워크시트에서 영구히 삭제되므로 실행 취소로만 되돌릴 수 있다.`,
+          `‘상위 10 자동 필터’ 기능은 문자열 필드에서는 사용할 수 없고 숫자·날짜 필드에서만 가능하다.`
+        ],
+        correctIndex: 2,
+        explanation: `자동 필터를 적용하면 조건에 맞지 않는 행이 삭제되는 것이 아니라 화면에서 일시적으로 ‘숨겨질’ 뿐입니다. 필터를 해제하면 숨겨졌던 모든 행이 다시 표시됩니다. 또한 추출 결과는 항상 원본 목록 상에 행 단위로 표시되며, 서로 다른 열에 설정한 조건은 AND 조건으로 결합됩니다.`,
+        takeaway: `암기 한 줄: 자동 필터 불일치 행은 삭제가 아니라 ‘숨김’ 처리됩니다.`
+      },
+      {
+        id: 7,
+        topic: `자동 필터 vs 고급 필터`,
+        yearTag: `기출 복원 07`,
+        stem: `Excel의 ‘자동 필터’와 ‘고급 필터’의 특징을 비교한 설명으로 옳지 않은 것은?`,
+        example: ``,
+        hint: `서로 다른 열(예: 부서="영업부" OR 실적>=90) 간의 OR 조건이나 별도 위치 추출을 지원하는 도구가 무엇인지 구분해 보세요.`,
+        choices: [
+          `자동 필터는 추출한 결과 데이터를 다른 시트나 별도의 셀 위치로 복사하여 표시할 수 없다.`,
+          `고급 필터는 ‘다른 장소에 복사’를 선택하여 조건에 맞는 결과를 별도의 위치에 추출할 수 있다.`,
+          `고급 필터에서 조건 범위의 서로 다른 행에 조건을 입력하면 OR 조건으로 결합된다.`,
+          `서로 다른 필드(열) 간의 OR 조건은 자동 필터에서만 설정할 수 있고 고급 필터에서는 불가능하다.`
+        ],
+        correctIndex: 3,
+        explanation: `자동 필터에서는 서로 다른 필드(열)에 조건을 지정하면 무조건 AND 조건으로만 결합되므로, 서로 다른 필드 간의 OR 조건은 자동 필터로 구현할 수 없습니다. 반면 고급 필터에서는 조건 범위의 서로 다른 행에 조건을 입력하여 서로 다른 필드 간의 OR 조건은 물론 함수를 포함한 복합 조건까지 지정할 수 있습니다.`,
+        takeaway: `암기 한 줄: 다른 열 간 OR 조건 & 별도 위치 복사는 ‘고급 필터’만 가능!`
+      }
+    ];
+
+    const CIRCLED_NUMS = [`①`, `②`, `③`, `④`];
+
+    let appState = {
+      mode: `full`,          // 'full' | 'retry'
+      queue: [1, 2, 3, 4, 5, 6, 7],
+      currentIndex: 0,
+      roundAnswers: {},      // { [questionId]: selectedIndex }
+      firstPassWrongIds: [], // initial pass wrong question IDs
+      hintOpen: false,
+      showSummary: false,
+      retryRound: 0
+    };
+
+    function getQuestionById(id) {
+      return QUESTIONS.find(function (q) { return q.id === id; }) || null;
+    }
+
+    function getCurrentQuestion() {
+      const qId = appState.queue[appState.currentIndex];
+      return getQuestionById(qId);
+    }
+
+    function getWrongIdsInCurrentRound() {
+      return appState.queue.filter(function (qId) {
+        const q = getQuestionById(qId);
+        const chosen = appState.roundAnswers[String(qId)];
+        return q && typeof chosen === `number` && chosen !== q.correctIndex;
+      });
+    }
+
+    function getCorrectCountInCurrentRound() {
+      return appState.queue.filter(function (qId) {
+        const q = getQuestionById(qId);
+        const chosen = appState.roundAnswers[String(qId)];
+        return q && typeof chosen === `number` && chosen === q.correctIndex;
+      }).length;
+    }
+
+    function getAnsweredCountInCurrentRound() {
+      return appState.queue.filter(function (qId) {
+        return typeof appState.roundAnswers[String(qId)] === `number`;
+      }).length;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if shim is unavailable in local preview
+        }
+      }
+    }
+
+    function updateMetricsAndHeader() {
+      const total = appState.queue.length;
+      const answered = getAnsweredCountInCurrentRound();
+      const correct = getCorrectCountInCurrentRound();
+      const wrong = getWrongIdsInCurrentRound().length;
+      const accuracy = answered > 0 ? Math.round((correct / total) * 100) : 0;
+
+      const headerMeta = document.getElementById(`header-mode-label`);
+      const modeBadge = document.getElementById(`mode-badge`);
+      if (headerMeta) {
+        headerMeta.textContent = appState.mode === `retry`
+          ? `오답 재도전 ${appState.retryRound}차 · ${total}문항`
+          : `전체 연습 모드 · ${total}문항`;
+      }
+      if (modeBadge) {
+        if (appState.mode === `retry`) {
+          modeBadge.textContent = `오답 재도전 모드 (${appState.retryRound}차)`;
+          modeBadge.className = `status-tag status-tag--retry`;
+        } else {
+          modeBadge.textContent = `2024~2025 기출 복원 핵심`;
+          modeBadge.className = `status-tag`;
+        }
+      }
+
+      const elProg = document.getElementById(`metric-progress`);
+      const elAnsCount = document.getElementById(`metric-answered-count`);
+      const elCorrect = document.getElementById(`metric-correct`);
+      const elAcc = document.getElementById(`metric-accuracy`);
+      const elWrong = document.getElementById(`metric-wrong`);
+      const elRetryHint = document.getElementById(`metric-retry-hint`);
+
+      if (elProg) {
+        elProg.textContent = appState.showSummary
+          ? `완료 (${total} / ${total})`
+          : `${appState.currentIndex + 1} / ${total}문항`;
+      }
+      if (elAnsCount) elAnsCount.textContent = `풀이 완료 ${answered}문항`;
+      if (elCorrect) elCorrect.textContent = `${correct}문항`;
+      if (elAcc) elAcc.textContent = `라운드 점수 ${accuracy}점 (합격 기준 60점)`;
+      if (elWrong) elWrong.textContent = `${wrong}문항`;
+      if (elRetryHint) {
+        elRetryHint.textContent = wrong > 0
+          ? `완료 후 ${wrong}문항 오답 재도전 가능`
+          : `오답 없음 — 모든 문항 완벽 정복`;
+      }
+    }
+
+    function renderNavStrip() {
+      const navList = document.getElementById(`q-nav-list`);
+      const navLabel = document.getElementById(`nav-strip-label`);
+      if (!navList) return;
+
+      if (navLabel) {
+        navLabel.textContent = appState.mode === `retry`
+          ? `오답 재도전 문항 이동 (${appState.queue.length}문항)`
+          : `문항 이동 (전체 7문항)`;
+      }
+
+      navList.innerHTML = ``;
+      appState.queue.forEach(function (qId, idx) {
+        const q = getQuestionById(qId);
+        if (!q) return;
+        const chosen = appState.roundAnswers[String(qId)];
+        const isCurrent = idx === appState.currentIndex;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `q-step-btn`;
+        if (isCurrent) btn.classList.add(`is-current`);
+
+        let statusText = `미풀이`;
+        if (typeof chosen === `number`) {
+          if (chosen === q.correctIndex) {
+            btn.classList.add(`is-correct`);
+            statusText = `정답`;
+          } else {
+            btn.classList.add(`is-wrong`);
+            statusText = `오답`;
+          }
+        }
+
+        const labelNum = String(q.id).padStart(2, `0`);
+        btn.textContent = labelNum;
+        btn.setAttribute(`aria-label`, `${q.id}번 문항 (${q.topic}) — ${statusText}`);
+        if (isCurrent) btn.setAttribute(`aria-current`, `step`);
+
+        btn.onclick = function () {
+          jumpToQuestion(idx);
+        };
+        navList.appendChild(btn);
+      });
+    }
+
+    function renderActiveQuestion() {
+      const activeView = document.getElementById(`active-quiz-view`);
+      const summaryView = document.getElementById(`summary-view`);
+      if (!activeView || !summaryView) return;
+
+      if (appState.showSummary) {
+        activeView.classList.add(`is-hidden`);
+        summaryView.classList.remove(`is-hidden`);
+        renderSummaryView();
+        return;
+      }
+
+      activeView.classList.remove(`is-hidden`);
+      summaryView.classList.add(`is-hidden`);
+
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      renderNavStrip();
+
+      const stepBadge = document.getElementById(`q-step-badge`);
+      const topicTag = document.getElementById(`q-topic-tag`);
+      const yearTag = document.getElementById(`q-year-tag`);
+      const stemText = document.getElementById(`question-stem-text`);
+      const exampleContainer = document.getElementById(`question-example-container`);
+
+      if (stepBadge) stepBadge.textContent = String(q.id).padStart(2, `0`);
+      if (topicTag) topicTag.textContent = q.topic;
+      if (yearTag) yearTag.textContent = q.yearTag;
+      if (stemText) stemText.textContent = q.stem;
+
+      if (exampleContainer) {
+        if (q.example) {
+          exampleContainer.innerHTML = q.example;
+          exampleContainer.classList.remove(`is-hidden`);
+        } else {
+          exampleContainer.innerHTML = ``;
+          exampleContainer.classList.add(`is-hidden`);
+        }
+      }
+
+      // Hint state
+      const hintBtn = document.getElementById(`btn-toggle-hint`);
+      const hintBtnLabel = document.getElementById(`hint-btn-label`);
+      const hintCallout = document.getElementById(`hint-callout`);
+      const hintText = document.getElementById(`hint-text`);
+      if (hintText) hintText.textContent = q.hint;
+      if (hintBtn && hintBtnLabel && hintCallout) {
+        hintBtn.setAttribute(`aria-expanded`, appState.hintOpen ? `true` : `false`);
+        hintBtnLabel.textContent = appState.hintOpen ? `힌트 숨기기` : `힌트 보기`;
+        if (appState.hintOpen) {
+          hintCallout.classList.remove(`is-hidden`);
+        } else {
+          hintCallout.classList.add(`is-hidden`);
+        }
+      }
+
+      // Choices
+      const choicesList = document.getElementById(`choices-list`);
+      const chosen = appState.roundAnswers[String(q.id)];
+      const isAnswered = typeof chosen === `number`;
+
+      if (choicesList) {
+        choicesList.innerHTML = ``;
+        q.choices.forEach(function (choiceText, idx) {
+          const li = document.createElement(`li`);
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `choice-btn`;
+
+          if (isAnswered) {
+            btn.disabled = true;
+            if (idx === q.correctIndex) {
+              btn.classList.add(`is-correct-choice`);
+            } else if (idx === chosen) {
+              btn.classList.add(`is-wrong-choice`);
+            } else {
+              btn.classList.add(`is-dimmed`);
+            }
+          }
+
+          const mainSpan = document.createElement(`span`);
+          mainSpan.className = `choice-btn__main`;
+
+          const numSpan = document.createElement(`span`);
+          numSpan.className = `choice-btn__num`;
+          numSpan.textContent = CIRCLED_NUMS[idx];
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = choiceText;
+
+          mainSpan.appendChild(numSpan);
+          mainSpan.appendChild(textSpan);
+          btn.appendChild(mainSpan);
+
+          if (isAnswered && (idx === q.correctIndex || idx === chosen)) {
+            const badge = document.createElement(`span`);
+            badge.className = `choice-btn__badge`;
+            badge.textContent = idx === q.correctIndex ? `정답` : `내가 고른 오답`;
+            btn.appendChild(badge);
+          }
+
+          btn.onclick = function () {
+            selectChoice(idx);
+          };
+
+          li.appendChild(btn);
+          choicesList.appendChild(li);
+        });
+      }
+
+      // Immediate feedback & detailed explanation
+      const feedbackPanel = document.getElementById(`feedback-panel`);
+      const verdictEl = document.getElementById(`feedback-verdict-text`);
+      const explainEl = document.getElementById(`feedback-explanation-text`);
+      const takeawayEl = document.getElementById(`feedback-takeaway-text`);
+
+      if (feedbackPanel && verdictEl && explainEl && takeawayEl) {
+        if (isAnswered) {
+          const isCorrect = chosen === q.correctIndex;
+          feedbackPanel.className = `feedback-panel ` + (isCorrect ? `feedback-panel--correct` : `feedback-panel--wrong`);
+          verdictEl.className = `feedback-verdict ` + (isCorrect ? `feedback-verdict--correct` : `feedback-verdict--wrong`);
+          verdictEl.textContent = isCorrect
+            ? `정답입니다! (${CIRCLED_NUMS[q.correctIndex]}번)`
+            : `오답입니다. 내가 고른 답: ${CIRCLED_NUMS[chosen]}번 · 정답: ${CIRCLED_NUMS[q.correctIndex]}번`;
+          explainEl.innerHTML = `<strong>상세 해설:</strong> ` + q.explanation;
+          takeawayEl.innerHTML = `<strong>핵심 정리:</strong> ` + q.takeaway;
+        } else {
+          feedbackPanel.className = `feedback-panel is-hidden`;
+        }
+      }
+
+      // Prev / Next button states
+      const btnPrev = document.getElementById(`btn-prev-question`);
+      const btnNext = document.getElementById(`btn-next-question`);
+      const btnNextLabel = document.getElementById(`btn-next-label`);
+      const isLast = appState.currentIndex === appState.queue.length - 1;
+      const allAnswered = getAnsweredCountInCurrentRound() === appState.queue.length;
+
+      if (btnPrev) {
+        btnPrev.disabled = appState.currentIndex === 0;
+      }
+      if (btnNext && btnNextLabel) {
+        btnNext.disabled = !isAnswered;
+        if (isLast || allAnswered) {
+          btnNextLabel.textContent = isLast ? `결과 및 오답 확인하기` : `다음 문항으로`;
+        } else {
+          btnNextLabel.textContent = `다음 문항으로`;
+        }
+      }
+
+      // Reset arming state when changing question
+      const resetMidBtn = document.getElementById(`btn-reset-mid`);
+      if (resetMidBtn && resetMidBtn.dataset.armed === `true`) {
+        resetMidBtn.dataset.armed = `false`;
+        resetMidBtn.textContent = `처음부터 다시 풀기`;
+      }
+    }
+
+    function renderSummaryView() {
+      const total = appState.queue.length;
+      const correct = getCorrectCountInCurrentRound();
+      const wrongIds = getWrongIdsInCurrentRound();
+      const wrongCount = wrongIds.length;
+      const score = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      const banner = document.getElementById(`summary-banner`);
+      const statusTag = document.getElementById(`summary-status-tag`);
+      const titleEl = document.getElementById(`summary-title`);
+      const descEl = document.getElementById(`summary-description`);
+      const btnRetry = document.getElementById(`btn-retry-wrong`);
+
+      if (banner && statusTag && titleEl && descEl) {
+        if (wrongCount === 0) {
+          banner.className = `summary-banner summary-banner--perfect`;
+          statusTag.className = `status-tag status-tag--pass`;
+          statusTag.textContent = appState.mode === `retry`
+            ? `오답 재도전 ${appState.retryRound}차 완벽 통과`
+            : `100점 완벽 정복`;
+          titleEl.textContent = `${total}문항 중 ${correct}문항 정답 (100점)`;
+          descEl.textContent = appState.mode === `retry`
+            ? `틀렸던 문항을 모두 정확하게 해결했습니다. 정렬 및 필터 출제 포인트를 완전히 익히셨습니다.`
+            : `7문항을 모두 한 번에 맞혔습니다! 시험 직전 오답·해설 요약 파일로 한 번 더 복습하거나 처음부터 다시 풀 수 있습니다.`;
+        } else {
+          banner.className = `summary-banner summary-banner--needs-retry`;
+          statusTag.className = `status-tag ` + (score >= 60 ? `status-tag--pass` : `status-tag--fail`);
+          statusTag.textContent = score >= 60
+            ? `합격 기준(60점) 충족 · 오답 ${wrongCount}문항 남음`
+            : `보충 학습 필요 · 오답 ${wrongCount}문항 남음`;
+          titleEl.textContent = `${total}문항 중 ${correct}문항 정답 (${score}점)`;
+          descEl.textContent = `틀린 ${wrongCount}문항만 따로 모아 바로 다시 풀 수 있습니다. 오답이 0개가 될 때까지 재도전해 보세요.`;
+        }
+      }
+
+      if (btnRetry) {
+        if (wrongCount > 0) {
+          btnRetry.classList.remove(`is-hidden`);
+          btnRetry.textContent = `틀린 문제만 다시 풀기 (${wrongCount}문항)`;
+        } else {
+          btnRetry.classList.add(`is-hidden`);
+        }
+      }
+
+      const reviewList = document.getElementById(`review-list`);
+      if (reviewList) {
+        reviewList.innerHTML = ``;
+        appState.queue.forEach(function (qId) {
+          const q = getQuestionById(qId);
+          if (!q) return;
+          const chosen = appState.roundAnswers[String(qId)];
+          const isCorrect = chosen === q.correctIndex;
+
+          const li = document.createElement(`li`);
+          li.className = `review-item`;
+
+          const header = document.createElement(`div`);
+          header.className = `review-item__header`;
+
+          const titleWrap = document.createElement(`div`);
+          titleWrap.className = `review-item__title`;
+
+          const badge = document.createElement(`span`);
+          badge.className = `step-badge`;
+          badge.textContent = String(q.id).padStart(2, `0`);
+
+          const stemSpan = document.createElement(`span`);
+          stemSpan.textContent = `[${q.topic}] ${q.stem}`;
+
+          titleWrap.appendChild(badge);
+          titleWrap.appendChild(stemSpan);
+
+          const resultTag = document.createElement(`span`);
+          resultTag.className = `status-tag ` + (isCorrect ? `status-tag--pass` : `status-tag--fail`);
+          resultTag.textContent = isCorrect ? `정답` : `오답`;
+
+          header.appendChild(titleWrap);
+          header.appendChild(resultTag);
+
+          const detail = document.createElement(`p`);
+          detail.className = `review-item__detail`;
+          detail.textContent = isCorrect
+            ? `선택: ${CIRCLED_NUMS[chosen]} ${q.choices[chosen]}`
+            : `내가 고른 답: ${CIRCLED_NUMS[chosen]} ${q.choices[chosen]}  |  정답: ${CIRCLED_NUMS[q.correctIndex]} ${q.choices[q.correctIndex]}`;
+
+          const explain = document.createElement(`p`);
+          explain.className = `review-item__explain`;
+          explain.innerHTML = `<strong>해설:</strong> ${q.explanation} <br><strong>${q.takeaway}</strong>`;
+
+          li.appendChild(header);
+          li.appendChild(detail);
+          li.appendChild(explain);
+          reviewList.appendChild(li);
+        });
+      }
+    }
+
+    function renderAll() {
+      updateMetricsAndHeader();
+      renderActiveQuestion();
+    }
+
+    async function toggleHint() {
+      appState.hintOpen = !appState.hintOpen;
+      renderActiveQuestion();
+      await persistState();
+    }
+
+    async function selectChoice(choiceIdx) {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      if (typeof appState.roundAnswers[String(q.id)] === `number`) return;
+
+      appState.roundAnswers[String(q.id)] = choiceIdx;
+      renderAll();
+      await persistState();
+    }
+
+    async function jumpToQuestion(idx) {
+      if (idx < 0 || idx >= appState.queue.length) return;
+      appState.currentIndex = idx;
+      appState.hintOpen = false;
+      renderAll();
+      await persistState();
+    }
+
+    async function goPrevQuestion() {
+      if (appState.currentIndex > 0) {
+        appState.currentIndex -= 1;
+        appState.hintOpen = false;
+        renderAll();
+        await persistState();
+      }
+    }
+
+    async function goNextOrSummary() {
+      const isLast = appState.currentIndex === appState.queue.length - 1;
+      if (!isLast) {
+        appState.currentIndex += 1;
+        appState.hintOpen = false;
+        renderAll();
+        await persistState();
+        return;
+      }
+
+      // Check if any earlier question in queue is still unanswered
+      const firstUnansweredIdx = appState.queue.findIndex(function (qId) {
+        return typeof appState.roundAnswers[String(qId)] !== `number`;
+      });
+
+      if (firstUnansweredIdx !== -1) {
+        appState.currentIndex = firstUnansweredIdx;
+        appState.hintOpen = false;
+        renderAll();
+        await persistState();
+        return;
+      }
+
+      if (appState.mode === `full`) {
+        appState.firstPassWrongIds = getWrongIdsInCurrentRound();
+      }
+      appState.showSummary = true;
+      renderAll();
+      await persistState();
+    }
+
+    async function startWrongRetry() {
+      const wrongIds = getWrongIdsInCurrentRound();
+      if (wrongIds.length === 0) return;
+
+      appState.mode = `retry`;
+      appState.queue = wrongIds.slice();
+      appState.currentIndex = 0;
+      appState.roundAnswers = {};
+      appState.hintOpen = false;
+      appState.showSummary = false;
+      appState.retryRound += 1;
+
+      renderAll();
+      await persistState();
+    }
+
+    async function restartFullQuiz() {
+      appState = {
+        mode: `full`,
+        queue: [1, 2, 3, 4, 5, 6, 7],
+        currentIndex: 0,
+        roundAnswers: {},
+        firstPassWrongIds: [],
+        hintOpen: false,
+        showSummary: false,
+        retryRound: 0
+      };
+      renderAll();
+      await persistState();
+    }
+
+    async function confirmResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `한 번 더 누르면 초기화`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `처음부터 다시 풀기`;
+      await restartFullQuiz();
+    }
+
+    function exportStudyNotes() {
+      const lines = [
+        `[컴활 2급 필기] 2과목 정렬 및 필터 기출 복원 7문항 오답·해설 요약`,
+        `====================================================================`,
+        ``
+      ];
+
+      appState.queue.forEach(function (qId) {
+        const q = getQuestionById(qId);
+        if (!q) return;
+        const chosen = appState.roundAnswers[String(qId)];
+        const isCorrect = chosen === q.correctIndex;
+        lines.push(`문항 ${String(q.id).padStart(2, `0`)} [${q.topic}] — ${isCorrect ? `정답` : `오답`}`);
+        lines.push(`문제: ${q.stem}`);
+        if (typeof chosen === `number`) {
+          lines.push(`내가 고른 답: ${CIRCLED_NUMS[chosen]} ${q.choices[chosen]}`);
+        }
+        lines.push(`정답: ${CIRCLED_NUMS[q.correctIndex]} ${q.choices[q.correctIndex]}`);
+        lines.push(`해설: ${q.explanation}`);
+        lines.push(q.takeaway);
+        lines.push(`--------------------------------------------------------------------`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `comhwal2_sort_filter_review.txt`
+        });
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.queue) && saved.queue.length > 0) {
+            appState = {
+              mode: saved.mode === `retry` ? `retry` : `full`,
+              queue: saved.queue,
+              currentIndex: typeof saved.currentIndex === `number`
+                ? Math.min(Math.max(0, saved.currentIndex), saved.queue.length - 1)
+                : 0,
+              roundAnswers: saved.roundAnswers && typeof saved.roundAnswers === `object` ? saved.roundAnswers : {},
+              firstPassWrongIds: Array.isArray(saved.firstPassWrongIds) ? saved.firstPassWrongIds : [],
+              hintOpen: Boolean(saved.hintOpen),
+              showSummary: Boolean(saved.showSummary),
+              retryRound: typeof saved.retryRound === `number` ? saved.retryRound : 0
+            };
+          }
+        } catch (err) {
+          // Proceed with fresh default state
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>컴활 2급 필기 — 조건부 서식 핵심 이론 &amp; 기출 퀴즈</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans KR', 'IBM Plex Sans', sans-serif;
+      --font-body: 'Noto Sans KR', 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgba(0, 0, 0, 0.1);
+      --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Shared semantic & state tokens */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --on-positive-container: #0e6027;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --on-warning-container: #5c4300;
+      --error-container: #fff1f1;
+      --on-error-container: #a2191f;
+      --focus: #0f62fe;
+
+      /* Excel simulator surface tokens */
+      --excel-header-bg: #e8e8e8;
+      --excel-grid-line: #c6c6c6;
+      --excel-green-fill: #d9ead3;
+      --excel-green-ink: #1e4620;
+      --excel-red-fill: #f4cccc;
+      --excel-red-ink: #7f1d1d;
+      --excel-yellow-fill: #fff2cc;
+      --excel-yellow-ink: #664d03;
+      --excel-blue-ink: #0f62fe;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .app-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .ko-label {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.2;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .headline strong {
+      font-weight: 700;
+    }
+    .header-sub {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-value.is-positive { color: var(--positive); font-weight: 500; }
+    .kpi-value.is-error { color: var(--error); font-weight: 500; }
+    .kpi-helper {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 2.75rem;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: 0;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: var(--body-size);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-danger-ghost {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-compact {
+      min-height: 2.5rem;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Mode Tabs */
+    .mode-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      flex-wrap: wrap;
+    }
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 2.75rem;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      font-size: var(--body-size);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: -1px;
+      transition: color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover:not(:disabled) {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+    .tab-btn.is-retry-tab:not(:disabled) {
+      color: var(--error);
+      font-weight: 600;
+    }
+    .tab-btn.is-retry-tab.is-active {
+      border-bottom: 2px solid var(--error);
+    }
+    .tab-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .tab-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0 var(--space-xs);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-retry-tab:not(:disabled) .tab-count {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Main Asymmetric Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Question Navigator */
+    .nav-strip {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .nav-strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .q-dots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+      gap: var(--space-xs);
+    }
+    .q-dot {
+      min-height: 2.75rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .q-dot:hover {
+      background: var(--surface-container-high);
+    }
+    .q-dot.is-current {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+      font-weight: 700;
+    }
+    .q-dot.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .q-dot.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .q-dot.is-current.is-correct {
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .q-dot.is-current.is-wrong {
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    /* Active Question Card */
+    .layer {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: 0;
+    }
+    .layer-inner {
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .q-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-md);
+    }
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .q-number {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 1.5rem;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .tag-pill.is-retry {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .tag-pill.is-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .q-stem {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .q-stem code,
+    .choice-text code,
+    .explain-body code,
+    .hint-body code,
+    .cheat-item code {
+      font-family: var(--font-label);
+      font-size: 0.9em;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 0.1em 0.35em;
+    }
+
+    /* Question Exhibit (Mini Excel / Rule Table) */
+    .q-exhibit {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .exhibit-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Hint Row & Panel */
+    .hint-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+    }
+    .hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 2.75rem;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      cursor: pointer;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .hint-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .hint-btn[aria-expanded="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .hint-box {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      animation: slideFadeIn var(--dur-short) var(--ease-out);
+    }
+    .hint-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .hint-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    /* Choices */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .choice-btn {
+      width: 100%;
+      min-height: 3rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: var(--surface-container);
+    }
+    .choice-text {
+      font-size: var(--body-size);
+      line-height: 1.45;
+    }
+    .choice-status {
+      font-size: var(--label-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .choice-btn.is-correct-choice {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .choice-btn.is-correct-choice .choice-num {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .choice-btn.is-wrong-choice {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .choice-btn.is-wrong-choice .choice-num {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .choice-btn.is-dimmed {
+      opacity: 0.65;
+    }
+
+    /* Immediate Explanation Panel */
+    .explain-panel {
+      background: var(--background);
+      border-left: 3px solid var(--positive);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      animation: slideFadeIn var(--dur-short) var(--ease-out);
+    }
+    .explain-panel.is-wrong {
+      border-left-color: var(--error);
+    }
+    .explain-verdict {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: var(--body-size);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-positive-container);
+    }
+    .explain-panel.is-wrong .explain-verdict {
+      color: var(--on-error-container);
+    }
+    .explain-section {
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+      margin-top: var(--space-sm);
+    }
+    .explain-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .explain-body {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    /* Quiz Footer Controls */
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-top: var(--space-md);
+      border-top: var(--rule);
+    }
+    .quiz-actions-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .kbd-tip {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+    }
+
+    /* Summary / Report View */
+    .summary-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: slideFadeIn var(--dur-short) var(--ease-out);
+    }
+    .summary-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .summary-title {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .score-hero {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .score-big {
+      font-family: var(--font-label);
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      font-weight: 300;
+      line-height: 1;
+    }
+    .domain-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .domain-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .domain-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--body-size);
+    }
+    .domain-bar-track {
+      height: 0.625rem;
+      background: var(--surface-container-high);
+      width: 100%;
+    }
+    .domain-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .domain-bar-fill.is-d2 { background: var(--data-2); }
+    .domain-bar-fill.is-d3 { background: var(--data-3); }
+
+    .wrong-review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .wrong-review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule);
+    }
+    .wrong-review-item:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    /* Right Column: Interactive Simulator & Cheat Sheet */
+    .lab-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+    .sub-tabs {
+      display: flex;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+    }
+    .sub-tab-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 2.75rem;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: -1px;
+    }
+    .sub-tab-btn.is-active {
+      color: var(--on-surface);
+      border-bottom: var(--indicator);
+    }
+
+    /* Mini Excel Table */
+    .excel-wrap {
+      background: var(--background);
+      border: 1px solid var(--excel-grid-line);
+      overflow-x: auto;
+    }
+    .fx-bar {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      border-bottom: 1px solid var(--excel-grid-line);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .fx-badge {
+      background: var(--excel-header-bg);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-right: 1px solid var(--excel-grid-line);
+      text-align: center;
+      font-weight: 600;
+    }
+    .fx-formula {
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .excel-table th,
+    .excel-table td {
+      border: 1px solid var(--excel-grid-line);
+      padding: var(--space-xs) var(--space-sm);
+      text-align: center;
+    }
+    .excel-table th {
+      background: var(--excel-header-bg);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+    .excel-table td.is-row-hdr {
+      background: var(--excel-header-bg);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      width: 2rem;
+    }
+    .excel-table td.is-hdr-cell {
+      background: var(--surface-container);
+      font-weight: 600;
+    }
+    .excel-table td.is-num {
+      font-family: var(--font-label);
+      text-align: right;
+    }
+    .excel-table td.cf-green {
+      background: var(--excel-green-fill);
+      color: var(--excel-green-ink);
+      font-weight: 600;
+    }
+    .excel-table td.cf-red {
+      background: var(--excel-red-fill);
+      color: var(--excel-red-ink);
+      font-weight: 600;
+    }
+    .excel-table td.cf-yellow {
+      background: var(--excel-yellow-fill);
+      color: var(--excel-yellow-ink);
+      font-weight: 600;
+    }
+
+    .sim-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .sim-choice {
+      min-height: 2.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .sim-choice:hover {
+      background: var(--surface-container-high);
+    }
+    .sim-choice.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      border-bottom: var(--indicator);
+      font-weight: 600;
+    }
+
+    .sim-note {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      margin: 0;
+    }
+
+    /* Priority Simulator */
+    .priority-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      min-height: 2.75rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .rule-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .rule-row {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .rule-row.is-winner {
+      border-left: 3px solid var(--primary);
+    }
+    .swatch {
+      display: inline-block;
+      width: 0.875rem;
+      height: 0.875rem;
+      border: 1px solid var(--outline);
+      vertical-align: middle;
+      margin-right: var(--space-xs);
+    }
+    .swatch-red { background: var(--excel-red-fill); }
+    .swatch-yellow { background: var(--excel-yellow-fill); }
+
+    .preview-cell-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .preview-cell-sample {
+      min-width: 5.5rem;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--excel-grid-line);
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-align: right;
+      background: var(--background);
+      color: var(--excel-blue-ink);
+    }
+    .preview-cell-sample.is-cf-red {
+      background: var(--excel-red-fill);
+      color: var(--excel-red-ink);
+    }
+    .preview-cell-sample.is-cf-yellow {
+      background: var(--excel-yellow-fill);
+      color: var(--excel-yellow-ink);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 2.75rem;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .checkbox-row input {
+      width: 1.125rem;
+      height: 1.125rem;
+      accent-color: var(--primary);
+    }
+
+    /* Cheat Sheet List & Table */
+    .cheat-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .cheat-item {
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .cheat-item:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .cheat-item strong {
+      display: block;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .compact-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      background: var(--background);
+    }
+    .compact-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .compact-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    .compact-table tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+
+    /* Footer */
+    .app-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .is-hidden { display: none !important; }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .layer {
+        padding: var(--space-md);
+      }
+      .sim-btn-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kbd-tip {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header & KPI Strip -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <div class="eyebrow-row">
+            <span class="mono-label">COM-HWAL LV.2 // SPREADSHEET</span>
+            <span class="tag-pill">2과목 스프레드시트 일반 · Office 2021 기준</span>
+          </div>
+          <h1 class="headline">조건부 서식 <strong>핵심 이론 &amp; 기출 퀴즈</strong></h1>
+          <p class="header-sub">행 전체 혼합참조(<code>$A1</code>), 기존 셀 서식·규칙 충돌 우선순위, 조건 불만족 시 서식 해제, 지정 가능 항목과 규칙 유형까지 빈출 함정을 문제 풀이로 점검합니다.</p>
+        </div>
+        <div>
+          <button type="button" id="reset-all-btn" class="btn btn-danger-ghost btn-compact" onclick="handleResetAll(this)">
+            <span>학습 기록 초기화</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-label="학습 현황 요약">
+        <div class="kpi-tile is-primary">
+          <span class="ko-label">풀이 진행률</span>
+          <span class="kpi-value" id="kpi-progress">0 / 12</span>
+          <span class="kpi-helper" id="kpi-progress-sub">미풀이 12문항</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="ko-label">예상 점수 (정답률)</span>
+          <span class="kpi-value" id="kpi-score">—</span>
+          <span class="kpi-helper" id="kpi-score-sub">합격 기준 과목당 40점·평균 60점↑</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="ko-label">현재 오답 문항</span>
+          <span class="kpi-value" id="kpi-wrong">0</span>
+          <span class="kpi-helper" id="kpi-wrong-sub">완료 후 오답만 재도전 가능</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="ko-label">힌트 사용 횟수</span>
+          <span class="kpi-value" id="kpi-hints">0</span>
+          <span class="kpi-helper">문항별 힌트 보기 지원</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mode & Category Tabs -->
+    <nav class="mode-bar" aria-label="퀴즈 영역 선택">
+      <div class="tab-list" role="tablist">
+        <button type="button" class="tab-btn is-active" id="tab-all" role="tab" aria-selected="true" onclick="setMode('all')">
+          <span>전체 실전</span>
+          <span class="tab-count" id="count-all">12</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-formula" role="tab" aria-selected="false" onclick="setMode('formula')">
+          <span>수식·혼합참조</span>
+          <span class="tab-count" id="count-formula">4</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-priority" role="tab" aria-selected="false" onclick="setMode('priority')">
+          <span>우선순위·동작</span>
+          <span class="tab-count" id="count-priority">4</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-types" role="tab" aria-selected="false" onclick="setMode('types')">
+          <span>지정항목·규칙유형</span>
+          <span class="tab-count" id="count-types">4</span>
+        </button>
+        <button type="button" class="tab-btn is-retry-tab" id="tab-retry" role="tab" aria-selected="false" onclick="startWrongRetryMode()" disabled>
+          <span>오답 재도전</span>
+          <span class="tab-count" id="count-retry">0</span>
+        </button>
+      </div>
+      <div>
+        <button type="button" id="toggle-summary-btn" class="btn btn-ghost btn-compact" onclick="toggleSummaryView()">
+          <span>결과 리포트 보기</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Asymmetric Grid -->
+    <main class="workspace-grid">
+      <!-- Left: Quiz Workspace -->
+      <section class="quiz-column" aria-label="기출 퀴즈 영역">
+        <!-- Question Navigator -->
+        <div class="nav-strip">
+          <div class="nav-strip-head">
+            <span class="ko-label" id="nav-mode-label">전체 실전 12문항 — 문항 번호를 눌러 바로 이동</span>
+            <span class="mono-label" id="nav-progress-label">0 / 12 DONE</span>
+          </div>
+          <div class="q-dots" id="q-dots-container" role="navigation" aria-label="문항 바로가기"></div>
+        </div>
+
+        <!-- Question Card -->
+        <article class="layer" id="quiz-card">
+          <div class="q-meta-row">
+            <div class="q-meta-left">
+              <span class="q-number" id="q-number-label">Q01 / 12</span>
+              <span class="tag-pill" id="q-category-tag">수식·혼합참조</span>
+              <span class="tag-pill is-retry is-hidden" id="q-retry-badge">오답 재도전</span>
+            </div>
+            <span class="ko-label" id="q-freq-tag">빈출 핵심</span>
+          </div>
+
+          <h2 class="q-stem" id="q-stem-text">문항을 불러오는 중입니다…</h2>
+
+          <div class="q-exhibit is-hidden" id="q-exhibit-box"></div>
+
+          <!-- Dedicated Hint Button per Question -->
+          <div class="hint-toolbar">
+            <button type="button" class="hint-btn" id="hint-toggle-btn" aria-expanded="false" onclick="toggleHint()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span id="hint-btn-label">힌트 보기</span>
+            </button>
+            <span class="kbd-tip">키보드: 1–4 선택 · H 힌트 · ←/→ 이동</span>
+          </div>
+
+          <div class="hint-box is-hidden" id="hint-box">
+            <p class="hint-title">핵심 힌트</p>
+            <p class="hint-body" id="hint-body-text"></p>
+          </div>
+
+          <!-- 4 Choices -->
+          <div class="choices-list" id="choices-container" role="group" aria-label="보기 선택"></div>
+
+          <!-- Immediate Explanation Panel -->
+          <div class="explain-panel is-hidden" id="explain-panel" aria-live="polite">
+            <p class="explain-verdict" id="explain-verdict-text"></p>
+            <div class="explain-section">
+              <p class="explain-label">정답 해설</p>
+              <p class="explain-body" id="explain-main-text"></p>
+            </div>
+            <div class="explain-section">
+              <p class="explain-label">오답 함정 분석</p>
+              <p class="explain-body" id="explain-trap-text"></p>
+            </div>
+          </div>
+
+          <!-- Footer Navigation -->
+          <div class="quiz-actions">
+            <div class="quiz-actions-group">
+              <button type="button" class="btn btn-ghost" id="prev-btn" onclick="moveQuestion(-1)">
+                <span>← 이전 문항</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="next-btn" onclick="moveQuestion(1)">
+                <span id="next-btn-label">다음 문항 →</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-secondary is-hidden" id="finish-retry-btn" onclick="startWrongRetryMode()">
+              <span id="finish-retry-label">오답 재도전 (0)</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Summary / Wrong-Answer Retry Card -->
+        <section class="summary-card is-hidden" id="summary-card" aria-label="퀴즈 결과 리포트">
+          <div class="summary-header">
+            <div>
+              <span class="mono-label">RESULT SUMMARY</span>
+              <h2 class="summary-title" id="summary-headline">학습 결과 리포트</h2>
+            </div>
+            <div class="score-hero">
+              <span class="score-big" id="summary-score-num">0점</span>
+              <span class="tag-pill" id="summary-verdict-pill">진행 중</span>
+            </div>
+          </div>
+
+          <div class="domain-bars" id="summary-domain-bars"></div>
+
+          <div class="wrong-review-list is-hidden" id="summary-wrong-list"></div>
+
+          <div class="quiz-actions">
+            <div class="quiz-actions-group">
+              <button type="button" class="btn btn-primary" id="summary-retry-wrong-btn" onclick="startWrongRetryMode()">
+                <span id="summary-retry-btn-text">틀린 문제만 다시 풀기 (오답 재도전)</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="backToQuizFromSummary()">
+                <span>문항 화면으로 돌아가기</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-ghost" id="summary-reset-btn" onclick="handleResetAll(this)">
+              <span>처음부터 다시 풀기</span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- Right: Interactive Lab & Theory Reference -->
+      <aside class="lab-column" aria-label="조건부 서식 인터랙티브 실습 및 핵심 요약">
+        <section class="lab-card">
+          <div class="section-head">
+            <div>
+              <span class="mono-label">INTERACTIVE LAB</span>
+              <h2 class="section-title">조건부 서식 원리 실습기</h2>
+            </div>
+          </div>
+
+          <div class="sub-tabs" role="tablist">
+            <button type="button" class="sub-tab-btn is-active" id="lab-tab-ref" role="tab" aria-selected="true" onclick="setLabTab('ref')">
+              행 전체 혼합참조 ($A1)
+            </button>
+            <button type="button" class="sub-tab-btn" id="lab-tab-prio" role="tab" aria-selected="false" onclick="setLabTab('prio')">
+              우선순위 &amp; 서식 해제
+            </button>
+          </div>
+
+          <!-- Lab Panel 1: Mixed Reference Simulator -->
+          <div id="lab-panel-ref">
+            <p class="ko-label" style="margin: 0 0 var(--space-xs) 0;">적용 대상: <code>A2:D5</code> (국어 80점 이상인 행 전체 강조)</p>
+            <div class="sim-btn-grid" style="margin-bottom: var(--space-sm);">
+              <button type="button" class="sim-choice is-selected" id="sim-f-col" onclick="setSimFormula('col')">
+                <span>=$C2>=80</span>
+                <span class="ko-label">열 고정</span>
+              </button>
+              <button type="button" class="sim-choice" id="sim-f-rel" onclick="setSimFormula('rel')">
+                <span>=C2>=80</span>
+                <span class="ko-label">상대 참조</span>
+              </button>
+              <button type="button" class="sim-choice" id="sim-f-row" onclick="setSimFormula('row')">
+                <span>=C$2>=80</span>
+                <span class="ko-label">행 고정</span>
+              </button>
+              <button type="button" class="sim-choice" id="sim-f-abs" onclick="setSimFormula('abs')">
+                <span>=$C$2>=80</span>
+                <span class="ko-label">절대 참조</span>
+              </button>
+            </div>
+
+            <div class="excel-wrap" style="margin-bottom: var(--space-sm);">
+              <div class="fx-bar">
+                <span class="fx-badge">수식</span>
+                <span class="fx-formula" id="sim-fx-display">=$C2>=80</span>
+              </div>
+              <table class="excel-table" aria-label="조건부 서식 혼합참조 미리보기">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>A</th>
+                    <th>B</th>
+                    <th>C</th>
+                    <th>D</th>
+                  </tr>
+                </thead>
+                <tbody id="sim-excel-tbody"></tbody>
+              </table>
+            </div>
+
+            <p class="sim-note" id="sim-formula-note"></p>
+          </div>
+
+          <!-- Lab Panel 2: Rule Priority & Immediate Release -->
+          <div id="lab-panel-prio" class="is-hidden">
+            <div class="priority-controls">
+              <div>
+                <span class="control-label">셀 B2 값 변경 (기존 셀 서식: 글꼴 파랑, 흰색 배경)</span>
+                <div class="seg-row">
+                  <button type="button" class="seg-btn is-active" id="prio-val-95" onclick="setPrioValue(95)">95</button>
+                  <button type="button" class="seg-btn" id="prio-val-75" onclick="setPrioValue(75)">75</button>
+                  <button type="button" class="seg-btn" id="prio-val-50" onclick="setPrioValue(50)">50</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+                  <span class="control-label" style="margin: 0;">조건부 서식 규칙 관리자 순서 (상위 우선)</span>
+                  <button type="button" class="btn btn-ghost btn-compact" onclick="swapPrioRules()">
+                    <span>▲▼ 순서 바꾸기</span>
+                  </button>
+                </div>
+                <div class="rule-stack" id="prio-rule-stack"></div>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="prio-stop-check" onchange="toggleStopIfTrue(this.checked)">
+                <span>상위 규칙에 <strong>'참이면 중지'</strong> 적용</span>
+              </label>
+
+              <div class="preview-cell-box">
+                <div>
+                  <span class="ko-label" style="display: block;">최종 화면 표시 결과</span>
+                  <span id="prio-result-desc" style="font-size: 0.875rem; font-weight: 600;"></span>
+                </div>
+                <div class="preview-cell-sample is-cf-red" id="prio-preview-cell">95</div>
+              </div>
+
+              <p class="sim-note" id="prio-explain-note"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cheat Sheet Reference -->
+        <section class="lab-card">
+          <div class="section-head">
+            <div>
+              <span class="mono-label">EXAM CHEAT SHEET</span>
+              <h2 class="section-title">시험 직전 5대 핵심 정리</h2>
+            </div>
+          </div>
+
+          <div class="cheat-list">
+            <div class="cheat-item">
+              <strong>1. 수식 규칙 &amp; 행 전체 서식 (<code>$A1</code>)</strong>
+              수식은 반드시 <code>=</code>로 시작하고 결과는 논리값(TRUE/FALSE)이어야 합니다. 행 전체 적용 시 머리글을 제외한 데이터 첫 행 기준으로 <strong>열 고정 혼합참조(<code>$C2</code>)</strong>를 입력합니다.
+            </div>
+            <div class="cheat-item">
+              <strong>2. 기존 셀 서식 &lt; 조건부 서식</strong>
+              기존 일반 서식과 조건부 서식이 겹치고 조건을 만족하면 <strong>조건부 서식이 우선 적용</strong>됩니다.
+            </div>
+            <div class="cheat-item">
+              <strong>3. 규칙 충돌 시 상위 규칙 우선</strong>
+              규칙 관리자 목록에서 <strong>위쪽에 있는 규칙</strong>이 우선 적용됩니다. 충돌하지 않는 서식(글꼴 색 vs 채우기 색)은 함께 적용되며, <strong>'참이면 중지'</strong> 체크 시 하위 규칙은 평가하지 않습니다.
+            </div>
+            <div class="cheat-item">
+              <strong>4. 조건 불만족 시 서식 즉시 해제</strong>
+              값이 바뀌어 조건이 거짓이 되면 적용되었던 조건부 서식은 <strong>즉시 해제되어 원래 셀 서식으로 복귀</strong>합니다(규칙 자체는 유지).
+            </div>
+            <div class="cheat-item">
+              <strong>5. 지정 가능 항목 vs 불가 항목</strong>
+              <table class="compact-table" style="margin-top: var(--space-xs);">
+                <thead>
+                  <tr>
+                    <th>지정 가능 (4개 영역)</th>
+                    <th>지정 불가 (출제 함정)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>표시 형식, 글꼴(스타일·색·밑줄·취소선), 테두리, 채우기</td>
+                    <td>글꼴 종류(글꼴명), 글꼴 크기, 맞춤(정렬), 셀 보호</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span>출처: 컴퓨터활용능력 2급 필기 출제기준(Office 2021) 및 2과목 스프레드시트 일반 핵심 요약노트·기출 해설 기반 구성</span>
+      <span>[홈] → [스타일] → [조건부 서식] → [새 규칙 / 규칙 관리]</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        domain: `formula`,
+        domainLabel: `수식·혼합참조`,
+        freq: `최빈출`,
+        stem: `[A2:D5] 범위를 선택한 상태에서 국어 점수(C열)가 80점 이상인 '행 전체'에 채우기 서식을 지정하려고 한다. [새 서식 규칙]의 '수식을 사용하여 서식을 지정할 셀 결정'에 입력할 수식으로 옳은 것은?`,
+        exhibit: {
+          type: `table`,
+          caption: `선택 범위: A2:D5 (1행은 머리글이므로 선택 제외)`,
+          headers: [`A`, `B`, `C (국어)`, `D (영어)`],
+          rows: [
+            [`1`, `이름`, `반`, `국어`, `영어`],
+            [`2`, `김민수`, `1반`, `85`, `78`],
+            [`3`, `이서연`, `2반`, `72`, `90`],
+            [`4`, `박도윤`, `1반`, `94`, `88`],
+            [`5`, `최지우`, `2반`, `68`, `95`]
+          ]
+        },
+        choices: [
+          `=C2>=80`,
+          `=$C2>=80`,
+          `=C$2>=80`,
+          `=$C$2>=80`
+        ],
+        answer: 1,
+        hint: `행이 아래로 내려갈 때 행 번호(2, 3, 4…)는 바뀌어야 하고, 각 열(A, B, C, D)의 셀들이 모두 C열의 점수를 참조하도록 열 문자(C) 앞에는 $를 붙여 고정해야 합니다.`,
+        explain: `행 전체에 조건부 서식을 적용하려면 열은 고정하고 행은 상대적으로 변하는 열 고정 혼합참조(=$C2>=80)를 사용해야 합니다. A2, B2, C2, D2 모두 $C2를 바라보므로 C2가 80 이상이면 2행 전체에 서식이 적용됩니다.`,
+        trap: `① =C2>=80은 열까지 상대참조되어 B열은 D2를, C열은 E2를 참조하는 오류가 납니다. ③ =C$2>=80은 열 전체 강조용이며, ④ =$C$2>=80은 C2 셀 하나만 검사해 범위 전체가 함께 칠해집니다.`
+      },
+      {
+        id: 2,
+        domain: `formula`,
+        domainLabel: `수식·혼합참조`,
+        freq: `함정 단골`,
+        stem: `다음 중 조건부 서식의 '수식을 사용하여 서식을 지정할 셀 결정' 작성 규칙에 대한 설명으로 옳지 않은 것은?`,
+        exhibit: null,
+        choices: [
+          `수식은 반드시 등호(=)로 시작해야 한다.`,
+          `수식의 계산 결과는 논리값(TRUE 또는 FALSE)이 되도록 작성해야 한다.`,
+          `AND, OR, AVERAGE 등 엑셀 워크시트 함수를 수식에 활용할 수 있다.`,
+          `1행(머리글)까지 포함해 범위를 선택한 뒤 수식에 첫 데이터 행($A2)을 적으면 2행부터 정확히 적용된다.`
+        ],
+        answer: 3,
+        hint: `조건부 서식 수식에 입력하는 행 번호는 항상 '드래그로 선택한 범위의 맨 첫 번째 행'과 일치해야 합니다.`,
+        explain: `조건부 서식은 선택한 범위의 첫 번째 셀을 기준으로 상대참조를 확장합니다. 1행(머리글)까지 포함해 선택하고 수식에 $A2를 적으면 1행이 2행 값을 검사하게 되어 서식이 한 행씩 위로 밀리는 오답이 됩니다.`,
+        trap: `실제 시험과 실기에서 가장 많이 틀리는 함정입니다. 2행부터 서식을 주려면 반드시 머리글(1행)을 제외하고 A2부터 범위를 지정한 뒤 $A2로 수식을 작성해야 합니다.`
+      },
+      {
+        id: 3,
+        domain: `formula`,
+        domainLabel: `수식·혼합참조`,
+        freq: `함수 결합`,
+        stem: `[A2:E15] 범위에서 부서(B열)가 "영업부"이면서 실적(D열)이 전체 평균($D$2:$D$15) 이상인 '행 전체'에 글꼴 색을 빨강으로 지정하는 수식으로 옳은 것은?`,
+        exhibit: null,
+        choices: [
+          `=AND($B2="영업부", $D2>=AVERAGE($D$2:$D$15))`,
+          `=AND(B$2="영업부", D$2>=AVERAGE(D2:D15))`,
+          `=OR($B2="영업부", $D2>=AVERAGE($D$2:$D$15))`,
+          `=IF($B2="영업부", $D2>=AVERAGE($D$2:$D$15))`
+        ],
+        answer: 0,
+        hint: `'~이면서'는 두 조건을 모두 만족해야 하므로 AND 함수를 쓰고, 행 전체 적용은 열 고정($B2, $D2), 평균 범위는 변하지 않도록 절대참조($D$2:$D$15)를 사용해야 합니다.`,
+        explain: `두 조건을 동시에 만족해야 하므로 AND 함수를 사용하고, 각 조건의 비교 셀은 행 전체 적용을 위해 열 고정 혼합참조($B2, $D2)로 작성합니다. 또한 모든 행이 동일한 전체 평균과 비교해야 하므로 AVERAGE의 범위는 절대참조($D$2:$D$15)로 고정합니다.`,
+        trap: `②는 행 고정(B$2)과 상대참조 평균 범위가 잘못되었고, ③ OR은 둘 중 하나만 맞아도 참이 됩니다. ④ IF는 조건부 서식에서 TRUE/FALSE 논리식만 쓰는 자리에 불필요한 형태입니다.`
+      },
+      {
+        id: 4,
+        domain: `priority`,
+        domainLabel: `우선순위·동작`,
+        freq: `필수 개념`,
+        stem: `셀 [A1]에 기존 셀 서식으로 글꼴 색이 '파랑'으로 지정되어 있다. 이 셀에 '셀 값이 80 이상이면 글꼴 색을 빨강으로 지정'하는 조건부 서식을 추가한 뒤 값 85를 입력했을 때의 결과는?`,
+        exhibit: null,
+        choices: [
+          `기존에 설정된 일반 셀 서식이 우선하므로 파랑으로 표시된다.`,
+          `조건을 만족하므로 조건부 서식이 우선 적용되어 빨강으로 표시된다.`,
+          `두 서식이 혼합되어 보라색으로 표시된다.`,
+          `이미 서식이 지정된 셀에는 조건부 서식을 적용할 수 없다.`
+        ],
+        answer: 1,
+        hint: `일반 셀 서식과 조건부 서식이 동시에 존재할 때, 조건이 참이라면 화면에 우선권이 있는 쪽을 떠올려 보세요.`,
+        explain: `조건부 서식은 일반 셀 서식보다 우선순위가 높습니다. 따라서 셀 값 85가 조건(80 이상)을 만족하면 기존 글꼴 색(파랑) 대신 조건부 서식(빨강)이 우선 적용됩니다.`,
+        trap: `기존 서식이 먼저 지정되었더라도 조건이 참인 동안에는 항상 조건부 서식이 덮어씌워 우선 적용됩니다.`
+      },
+      {
+        id: 5,
+        domain: `priority`,
+        domainLabel: `우선순위·동작`,
+        freq: `최빈출`,
+        stem: `하나의 셀 범위에 둘 이상의 조건부 서식 규칙이 설정되어 서로 같은 서식 항목(예: 셀 채우기 색)이 충돌할 때의 적용 기준으로 옳은 것은?`,
+        exhibit: {
+          type: `rules`,
+          caption: `조건부 서식 규칙 관리자 목록 (예시)`,
+          items: [
+            `규칙 1 (위쪽): 셀 값 > 80 → 빨강 채우기`,
+            `규칙 2 (아래쪽): 셀 값 > 70 → 노랑 채우기`
+          ]
+        },
+        choices: [
+          `나중에 추가된 아래쪽(하위) 규칙이 항상 우선 적용된다.`,
+          `규칙 관리자 목록에서 위쪽(상위)에 위치한 규칙이 우선 적용된다.`,
+          `규칙이 충돌하면 #VALUE! 오류가 발생해 두 규칙 모두 해제된다.`,
+          `채우기 색이 더 어두운 규칙이 자동으로 우선 적용된다.`
+        ],
+        answer: 1,
+        hint: `[조건부 서식 규칙 관리자] 대화상자 상단에 규칙을 위(▲)·아래(▼)로 이동하는 버튼이 존재하는 이유를 생각해 보세요.`,
+        explain: `둘 이상의 조건부 서식 규칙이 충돌할 때는 [조건부 서식 규칙 관리자] 목록에서 위쪽(상위)에 있는 규칙이 우선 적용됩니다. 사용자는 ▲/▼ 버튼을 눌러 우선순위를 바꿀 수 있습니다.`,
+        trap: `'나중에 만든 규칙이 이긴다'고 착각하기 쉽지만, 규칙 관리자에서 새로 추가된 규칙은 보통 목록 맨 위에 올라가므로 '위쪽(상위) 규칙 우선'이라는 규칙 관리자의 순서가 기준입니다.`
+      },
+      {
+        id: 6,
+        domain: `priority`,
+        domainLabel: `우선순위·동작`,
+        freq: `고난도`,
+        stem: `다음 중 [조건부 서식 규칙 관리자]의 동작 원리에 대한 설명으로 옳지 않은 것은?`,
+        exhibit: null,
+        choices: [
+          `현재 시트나 선택 영역에 적용된 조건부 서식 규칙을 확인, 수정, 삭제할 수 있다.`,
+          `규칙 목록의 상·하 이동 단추를 이용해 규칙 간의 우선순위를 변경할 수 있다.`,
+          `두 규칙이 서로 충돌하지 않는 서식(예: 글꼴 색과 채우기 색)이라면 모두 참일 때 함께 적용될 수 있다.`,
+          `'참이면 중지' 옵션을 선택하면 조건을 만족할 때 해당 셀의 조건부 서식 적용을 즉시 해제한다.`
+        ],
+        answer: 3,
+        hint: `'참이면 중지(Stop If True)'는 현재 규칙을 취소하는 기능이 아니라, 그 아래쪽 규칙들을 계속 평가할지 멈출지를 결정합니다.`,
+        explain: `'참이면 중지'는 해당 규칙의 조건이 참일 때 그 규칙의 서식은 정상 적용하고, 목록 아래에 있는 하위 규칙들의 평가를 중단(무시)하는 기능입니다. 서식을 해제하는 기능이 아닙니다.`,
+        trap: `③번은 중요한 정설입니다: 하나는 글꼴 색, 하나는 채우기 색처럼 서식 항목이 겹치지 않으면 상위·하위 규칙이 동시에 적용될 수 있습니다(단, 상위에 '참이면 중지'가 켜져 있으면 하위 규칙은 적용되지 않음).`
+      },
+      {
+        id: 7,
+        domain: `priority`,
+        domainLabel: `우선순위·동작`,
+        freq: `최빈출`,
+        stem: `조건부 서식이 적용되어 있던 셀의 값을 수정하여 더 이상 조건을 만족하지 않게 되었을 때 나타나는 결과로 옳은 것은?`,
+        exhibit: null,
+        choices: [
+          `적용되었던 조건부 서식이 즉시 해제되고 원래의 셀 서식으로 되돌아간다.`,
+          `한 번 적용된 서식은 사용자가 [서식 지우기]를 누르기 전까지 그대로 유지된다.`,
+          `조건부 서식 규칙 자체가 목록에서 영구 삭제된다.`,
+          `셀의 값이 지워지고 오류 메시지 #N/A가 표시된다.`
+        ],
+        answer: 0,
+        hint: `조건부 서식은 셀 값이 바뀔 때마다 실시간으로 참/거짓을 다시 계산합니다. 규칙은 남아 있고 '표시 서식'만 어떻게 되는지 확인하세요.`,
+        explain: `셀 값이 변경되어 조건을 만족하지 않게 되면(FALSE), 적용되었던 조건부 서식은 즉시 해제되어 원래의 일반 셀 서식으로 돌아갑니다. 규칙 자체는 삭제되지 않으므로 다시 조건을 만족하면 서식이 즉시 다시 나타납니다.`,
+        trap: `②, ③처럼 서식이 고정되거나 규칙이 지워진다고 오해하기 쉽지만, 동적으로 실시간 재평가되는 것이 조건부 서식의 핵심입니다.`
+      },
+      {
+        id: 8,
+        domain: `types`,
+        domainLabel: `지정항목·규칙유형`,
+        freq: `최빈출`,
+        stem: `조건부 서식의 [새 서식 규칙] → [서식] 대화상자에서 조건을 만족할 때 변경할 수 없는 항목끼리 짝지어진 것은?`,
+        exhibit: {
+          type: `tabs`,
+          caption: `조건부 서식의 '셀 서식' 대화상자 구성`,
+          tabs: [`표시 형식`, `글꼴`, `테두리`, `채우기`]
+        },
+        choices: [
+          `글꼴 색, 굵게/기울임꼴 스타일`,
+          `셀 테두리 스타일, 테두리 색`,
+          `글꼴 종류(예: 맑은 고딕 → 궁서), 글꼴 크기`,
+          `숫자 표시 형식, 글꼴 취소선`
+        ],
+        answer: 2,
+        hint: `조건부 서식에서 행 높이나 열 너비가 바뀌어 표 레이아웃이 흔들리는 것을 막기 위해 비활성화(제한)된 글꼴 속성을 찾으세요.`,
+        explain: `조건부 서식에서는 표시 형식, 글꼴(스타일, 밑줄, 색, 취소선), 테두리, 채우기를 지정할 수 있지만, 글꼴 종류(글꼴명)와 글꼴 크기, 맞춤(정렬), 셀 보호는 지정할 수 없습니다.`,
+        trap: `'글꼴' 탭이 있다고 해서 글꼴의 모든 속성을 바꿀 수 있는 것은 아닙니다. 글꼴 종류와 크기는 회색으로 비활성화되어 변경할 수 없습니다.`
+      },
+      {
+        id: 9,
+        domain: `types`,
+        domainLabel: `지정항목·규칙유형`,
+        freq: `필수 개념`,
+        stem: `다음 중 조건부 서식의 주요 규칙 유형과 그 기능에 대한 설명으로 옳지 않은 것은?`,
+        exhibit: null,
+        choices: [
+          `데이터 막대: 셀 값의 크기에 비례하여 셀 안에 가로 막대 형태로 시각화한다.`,
+          `색조: 값의 크기 분포에 따라 2색 또는 3색 그라데이션으로 배경색을 구분한다.`,
+          `상위/하위 규칙: 상위 N개, 상위 N%, 평균 초과/미만 등의 조건에 맞는 셀에 서식을 적용한다.`,
+          `아이콘 집합: 문자 데이터가 입력된 셀의 글자 수에 비례해 자동으로 화살표 아이콘을 표시한다.`
+        ],
+        answer: 3,
+        hint: `데이터 막대, 색조, 아이콘 집합은 값의 '크고 작음'을 백분율·숫자·백분위수로 비교하는 규칙입니다.`,
+        explain: `아이콘 집합, 데이터 막대, 색조는 수치(숫자) 데이터의 값 크기를 비교하여 시각화하는 규칙입니다. 문자 데이터의 글자 수를 기준으로 아이콘을 자동으로 표시하는 기능은 아닙니다.`,
+        trap: `①, ②, ③은 모두 조건부 서식 리본 메뉴에서 기본 제공하는 정확한 규칙 유형입니다.`
+      },
+      {
+        id: 10,
+        domain: `formula`,
+        domainLabel: `수식·혼합참조`,
+        freq: `변형 기출`,
+        stem: `[B2:F6] 범위를 선택한 상태에서 조건부 서식 수식으로 '=B$2>=90'을 입력하고 노랑 채우기를 지정하였다. 이 규칙의 적용 결과로 옳은 것은?`,
+        exhibit: null,
+        choices: [
+          `2행의 값만 검사하여 조건을 만족하는 열(세로) 전체에 노랑 채우기가 적용된다.`,
+          `B열의 값만 검사하여 조건을 만족하는 행(가로) 전체에 노랑 채우기가 적용된다.`,
+          `B2 셀 하나만 검사하여 [B2:F6] 범위 전체가 노랑으로 채워진다.`,
+          `각 셀이 자기 자신의 값만 90 이상인지 확인하여 개별 셀에만 적용된다.`
+        ],
+        answer: 0,
+        hint: `=B$2에서 $ 기호가 열 문자(B)가 아닌 행 번호(2) 앞에 붙어 있습니다. 열은 이동하고 행만 2행으로 고정됩니다.`,
+        explain: `=B$2>=90은 행 번호 2만 고정된 행 고정 혼합참조입니다. 따라서 B열~F열 각 셀이 모두 2행(B2, C2, D2, E2, F2)의 값을 참조하므로, 2행 값이 90 이상인 열(세로) 전체에 서식이 적용됩니다.`,
+        trap: `행 전체 서식은 열 고정($B2), 열 전체 서식은 행 고정(B$2)이라는 대칭 구조를 정확히 구분해야 합니다.`
+      },
+      {
+        id: 11,
+        domain: `types`,
+        domainLabel: `지정항목·규칙유형`,
+        freq: `기능 구분`,
+        stem: `다음 중 [홈] → [스타일] → [조건부 서식] 기능만으로 수행할 수 없는 작업은?`,
+        exhibit: null,
+        choices: [
+          `지정한 범위에서 중복 값이나 고유한 값만 골라 색상을 다르게 표시한다.`,
+          `특정 문자열(예: "미달")을 포함하는 셀만 강조 표시한다.`,
+          `어제, 오늘, 지난주, 다음 달 등 날짜 발생 기간에 맞는 셀을 강조한다.`,
+          `조건을 만족하는 행만 화면에 남기고 조건에 맞지 않는 나머지 행을 숨긴다.`
+        ],
+        answer: 3,
+        hint: `조건부 서식은 셀의 '보이는 서식'만 바꿀 뿐, 행을 숨기거나 데이터 목록을 걸러내는 기능이 아닙니다.`,
+        explain: `조건에 맞는 행만 표시하고 나머지 행을 숨기는 것은 [데이터] → [정렬 및 필터]의 '필터(자동 필터/고급 필터)' 기능입니다. 조건부 서식은 행을 숨기지 않고 서식만 변경합니다.`,
+        trap: `① '고유 또는 중복 값', ② '텍스트 포함', ③ '발생 날짜'는 모두 [셀 강조 규칙]에서 기본 제공하는 조건부 서식 기능입니다.`
+      },
+      {
+        id: 12,
+        domain: `types`,
+        domainLabel: `지정항목·규칙유형`,
+        freq: `종합 정리`,
+        stem: `다음 중 엑셀(Microsoft Office 2021 기준)의 조건부 서식에 관한 설명으로 가장 옳은 것은?`,
+        exhibit: null,
+        choices: [
+          `조건부 서식으로 적용된 배경색과 테두리는 워크시트 인쇄 시 출력되지 않는다.`,
+          `하나의 셀 범위에는 최대 3개까지만 조건부 서식 규칙을 설정할 수 있다.`,
+          `조건부 서식의 [새 서식 규칙]에서 '고유 또는 중복 값만 서식 지정'을 이용하면 중복된 값뿐만 아니라 유일한(고유) 값도 선택해 강조할 수 있다.`,
+          `조건부 서식을 설정한 셀은 일반 셀 서식을 수정할 수 없도록 잠금 처리된다.`
+        ],
+        answer: 2,
+        hint: `'고유 또는 중복 값만 서식 지정' 규칙 내부의 드롭다운 목록에서 두 가지 옵션을 모두 선택할 수 있는지 떠올려 보세요.`,
+        explain: `③번이 옳습니다. '고유 또는 중복 값만 서식 지정' 규칙에서는 드롭다운을 통해 '중복' 또는 '고유' 중 원하는 쪽을 선택해 서식을 지정할 수 있습니다.`,
+        trap: `① 조건부 서식도 일반 서식과 똑같이 인쇄됩니다(단, 페이지 설정에서 '흑백으로' 체크 시 색은 흑백 처리). ② 규칙 최대 3개 제한은 구버전(2003) 이야기이며 최신 시험 기준(2021)에서는 제한 없이 여러 규칙을 설정할 수 있습니다. ④ 셀 잠금과는 무관합니다.`
+      }
+    ];
+
+    const SIM_DATA = [
+      { name: `김민수`, cls: `1반`, kor: 85, eng: 78 },
+      { name: `이서연`, cls: `2반`, kor: 72, eng: 90 },
+      { name: `박도윤`, cls: `1반`, kor: 94, eng: 88 },
+      { name: `최지우`, cls: `2반`, kor: 68, eng: 95 }
+    ];
+
+    const PRIO_RULES_DEFAULT = [
+      { id: `r80`, threshold: 80, label: `셀 값 > 80 → 빨강 채우기`, cls: `is-cf-red`, swatch: `swatch-red`, textDesc: `빨강 채우기(조건부 서식)` },
+      { id: `r70`, threshold: 70, label: `셀 값 > 70 → 노랑 채우기`, cls: `is-cf-yellow`, swatch: `swatch-yellow`, textDesc: `노랑 채우기(조건부 서식)` }
+    ];
+
+    let appState = {
+      mode: `all`,
+      currentIndex: 0,
+      answers: {},
+      hintsOpened: {},
+      retryIds: [],
+      retryAnswers: {},
+      showSummary: false,
+      labTab: `ref`,
+      simFormula: `col`,
+      prioValue: 95,
+      prioRuleOrder: [`r80`, `r70`],
+      prioStopIfTrue: false
+    };
+
+    function getActiveQuestionList() {
+      if (appState.mode === `retry`) {
+        return QUESTIONS.filter(function(q) {
+          return appState.retryIds.indexOf(q.id) !== -1;
+        });
+      }
+      if (appState.mode === `all`) {
+        return QUESTIONS;
+      }
+      return QUESTIONS.filter(function(q) {
+        return q.domain === appState.mode;
+      });
+    }
+
+    function getAnswerMapForCurrentMode() {
+      return appState.mode === `retry` ? appState.retryAnswers : appState.answers;
+    }
+
+    function getWrongQuestionIds() {
+      return QUESTIONS.filter(function(q) {
+        const chosen = appState.answers[q.id];
+        return chosen !== undefined && chosen !== q.answer;
+      }).map(function(q) {
+        return q.id;
+      });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors silently in non-hosted fallback
+        }
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      appState = {
+        mode: saved.mode || `all`,
+        currentIndex: typeof saved.currentIndex === `number` ? saved.currentIndex : 0,
+        answers: saved.answers && typeof saved.answers === `object` ? saved.answers : {},
+        hintsOpened: saved.hintsOpened && typeof saved.hintsOpened === `object` ? saved.hintsOpened : {},
+        retryIds: Array.isArray(saved.retryIds) ? saved.retryIds : [],
+        retryAnswers: saved.retryAnswers && typeof saved.retryAnswers === `object` ? saved.retryAnswers : {},
+        showSummary: Boolean(saved.showSummary),
+        labTab: saved.labTab || `ref`,
+        simFormula: saved.simFormula || `col`,
+        prioValue: typeof saved.prioValue === `number` ? saved.prioValue : 95,
+        prioRuleOrder: Array.isArray(saved.prioRuleOrder) && saved.prioRuleOrder.length === 2 ? saved.prioRuleOrder : [`r80`, `r70`],
+        prioStopIfTrue: Boolean(saved.prioStopIfTrue)
+      };
+      if (appState.mode === `retry` && appState.retryIds.length === 0) {
+        appState.mode = `all`;
+      }
+    }
+
+    function renderKPIs() {
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(appState.answers);
+      const answeredCount = answeredIds.length;
+      let correctCount = 0;
+      answeredIds.forEach(function(idStr) {
+        const q = QUESTIONS.find(function(item) { return String(item.id) === String(idStr); });
+        if (q && appState.answers[idStr] === q.answer) {
+          correctCount += 1;
+        }
+      });
+      const wrongCount = answeredCount - correctCount;
+      const hintsCount = Object.keys(appState.hintsOpened).filter(function(k) {
+        return k.indexOf(`view_`) !== 0 && appState.hintsOpened[k];
+      }).length;
+
+      const kpiProg = document.getElementById(`kpi-progress`);
+      const kpiProgSub = document.getElementById(`kpi-progress-sub`);
+      const kpiScore = document.getElementById(`kpi-score`);
+      const kpiScoreSub = document.getElementById(`kpi-score-sub`);
+      const kpiWrong = document.getElementById(`kpi-wrong`);
+      const kpiWrongSub = document.getElementById(`kpi-wrong-sub`);
+      const kpiHints = document.getElementById(`kpi-hints`);
+      const countRetry = document.getElementById(`count-retry`);
+      const tabRetry = document.getElementById(`tab-retry`);
+
+      if (kpiProg) kpiProg.textContent = `${answeredCount} / ${total}`;
+      if (kpiProgSub) {
+        const left = total - answeredCount;
+        kpiProgSub.textContent = left === 0 ? `전체 문항 풀이 완료` : `미풀이 ${left}문항`;
+      }
+
+      if (kpiScore) {
+        kpiScore.classList.remove(`is-positive`, `is-error`);
+        if (answeredCount === 0) {
+          kpiScore.textContent = `—`;
+        } else {
+          const pct = Math.round((correctCount / answeredCount) * 100);
+          kpiScore.textContent = `${pct}점`;
+          if (pct >= 60) kpiScore.classList.add(`is-positive`);
+          else kpiScore.classList.add(`is-error`);
+        }
+      }
+      if (kpiScoreSub) {
+        if (answeredCount === 0) {
+          kpiScoreSub.textContent = `합격 기준 과목당 40점·평균 60점↑`;
+        } else {
+          kpiScoreSub.textContent = `${answeredCount}문항 중 ${correctCount}문항 정답`;
+        }
+      }
+
+      if (kpiWrong) {
+        kpiWrong.textContent = `${wrongCount}`;
+        kpiWrong.classList.toggle(`is-error`, wrongCount > 0);
+        kpiWrong.classList.toggle(`is-positive`, answeredCount > 0 && wrongCount === 0);
+      }
+      if (kpiWrongSub) {
+        kpiWrongSub.textContent = wrongCount > 0 ? `오답 재도전 탭에서 바로 복습` : `오답이 없습니다`;
+      }
+      if (kpiHints) kpiHints.textContent = `${hintsCount}`;
+
+      if (countRetry) countRetry.textContent = `${wrongCount}`;
+      if (tabRetry) {
+        tabRetry.disabled = wrongCount === 0;
+      }
+    }
+
+    function renderModeTabs() {
+      const map = [
+        { id: `tab-all`, mode: `all` },
+        { id: `tab-formula`, mode: `formula` },
+        { id: `tab-priority`, mode: `priority` },
+        { id: `tab-types`, mode: `types` },
+        { id: `tab-retry`, mode: `retry` }
+      ];
+      map.forEach(function(item) {
+        const el = document.getElementById(item.id);
+        if (!el) return;
+        const active = appState.mode === item.mode;
+        el.classList.toggle(`is-active`, active);
+        el.setAttribute(`aria-selected`, active ? `true` : `false`);
+      });
+
+      const summaryBtn = document.getElementById(`toggle-summary-btn`);
+      if (summaryBtn) {
+        summaryBtn.innerHTML = appState.showSummary
+          ? `<span>문항 화면으로 돌아가기</span>`
+          : `<span>결과 리포트 보기</span>`;
+      }
+    }
+
+    function renderExhibit(exhibit) {
+      const box = document.getElementById(`q-exhibit-box`);
+      if (!box) return;
+      if (!exhibit) {
+        box.classList.add(`is-hidden`);
+        box.innerHTML = ``;
+        return;
+      }
+      box.classList.remove(`is-hidden`);
+
+      if (exhibit.type === `table`) {
+        const headerCells = exhibit.headers.map(function(h) {
+          return `<th>${h}</th>`;
+        }).join(``);
+        const bodyRows = exhibit.rows.map(function(row, rIdx) {
+          const rowNum = row[0];
+          const dataCells = row.slice(1).map(function(cell) {
+            const cls = rIdx === 0 ? `is-hdr-cell` : (isNaN(Number(cell)) ? `` : `is-num`);
+            return `<td class="${cls}">${cell}</td>`;
+          }).join(``);
+          return `<tr><td class="is-row-hdr">${rowNum}</td>${dataCells}</tr>`;
+        }).join(``);
+        box.innerHTML = `
+          <div class="exhibit-caption"><span>${exhibit.caption}</span><span>EXCEL SHEET</span></div>
+          <div class="excel-wrap">
+            <table class="excel-table">
+              <thead><tr><th></th>${headerCells}</tr></thead>
+              <tbody>${bodyRows}</tbody>
+            </table>
+          </div>
+        `;
+      } else if (exhibit.type === `rules`) {
+        const listHtml = exhibit.items.map(function(item, idx) {
+          return `<div class="rule-row"><span>${item}</span><span class="mono-label">RULE ${idx + 1}</span></div>`;
+        }).join(``);
+        box.innerHTML = `
+          <div class="exhibit-caption"><span>${exhibit.caption}</span><span>RULE MANAGER</span></div>
+          <div class="rule-stack">${listHtml}</div>
+        `;
+      } else if (exhibit.type === `tabs`) {
+        const tabsHtml = exhibit.tabs.map(function(t) {
+          return `<span class="tag-pill">${t}</span>`;
+        }).join(``);
+        box.innerHTML = `
+          <div class="exhibit-caption"><span>${exhibit.caption}</span><span>FORMAT DIALOG</span></div>
+          <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">${tabsHtml}</div>
+        `;
+      }
+    }
+
+    function renderNavigator(list, answerMap) {
+      const container = document.getElementById(`q-dots-container`);
+      const modeLabel = document.getElementById(`nav-mode-label`);
+      const progLabel = document.getElementById(`nav-progress-label`);
+      if (!container) return;
+
+      const modeTitles = {
+        all: `전체 실전 12문항 — 번호를 눌러 이동`,
+        formula: `수식·혼합참조 집중 4문항`,
+        priority: `우선순위·동작원리 집중 4문항`,
+        types: `지정항목·규칙유형 집중 4문항`,
+        retry: `오답 재도전 모드 — 틀린 ${list.length}문항만 집중 복습`
+      };
+      if (modeLabel) modeLabel.textContent = modeTitles[appState.mode] || ``;
+
+      let doneCount = 0;
+      list.forEach(function(q) {
+        if (answerMap[q.id] !== undefined) doneCount += 1;
+      });
+      if (progLabel) progLabel.textContent = `${doneCount} / ${list.length} DONE`;
+
+      container.innerHTML = list.map(function(q, idx) {
+        const chosen = answerMap[q.id];
+        const classes = [`q-dot`];
+        if (idx === appState.currentIndex && !appState.showSummary) classes.push(`is-current`);
+        if (chosen !== undefined) {
+          classes.push(chosen === q.answer ? `is-correct` : `is-wrong`);
+        }
+        const numStr = String(q.id).padStart(2, `0`);
+        return `<button type="button" class="${classes.join(` `)}" onclick="jumpToQuestion(${idx})" aria-label="${q.id}번 문항으로 이동">${numStr}</button>`;
+      }).join(``);
+    }
+
+    function renderQuestionCard() {
+      const list = getActiveQuestionList();
+      const quizCard = document.getElementById(`quiz-card`);
+      const summaryCard = document.getElementById(`summary-card`);
+      if (!quizCard || !summaryCard) return;
+
+      if (appState.showSummary || list.length === 0) {
+        quizCard.classList.add(`is-hidden`);
+        summaryCard.classList.remove(`is-hidden`);
+        renderNavigator(list, getAnswerMapForCurrentMode());
+        renderSummary();
+        return;
+      }
+
+      quizCard.classList.remove(`is-hidden`);
+      summaryCard.classList.add(`is-hidden`);
+
+      if (appState.currentIndex >= list.length) appState.currentIndex = list.length - 1;
+      if (appState.currentIndex < 0) appState.currentIndex = 0;
+
+      const q = list[appState.currentIndex];
+      const answerMap = getAnswerMapForCurrentMode();
+      const userChoice = answerMap[q.id];
+      const isAnswered = userChoice !== undefined;
+
+      renderNavigator(list, answerMap);
+
+      const numLabel = document.getElementById(`q-number-label`);
+      const catTag = document.getElementById(`q-category-tag`);
+      const retryBadge = document.getElementById(`q-retry-badge`);
+      const freqTag = document.getElementById(`q-freq-tag`);
+      const stemEl = document.getElementById(`q-stem-text`);
+
+      if (numLabel) {
+        const idxStr = String(appState.currentIndex + 1).padStart(2, `0`);
+        const totStr = String(list.length).padStart(2, `0`);
+        numLabel.textContent = `Q${idxStr} / ${totStr} (기출 #${q.id})`;
+      }
+      if (catTag) catTag.textContent = q.domainLabel;
+      if (retryBadge) retryBadge.classList.toggle(`is-hidden`, appState.mode !== `retry`);
+      if (freqTag) freqTag.textContent = q.freq;
+      if (stemEl) stemEl.textContent = q.stem;
+
+      renderExhibit(q.exhibit);
+
+      // Hint state (session per view + tracked)
+      const hintBtn = document.getElementById(`hint-toggle-btn`);
+      const hintLabel = document.getElementById(`hint-btn-label`);
+      const hintBox = document.getElementById(`hint-box`);
+      const hintText = document.getElementById(`hint-body-text`);
+      const isHintOpen = Boolean(appState.hintsOpened[`view_${q.id}`]);
+
+      if (hintBtn) hintBtn.setAttribute(`aria-expanded`, isHintOpen ? `true` : `false`);
+      if (hintLabel) hintLabel.textContent = isHintOpen ? `힌트 닫기` : `힌트 보기`;
+      if (hintBox) hintBox.classList.toggle(`is-hidden`, !isHintOpen);
+      if (hintText) hintText.textContent = q.hint;
+
+      // Choices
+      const choicesEl = document.getElementById(`choices-container`);
+      const circled = [`1`, `2`, `3`, `4`];
+      if (choicesEl) {
+        choicesEl.innerHTML = q.choices.map(function(choiceText, idx) {
+          const classes = [`choice-btn`];
+          let statusText = ``;
+          if (isAnswered) {
+            if (idx === q.answer) {
+              classes.push(`is-correct-choice`);
+              statusText = `정답`;
+            } else if (idx === userChoice) {
+              classes.push(`is-wrong-choice`);
+              statusText = `내 선택`;
+            } else {
+              classes.push(`is-dimmed`);
+            }
+          }
+          return `
+            <button type="button" class="${classes.join(` `)}" onclick="selectAnswer(${idx})" ${isAnswered ? `disabled` : ``}>
+              <span class="choice-num">${circled[idx]}</span>
+              <span class="choice-text">${choiceText}</span>
+              <span class="choice-status">${statusText}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      // Immediate Explanation
+      const expPanel = document.getElementById(`explain-panel`);
+      const expVerdict = document.getElementById(`explain-verdict-text`);
+      const expMain = document.getElementById(`explain-main-text`);
+      const expTrap = document.getElementById(`explain-trap-text`);
+      if (expPanel) {
+        if (isAnswered) {
+          const isCorrect = userChoice === q.answer;
+          expPanel.classList.remove(`is-hidden`);
+          expPanel.classList.toggle(`is-wrong`, !isCorrect);
+          if (expVerdict) {
+            expVerdict.textContent = isCorrect
+              ? `정답입니다! (${q.answer + 1}번)`
+              : `오답입니다. 선택한 보기: ${userChoice + 1}번 · 정답: ${q.answer + 1}번`;
+          }
+          if (expMain) expMain.textContent = q.explain;
+          if (expTrap) expTrap.textContent = q.trap;
+        } else {
+          expPanel.classList.add(`is-hidden`);
+        }
+      }
+
+      // Nav Buttons
+      const prevBtn = document.getElementById(`prev-btn`);
+      const nextBtn = document.getElementById(`next-btn`);
+      const nextLabel = document.getElementById(`next-btn-label`);
+      const finishRetryBtn = document.getElementById(`finish-retry-btn`);
+      const finishRetryLabel = document.getElementById(`finish-retry-label`);
+
+      if (prevBtn) prevBtn.disabled = appState.currentIndex === 0;
+
+      const allAnsweredInMode = list.every(function(item) {
+        return answerMap[item.id] !== undefined;
+      });
+      if (nextBtn && nextLabel) {
+        if (appState.currentIndex === list.length - 1) {
+          nextLabel.textContent = `결과 리포트 보기 →`;
+          nextBtn.disabled = false;
+        } else {
+          nextLabel.textContent = `다음 문항 →`;
+          nextBtn.disabled = false;
+        }
+      }
+
+      const wrongIds = getWrongQuestionIds();
+      if (finishRetryBtn && finishRetryLabel) {
+        if (allAnsweredInMode && wrongIds.length > 0 && appState.mode !== `retry`) {
+          finishRetryBtn.classList.remove(`is-hidden`);
+          finishRetryLabel.textContent = `오답 재도전 (${wrongIds.length}문항)`;
+        } else {
+          finishRetryBtn.classList.add(`is-hidden`);
+        }
+      }
+    }
+
+    function renderSummary() {
+      const answeredIds = Object.keys(appState.answers);
+      const total = QUESTIONS.length;
+      let correctTotal = 0;
+      answeredIds.forEach(function(idStr) {
+        const q = QUESTIONS.find(function(item) { return String(item.id) === String(idStr); });
+        if (q && appState.answers[idStr] === q.answer) correctTotal += 1;
+      });
+
+      const pctAll = answeredIds.length === 0 ? 0 : Math.round((correctTotal / total) * 100);
+      const pctSolved = answeredIds.length === 0 ? 0 : Math.round((correctTotal / answeredIds.length) * 100);
+      const wrongIds = getWrongQuestionIds();
+
+      const headlineEl = document.getElementById(`summary-headline`);
+      const scoreNumEl = document.getElementById(`summary-score-num`);
+      const verdictPill = document.getElementById(`summary-verdict-pill`);
+
+      if (headlineEl) {
+        if (appState.mode === `retry`) {
+          const retryTotal = appState.retryIds.length;
+          let retryCorrect = 0;
+          appState.retryIds.forEach(function(id) {
+            const q = QUESTIONS.find(function(item) { return item.id === id; });
+            if (q && appState.retryAnswers[id] === q.answer) retryCorrect += 1;
+          });
+          headlineEl.textContent = `오답 재도전 결과 (${retryCorrect} / ${retryTotal} 해결)`;
+        } else {
+          headlineEl.textContent = answeredIds.length === total
+            ? `12문항 실전 학습 완료`
+            : `현재까지 풀이 결과 (${answeredIds.length} / ${total} 완료)`;
+        }
+      }
+
+      if (scoreNumEl) scoreNumEl.textContent = `${pctAll}점`;
+      if (verdictPill) {
+        verdictPill.classList.remove(`is-retry`, `is-warning`);
+        if (answeredIds.length === 0) {
+          verdictPill.textContent = `풀이 시작 전`;
+        } else if (pctSolved >= 80 && answeredIds.length === total) {
+          verdictPill.textContent = `합격 안정권`;
+        } else if (pctSolved >= 60) {
+          verdictPill.textContent = `합격 기준 충족 (60점↑)`;
+        } else {
+          verdictPill.textContent = `보완 필요 (오답 복습 권장)`;
+          verdictPill.classList.add(`is-retry`);
+        }
+      }
+
+      // Domain Breakdown
+      const domains = [
+        { key: `formula`, label: `수식·혼합참조 ($A1)`, cls: `` },
+        { key: `priority`, label: `우선순위·서식 해제`, cls: `is-d2` },
+        { key: `types`, label: `지정항목·규칙유형`, cls: `is-d3` }
+      ];
+      const barsEl = document.getElementById(`summary-domain-bars`);
+      if (barsEl) {
+        barsEl.innerHTML = domains.map(function(d) {
+          const dQs = QUESTIONS.filter(function(q) { return q.domain === d.key; });
+          let dCorrect = 0;
+          let dAnswered = 0;
+          dQs.forEach(function(q) {
+            if (appState.answers[q.id] !== undefined) {
+              dAnswered += 1;
+              if (appState.answers[q.id] === q.answer) dCorrect += 1;
+            }
+          });
+          const dPct = Math.round((dCorrect / dQs.length) * 100);
+          return `
+            <div class="domain-row">
+              <div class="domain-row-top">
+                <strong>${d.label}</strong>
+                <span class="mono-label">${dCorrect} / ${dQs.length} 정답 (${dAnswered}/${dQs.length} 풀이)</span>
+              </div>
+              <div class="domain-bar-track">
+                <div class="domain-bar-fill ${d.cls}" style="width: ${dPct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // Wrong list
+      const wrongListEl = document.getElementById(`summary-wrong-list`);
+      const retryBtn = document.getElementById(`summary-retry-wrong-btn`);
+      const retryBtnText = document.getElementById(`summary-retry-btn-text`);
+
+      if (wrongListEl) {
+        if (wrongIds.length === 0) {
+          wrongListEl.classList.remove(`is-hidden`);
+          wrongListEl.innerHTML = answeredIds.length === 0
+            ? `<p style="margin:0; color: var(--on-surface-variant);">아직 풀이한 문항이 없습니다. 문항 화면에서 문제를 풀어 보세요.</p>`
+            : `<p style="margin:0; color: var(--on-positive-container); font-weight: 600;">현재까지 틀린 문제가 없습니다! 모든 오답을 정복했습니다.</p>`;
+        } else {
+          wrongListEl.classList.remove(`is-hidden`);
+          const itemsHtml = wrongIds.map(function(id) {
+            const q = QUESTIONS.find(function(item) { return item.id === id; });
+            return `
+              <div class="wrong-review-item">
+                <div>
+                  <span class="mono-label" style="margin-right: var(--space-xs);">Q${String(q.id).padStart(2, `0`)}</span>
+                  <span>${q.domainLabel} — ${q.stem.slice(0, 42)}…</span>
+                </div>
+                <span class="tag-pill is-retry">정답 ${q.answer + 1}번</span>
+              </div>
+            `;
+          }).join(``);
+          wrongListEl.innerHTML = `<p class="explain-label" style="margin-bottom: var(--space-xs);">틀린 문항 목록 (${wrongIds.length}문항)</p>${itemsHtml}`;
+        }
+      }
+
+      if (retryBtn && retryBtnText) {
+        retryBtn.disabled = wrongIds.length === 0;
+        retryBtnText.textContent = wrongIds.length > 0
+          ? `틀린 문제만 다시 풀기 (${wrongIds.length}문항)`
+          : `다시 풀 오답 없음`;
+      }
+    }
+
+    function renderSimRef() {
+      const fxMap = {
+        col: `=$C2>=80`,
+        rel: `=C2>=80`,
+        row: `=C$2>=80`,
+        abs: `=$C$2>=80`
+      };
+      const noteMap = {
+        col: `정답 패턴 ($C2): 열(C)이 고정되어 A~D열 모두가 자기 행의 C열(국어 점수)을 검사합니다. 85점(2행), 94점(4행)인 행 전체가 강조됩니다.`,
+        rel: `오답 패턴 (C2): 열과 행이 모두 이동합니다. A열은 C열을, B열은 D열(영어)을, C·D열은 빈 셀(E·F열)을 검사해 의도와 전혀 다르게 엇갈립니다.`,
+        row: `오답 패턴 (C$2): 행(2)이 고정되어 모든 행이 2행의 값만 검사합니다. A열은 C2(85≥80 → 참)를 참조해 A열 세로 전체가 칠해지고, B·C·D열은 D2(78)·E2·F2를 참조해 칠해지지 않습니다.`,
+        abs: `오답 패턴 ($C$2): 열과 행이 모두 고정되어 범위 내 모든 셀이 오직 C2(85>=80 → TRUE)만 참조하므로 표 전체가 모두 칠해집니다.`
+      };
+
+      [`col`, `rel`, `row`, `abs`].forEach(function(key) {
+        const btn = document.getElementById(`sim-f-${key}`);
+        if (btn) btn.classList.toggle(`is-selected`, appState.simFormula === key);
+      });
+
+      const fxDisplay = document.getElementById(`sim-fx-display`);
+      const noteEl = document.getElementById(`sim-formula-note`);
+      const tbody = document.getElementById(`sim-excel-tbody`);
+      if (fxDisplay) fxDisplay.textContent = fxMap[appState.simFormula];
+      if (noteEl) noteEl.textContent = noteMap[appState.simFormula];
+      if (!tbody) return;
+
+      const hdrRow = `
+        <tr>
+          <td class="is-row-hdr">1</td>
+          <td class="is-hdr-cell">이름</td>
+          <td class="is-hdr-cell">반</td>
+          <td class="is-hdr-cell">국어</td>
+          <td class="is-hdr-cell">영어</td>
+        </tr>
+      `;
+
+      const dataRows = SIM_DATA.map(function(row, rIdx) {
+        const excelRow = rIdx + 2;
+        const cols = [
+          { val: row.name, num: false },
+          { val: row.cls, num: false },
+          { val: row.kor, num: true },
+          { val: row.eng, num: true }
+        ];
+        const tds = cols.map(function(cell, cIdx) {
+          // Determine what Excel evaluates at (excelRow, colIndex cIdx: 0=A, 1=B, 2=C, 3=D)
+          // Base reference in A2 is C2 (col offset +2 from A).
+          let highlight = false;
+          if (appState.simFormula === `col`) {
+            highlight = row.kor >= 80;
+          } else if (appState.simFormula === `rel`) {
+            // A->C(idx2), B->D(idx3), C->E(empty=0), D->F(empty=0)
+            const targetCol = cIdx + 2;
+            const targetVal = targetCol === 2 ? row.kor : (targetCol === 3 ? row.eng : 0);
+            highlight = targetVal >= 80;
+          } else if (appState.simFormula === `row`) {
+            // Row fixed at row 2 (SIM_DATA[0]), col shifts: A->C2(85), B->D2(78), C->E2(0), D->F2(0)
+            const targetCol = cIdx + 2;
+            const row2 = SIM_DATA[0];
+            const targetVal = targetCol === 2 ? row2.kor : (targetCol === 3 ? row2.eng : 0);
+            highlight = targetVal >= 80;
+          } else if (appState.simFormula === `abs`) {
+            highlight = SIM_DATA[0].kor >= 80;
+          }
+          const clsList = [];
+          if (cell.num) clsList.push(`is-num`);
+          if (highlight) clsList.push(`cf-green`);
+          return `<td class="${clsList.join(` `)}">${cell.val}</td>`;
+        }).join(``);
+        return `<tr><td class="is-row-hdr">${excelRow}</td>${tds}</tr>`;
+      }).join(``);
+
+      tbody.innerHTML = hdrRow + dataRows;
+    }
+
+    function renderSimPrio() {
+      const refTabBtn = document.getElementById(`lab-tab-ref`);
+      const prioTabBtn = document.getElementById(`lab-tab-prio`);
+      const refPanel = document.getElementById(`lab-panel-ref`);
+      const prioPanel = document.getElementById(`lab-panel-prio`);
+      if (refTabBtn) {
+        refTabBtn.classList.toggle(`is-active`, appState.labTab === `ref`);
+        refTabBtn.setAttribute(`aria-selected`, appState.labTab === `ref` ? `true` : `false`);
+      }
+      if (prioTabBtn) {
+        prioTabBtn.classList.toggle(`is-active`, appState.labTab === `prio`);
+        prioTabBtn.setAttribute(`aria-selected`, appState.labTab === `prio` ? `true` : `false`);
+      }
+      if (refPanel) refPanel.classList.toggle(`is-hidden`, appState.labTab !== `ref`);
+      if (prioPanel) prioPanel.classList.toggle(`is-hidden`, appState.labTab !== `prio`);
+
+      [95, 75, 50].forEach(function(v) {
+        const b = document.getElementById(`prio-val-${v}`);
+        if (b) b.classList.toggle(`is-active`, appState.prioValue === v);
+      });
+
+      const stopCheck = document.getElementById(`prio-stop-check`);
+      if (stopCheck) stopCheck.checked = appState.prioStopIfTrue;
+
+      const orderedRules = appState.prioRuleOrder.map(function(id) {
+        return PRIO_RULES_DEFAULT.find(function(r) { return r.id === id; });
+      });
+
+      const val = appState.prioValue;
+      let winnerRule = null;
+      orderedRules.forEach(function(r, idx) {
+        const matches = val > r.threshold;
+        if (matches && !winnerRule) {
+          winnerRule = r;
+        }
+      });
+
+      const stackEl = document.getElementById(`prio-rule-stack`);
+      if (stackEl) {
+        stackEl.innerHTML = orderedRules.map(function(r, idx) {
+          const matches = val > r.threshold;
+          const isWinner = winnerRule && winnerRule.id === r.id;
+          const stopped = appState.prioStopIfTrue && idx === 1 && (val > orderedRules[0].threshold);
+          let statusLabel = matches ? `조건 참` : `불만족`;
+          if (stopped) statusLabel = `중지됨`;
+          if (isWinner) statusLabel = `우선 적용`;
+          return `
+            <div class="rule-row ${isWinner ? `is-winner` : ``}">
+              <span><span class="swatch ${r.swatch}"></span>${idx + 1}순위: ${r.label}</span>
+              <span class="mono-label">${statusLabel}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const previewCell = document.getElementById(`prio-preview-cell`);
+      const resultDesc = document.getElementById(`prio-result-desc`);
+      const explainNote = document.getElementById(`prio-explain-note`);
+
+      if (previewCell) {
+        previewCell.textContent = String(val);
+        previewCell.classList.remove(`is-cf-red`, `is-cf-yellow`);
+        if (winnerRule) previewCell.classList.add(winnerRule.cls);
+      }
+      if (resultDesc) {
+        resultDesc.textContent = winnerRule ? winnerRule.textDesc : `기존 일반 셀 서식 (글꼴 파랑, 흰색 배경)`;
+      }
+      if (explainNote) {
+        if (val === 95) {
+          explainNote.textContent = `95는 두 조건(>80, >70)을 모두 만족해 충돌합니다. 규칙 관리자에서 위쪽(1순위)에 놓인 '${orderedRules[0].label.split(` → `)[1]}'가 기존 서식보다 우선 적용됩니다.`;
+        } else if (val === 75) {
+          if (appState.prioStopIfTrue && orderedRules[0].id === `r70`) {
+            explainNote.textContent = `75는 1순위(>70)를 만족하고 '참이면 중지'가 켜져 있어 하위 규칙을 검사하지 않고 노랑 채우기가 적용됩니다.`;
+          } else {
+            explainNote.textContent = `75는 >80은 거짓이고 >70만 참이므로 순서와 무관하게 노랑 채우기가 적용됩니다.`;
+          }
+        } else {
+          explainNote.textContent = `50은 모든 조건을 만족하지 않으므로 적용되었던 조건부 서식이 즉시 해제되어 원래의 셀 서식(글꼴 파랑, 흰색 배경)으로 돌아갑니다.`;
+        }
+      }
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderModeTabs();
+      renderQuestionCard();
+      renderSimRef();
+      renderSimPrio();
+    }
+
+    // Event Handlers (hoisted function declarations)
+    function setMode(mode) {
+      appState.mode = mode;
+      appState.currentIndex = 0;
+      appState.showSummary = false;
+      renderAll();
+      persistState();
+    }
+
+    function startWrongRetryMode() {
+      const wrongIds = getWrongQuestionIds();
+      if (wrongIds.length === 0) return;
+      appState.mode = `retry`;
+      appState.retryIds = wrongIds;
+      appState.retryAnswers = {};
+      appState.currentIndex = 0;
+      appState.showSummary = false;
+      renderAll();
+      persistState();
+    }
+
+    function toggleSummaryView() {
+      appState.showSummary = !appState.showSummary;
+      renderAll();
+      persistState();
+    }
+
+    function backToQuizFromSummary() {
+      appState.showSummary = false;
+      if (appState.mode === `retry` && appState.retryIds.length === 0) {
+        appState.mode = `all`;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function jumpToQuestion(idx) {
+      appState.currentIndex = idx;
+      appState.showSummary = false;
+      renderAll();
+      persistState();
+    }
+
+    function toggleHint() {
+      const list = getActiveQuestionList();
+      if (list.length === 0) return;
+      const q = list[appState.currentIndex];
+      const viewKey = `view_${q.id}`;
+      const nextOpen = !appState.hintsOpened[viewKey];
+      appState.hintsOpened[viewKey] = nextOpen;
+      if (nextOpen) {
+        appState.hintsOpened[q.id] = true;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function selectAnswer(choiceIdx) {
+      const list = getActiveQuestionList();
+      if (list.length === 0) return;
+      const q = list[appState.currentIndex];
+
+      if (appState.mode === `retry`) {
+        if (appState.retryAnswers[q.id] !== undefined) return;
+        appState.retryAnswers[q.id] = choiceIdx;
+        // Also update main answers when mastered in retry
+        appState.answers[q.id] = choiceIdx;
+      } else {
+        if (appState.answers[q.id] !== undefined) return;
+        appState.answers[q.id] = choiceIdx;
+      }
+
+      renderAll();
+      persistState();
+    }
+
+    function moveQuestion(delta) {
+      const list = getActiveQuestionList();
+      if (list.length === 0) return;
+      const nextIdx = appState.currentIndex + delta;
+      if (nextIdx >= list.length) {
+        appState.showSummary = true;
+      } else if (nextIdx >= 0) {
+        appState.currentIndex = nextIdx;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `한 번 더 클릭하여 초기화`;
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = btn.id === `summary-reset-btn` ? `처음부터 다시 풀기` : `학습 기록 초기화`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const s = btn.querySelector(`span`);
+      if (s) s.textContent = btn.id === `summary-reset-btn` ? `처음부터 다시 풀기` : `학습 기록 초기화`;
+
+      appState.mode = `all`;
+      appState.currentIndex = 0;
+      appState.answers = {};
+      appState.hintsOpened = {};
+      appState.retryIds = [];
+      appState.retryAnswers = {};
+      appState.showSummary = false;
+      renderAll();
+      persistState();
+    }
+
+    function setLabTab(tab) {
+      appState.labTab = tab;
+      renderSimPrio();
+      persistState();
+    }
+
+    function setSimFormula(key) {
+      appState.simFormula = key;
+      renderSimRef();
+      persistState();
+    }
+
+    function setPrioValue(val) {
+      appState.prioValue = val;
+      renderSimPrio();
+      persistState();
+    }
+
+    function swapPrioRules() {
+      appState.prioRuleOrder = [appState.prioRuleOrder[1], appState.prioRuleOrder[0]];
+      renderSimPrio();
+      persistState();
+    }
+
+    function toggleStopIfTrue(checked) {
+      appState.prioStopIfTrue = Boolean(checked);
+      renderSimPrio();
+      persistState();
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      const tag = document.activeElement ? document.activeElement.tagName : ``;
+      if (tag === `INPUT` || tag === `TEXTAREA` || tag === `SELECT`) return;
+      if (appState.showSummary) return;
+      if (e.key === `1` || e.key === `2` || e.key === `3` || e.key === `4`) {
+        selectAnswer(Number(e.key) - 1);
+      } else if (e.key === `h` || e.key === `H`) {
+        toggleHint();
+      } else if (e.key === `ArrowLeft`) {
+        moveQuestion(-1);
+      } else if (e.key === `ArrowRight`) {
+        moveQuestion(1);
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromState(saved);
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
