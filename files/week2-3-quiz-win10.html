@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>컴활 2급 필기 Windows 10 핵심 기출 퀴즈 &amp; 오답노트</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+      --error-container: #fbeae7;
+      --on-error-container: #7c1808;
+
+      /* Semantic */
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --positive-container: #e6f2ec;
+      --on-positive-container: #004223;
+      --warning: #9a5b00;
+      --warning-container: #fdf4e3;
+      --on-warning-container: #5c3600;
+      --focus: #ffdd00;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans KR', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans KR', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans KR', 'Public Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+
+      /* Shape (Handbook: strictly square) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-positive-rule: 5px solid var(--positive);
+      --inset-error-rule: 5px solid var(--error);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Index Header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+    }
+    .index-header__meta {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .hero-block {
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .hero-title {
+      margin: var(--space-sm) 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      font-weight: 400;
+    }
+
+    /* Mode Navigation Strip */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .mode-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 3px solid transparent;
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-tab:hover {
+      background: var(--surface-container);
+    }
+    .mode-tab[aria-selected="true"] {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--outline);
+      border-bottom: 3px solid var(--primary);
+    }
+    .mode-tab:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.125rem var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .count-pill--error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Workspace 2-Column Asymmetric Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .workspace-grid--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Buttons (Handbook grounded action buttons) */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.25;
+      border: 0;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn--hint {
+      background: var(--background);
+      color: var(--tertiary);
+      border: 2px solid var(--tertiary);
+      box-shadow: none;
+    }
+    .btn--hint:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--danger-inline {
+      background: var(--background);
+      color: var(--error);
+      border: 1px solid var(--error);
+      box-shadow: none;
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn--danger-inline[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Badges and tags */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .status-tag--retry {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .status-tag--error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Progress bar */
+    .progress-strip {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Question Block */
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .question-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .question-stem {
+      margin: 0 0 var(--space-lg);
+      font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Keyboard key styling */
+    kbd {
+      display: inline-block;
+      padding: 0.05rem 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+    }
+
+    /* Hint control & inset panel */
+    .hint-area {
+      margin-bottom: var(--space-lg);
+    }
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+    .inset--positive {
+      border-left: var(--inset-positive-rule);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .inset--error {
+      border-left: var(--inset-error-rule);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .inset__title {
+      margin: 0 0 var(--space-xs);
+      font-weight: 800;
+      font-size: var(--body-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inset__body {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.6;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    /* Options List */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-size: var(--body-size);
+      font-weight: 500;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .option-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+    .option-text {
+      flex: 1;
+    }
+    .option-badge {
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: 0.125rem var(--space-sm);
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    /* Option states after answering */
+    .option-btn--correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .option-btn--correct .option-num {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .option-btn--correct .option-badge {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .option-btn--wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .option-btn--wrong .option-num {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .option-btn--wrong .option-badge {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Explanation Panel */
+    .feedback-panel {
+      margin-bottom: var(--space-lg);
+      border: 1px solid var(--outline);
+      background: var(--background);
+    }
+    .feedback-banner {
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .feedback-banner--correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-left: 6px solid var(--positive);
+    }
+    .feedback-banner--wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-left: 6px solid var(--error);
+    }
+    .feedback-verdict {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-body {
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .feedback-section-title {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--tertiary);
+    }
+    .feedback-text {
+      margin: 0;
+      max-width: 65ch;
+      line-height: 1.65;
+    }
+    .tip-box {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Inline Error Note Editor */
+    .note-editor {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .note-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .reason-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .reason-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .reason-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .reason-chip:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .memo-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .memo-input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Sidebar (Question Map & Scoreboard) */
+    .aside-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .aside-section {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+    }
+    .aside-title {
+      margin: 0 0 var(--space-sm);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .q-map-btn {
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .q-map-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+    .q-map-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .q-map-btn--current {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      font-weight: 800;
+    }
+    .q-map-btn--correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .q-map-btn--wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+    .summary-list strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Results View */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .kpi-tile {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    .kpi-tile--positive {
+      border-left: var(--inset-positive-rule);
+    }
+    .kpi-tile--error {
+      border-left: var(--inset-error-rule);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .section-heading {
+      margin: var(--space-xl) 0 var(--space-md);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.2;
+      padding-bottom: var(--space-xs);
+      border-bottom: 2px solid var(--on-surface);
+    }
+
+    /* Handbook Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: var(--space-lg);
+    }
+    .handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .handbook-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      font-weight: 800;
+    }
+    .handbook-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .handbook-table .num-col {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mini-bar-track {
+      width: 120px;
+      height: 10px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+    }
+
+    /* Error Notebook Cards */
+    .wrong-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .wrong-item {
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--error);
+      padding: var(--space-lg);
+      background: var(--background);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .wrong-item__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .wrong-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .compare-box {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    .compare-box--wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .compare-box--correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    /* Action Bar */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Summary Reference Filters */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .filter-btn:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .footer-note {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .q-map {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .nav-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-row .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header>
+      <div class="index-header">
+        <span>컴활 2급 필기 · 1과목 컴퓨터 일반</span>
+        <span class="index-header__meta">2주차 2·3교시 Windows 10 핵심 · 최근 3개년 상시 기출 유형</span>
+      </div>
+      <div class="hero-block">
+        <h1 class="hero-title">Windows 10 핵심 기출 퀴즈 &amp; 오답노트</h1>
+        <p class="hero-lede">바탕화면, 파일 탐색기, 제어판·설정, 바로 가기 키, 파일·폴더 관리, 시스템 관리 6대 출제 영역 15문항 실전 트레이닝입니다. 힌트를 확인하며 풀고, 틀린 문제만 모아 바로 재도전하세요.</p>
+      </div>
+    </header>
+
+    <nav class="mode-bar" aria-label="학습 모드 전환">
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab" id="tab-quiz" role="tab" aria-selected="true" onclick="switchMode('quiz')">
+          <span>실전 퀴즈</span>
+          <span class="count-pill" id="pill-progress">0/15</span>
+        </button>
+        <button type="button" class="mode-tab" id="tab-results" role="tab" aria-selected="false" onclick="switchMode('results')">
+          <span>결과 및 오답 재도전</span>
+          <span class="count-pill count-pill--error" id="pill-wrong">오답 0</span>
+        </button>
+        <button type="button" class="mode-tab" id="tab-summary" role="tab" aria-selected="false" onclick="switchMode('summary')">
+          <span>Windows 10 핵심 요약표</span>
+        </button>
+      </div>
+      <button type="button" class="btn btn--danger-inline" id="btn-reset-all" data-armed="false" onclick="handleResetAll(this)">
+        처음부터 다시 풀기
+      </button>
+    </nav>
+
+    <div id="app-root"></div>
+
+    <footer class="footer-note">
+      자료 기반: 2주차 2교시·3교시 Windows 10 강의 핵심 내용, 컴퓨터활용능력 2급 필기 1과목 컴퓨터 일반 요약 및 2024년 상시 기출 유형 정리.
+      실제 컴활 2급 필기 시험은 1과목(20문항)과 2과목(20문항) 총 40문항을 40분 동안 풀이하며, 과목당 40점 이상·평균 60점 이상이면 합격입니다.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const TOPICS = [
+      `바탕화면 · 작업 표시줄`,
+      `바로 가기 키`,
+      `파일 탐색기`,
+      `파일 및 폴더 관리`,
+      `제어판 · Windows 설정`,
+      `시스템 관리`
+    ];
+
+    const REASON_OPTIONS = [
+      `개념 몰랐음`,
+      `단축키·드래그 헷갈림`,
+      `문제 잘못 읽음`,
+      `보기를 끝까지 안 봄`
+    ];
+
+    const OPTION_LABELS = [`①`, `②`, `③`, `④`];
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: `바탕화면 · 작업 표시줄`,
+        sourceTag: `2주차 2교시 · 상시 기출 빈출`,
+        stem: `한글 Windows 10의 바탕 화면에 있는 '바로 가기 아이콘(단축 아이콘)'에 대한 설명으로 옳지 않은 것은?`,
+        hint: `바로 가기 아이콘은 원본 파일 자체가 아니라 원본의 위치 정보만 가리키는 연결 아이콘(.lnk)입니다.`,
+        options: [
+          `원본 파일이 삭제되면 해당 파일의 바로 가기 아이콘은 실행되지 않는다.`,
+          `하나의 원본 파일에 대해 바로 가기 아이콘을 여러 개 만들 수 있다.`,
+          `바로 가기 아이콘을 삭제하면 연결된 원본 파일도 함께 삭제된다.`,
+          `Ctrl + Shift 키를 누른 채 원본 파일을 바탕 화면으로 드래그하면 바로 가기 아이콘이 생성된다.`
+        ],
+        correct: 2,
+        explanation: `바로 가기 아이콘(단축 아이콘)은 원본 프로그램이나 파일의 위치 정보만 저장한 별도의 연결 파일입니다. 따라서 바로 가기 아이콘을 삭제하더라도 원본 파일은 그대로 유지되며 삭제되지 않습니다. 반대로 원본 파일을 삭제하거나 이동하면 바로 가기 아이콘은 실행할 수 없게 됩니다.`,
+        tip: `암기 팁: 바로 가기 아이콘 삭제 → 원본 유지 / 원본 파일 삭제 → 바로 가기 실행 불가!`
+      },
+      {
+        id: 2,
+        topic: `바탕화면 · 작업 표시줄`,
+        sourceTag: `2주차 2교시 · 작업 표시줄`,
+        stem: `한글 Windows 10의 '작업 표시줄' 및 '점프 목록'에 대한 설명으로 옳지 않은 것은?`,
+        hint: `작업 표시줄 바로 가기 메뉴에 있는 '모든 작업 표시줄 잠금' 옵션이 켜져 있을 때를 떠올려 보세요.`,
+        options: [
+          `작업 표시줄의 바로 가기 메뉴에서 '계단식 창 배열', '창 가로 정렬 보기' 등을 선택할 수 있다.`,
+          `점프 목록에서 항목을 제거하려면 해당 항목의 바로 가기 메뉴에서 [이 목록에서 제거]를 선택한다.`,
+          `작업 표시줄의 [도구 모음] 메뉴에는 '링크', '바탕 화면', '새 도구 모음' 등이 있다.`,
+          `작업 표시줄이 잠겨 있는 상태에서도 마우스로 작업 표시줄의 높이나 위치를 자유롭게 변경할 수 있다.`
+        ],
+        correct: 3,
+        explanation: `작업 표시줄의 바로 가기 메뉴에서 [모든 작업 표시줄 잠금]이 선택되어 있으면 마우스 드래그로 작업 표시줄의 크기를 조절하거나 화면의 다른 가장자리(상·하·좌·우)로 이동할 수 없습니다. 위치나 크기를 변경하려면 먼저 잠금을 해제해야 합니다.`,
+        tip: `암기 팁: 점프 목록 관리는 [설정] → [개인 설정] → [시작]에서 최근 사용한 항목 표시 여부로 조절할 수 있습니다.`
+      },
+      {
+        id: 3,
+        topic: `바로 가기 키`,
+        sourceTag: `2주차 2교시 · 필수 단축키`,
+        stem: `한글 Windows 10에서 작업 효율을 높이기 위해 사용하는 바로 가기 키와 기능의 연결이 옳지 않은 것은?`,
+        hint: `선택한 파일이나 폴더의 '속성' 대화상자를 여는 단축키는 Alt 키와 Enter 키의 조합입니다.`,
+        options: [
+          `Win + E : 파일 탐색기 실행`,
+          `Alt + Tab : 실행 중인 앱 목록을 보면서 활성 창 전환`,
+          `Ctrl + Shift + Esc : 작업 관리자 바로 실행`,
+          `Alt + Esc : 선택한 파일이나 폴더의 속성 대화상자 열기`
+        ],
+        correct: 3,
+        explanation: `선택한 항목의 속성 대화상자를 여는 바로 가기 키는 Alt + Enter입니다. Alt + Esc는 현재 열려 있는 창을 실행된 순서대로 전환하는 단축키이며, 목록을 보면서 창을 전환할 때는 Alt + Tab을 사용합니다.`,
+        tip: `암기 팁: Win + E(탐색기 Explorer), Alt + Enter(속성), Ctrl + Shift + Esc(작업 관리자).`
+      },
+      {
+        id: 4,
+        topic: `바로 가기 키`,
+        sourceTag: `2주차 2교시 · 파일 삭제 단축키`,
+        stem: `한글 Windows 10의 파일 탐색기에서 특정 파일이나 폴더를 선택한 후 Shift + Delete 키를 눌렀을 때의 동작으로 옳은 것은?`,
+        hint: `일반 Delete 키와 달리 Shift를 함께 누르면 휴지통 보관 과정을 건너뛰게 됩니다.`,
+        options: [
+          `선택한 항목을 휴지통으로 임시 이동시킨다.`,
+          `선택한 항목의 바로 가기 아이콘을 같은 폴더에 생성한다.`,
+          `선택한 항목을 휴지통을 거치지 않고 영구적으로 삭제한다.`,
+          `선택한 항목의 파일 이름을 수정할 수 있는 상태로 전환한다.`
+        ],
+        correct: 2,
+        explanation: `Delete 키만 누르면 파일이 휴지통으로 이동하여 나중에 복원할 수 있지만, Shift + Delete를 누르면 휴지통에 보관하지 않고 곧바로 영구 삭제합니다. 이름 변경은 F2 키입니다.`,
+        tip: `암기 팁: Shift + Delete = 휴지통 거치지 않고 즉시 영구 삭제(복원 불가)!`
+      },
+      {
+        id: 5,
+        topic: `바로 가기 키`,
+        sourceTag: `2주차 2교시 · 편집 단축키`,
+        stem: `한글 Windows 10에서 사용하는 바로 가기 키에 대한 설명으로 옳은 것은?`,
+        hint: `Ctrl + X는 잘라내기, Ctrl + Z는 실행 취소, Win + D는 바탕 화면 보기입니다.`,
+        options: [
+          `F2 : 선택한 파일이나 폴더의 이름을 바꾼다.`,
+          `Ctrl + X : 선택한 항목을 복사하여 클립보드에 저장한다.`,
+          `Ctrl + Y : 바로 직전에 수행한 작업을 취소(실행 취소)한다.`,
+          `Win + D : 현재 활성화된 창을 즉시 종료한다.`
+        ],
+        correct: 0,
+        explanation: `F2는 선택한 파일이나 폴더의 이름을 변경하는 단축키입니다. Ctrl + X는 복사(Ctrl + C)가 아니라 '잘라내기'이며, 실행 취소는 Ctrl + Z(Ctrl + Y는 다시 실행), Win + D는 바탕 화면 보기/복원(활성 창 종료는 Alt + F4)입니다.`,
+        tip: `암기 팁: F2(이름 바꾸기), Alt + F4(현재 창 닫기 / 시스템 종료), Ctrl + Z(실행 취소).`
+      },
+      {
+        id: 6,
+        topic: `파일 탐색기`,
+        sourceTag: `2주차 3교시 · 탐색기 구조`,
+        stem: `한글 Windows 10의 '파일 탐색기' 구조와 기능에 대한 설명으로 옳지 않은 것은?`,
+        hint: `탐색 창에서 폴더 왼쪽에 나타나는 '>' 기호와 '∨' 기호가 각각 하위 폴더 표시 상태를 어떻게 나타내는지 확인하세요.`,
+        options: [
+          `컴퓨터에 설치된 파일과 폴더를 계층(트리) 구조로 표시하여 관리한다.`,
+          `크게 탐색 창과 파일 영역으로 나뉘며, 미리 보기 창이나 세부 정보 창의 표시 여부를 설정할 수 있다.`,
+          `탐색 창의 폴더 왼쪽에 '>' 기호가 표시되어 있으면 해당 폴더 내에 하위 폴더가 없음을 의미한다.`,
+          `문서 파일을 직접 열어보지 않고도 탐색기의 인쇄 기능을 사용하여 바로 인쇄할 수 있다.`
+        ],
+        correct: 2,
+        explanation: `탐색 창에서 폴더 왼쪽의 '>' 기호는 해당 폴더 안에 또 다른 하위 폴더가 있음을 의미합니다. '>' 부분을 클릭하면 하위 폴더 목록이 펼쳐지면서 '∨' 기호로 변경됩니다. 하위 폴더가 없으면 아무 기호도 표시되지 않습니다.`,
+        tip: `암기 팁: '>' = 하위 폴더 있음(접힘), '∨' = 하위 폴더까지 펼쳐진 상태!`
+      },
+      {
+        id: 7,
+        topic: `파일 탐색기`,
+        sourceTag: `2주차 3교시 · 탐색기 검색`,
+        stem: `한글 Windows 10의 '파일 탐색기' 사용 방법에 대한 설명으로 옳은 것은?`,
+        hint: `파일 탐색기 오른쪽 상단의 검색 상자는 글자를 입력하는 순간 바로 검색이 동작합니다.`,
+        options: [
+          `검색 상자에 찾으려는 내용을 입력하면 별도의 확인 없이 자동으로 검색이 시작된다.`,
+          `파일 탐색기에서는 디스크 드라이브나 제어판 항목에 접근할 수 없다.`,
+          `오른쪽 파일 영역에는 컴퓨터에 존재하는 모든 폴더가 항상 트리 구조로 표시된다.`,
+          `검색 상자에서는 파일 이름만 찾을 수 있으며, 파일 크기나 수정 날짜별 조건은 사용할 수 없다.`
+        ],
+        correct: 0,
+        explanation: `파일 탐색기의 검색 상자에 검색어를 입력하면 Enter를 누르지 않아도 자동으로 실시간 검색이 시작됩니다. 또한 파일 탐색기에서는 디스크 드라이브, 제어판, 응용 프로그램 등을 관리할 수 있으며, 왼쪽 탐색 창에 전체 폴더 트리가, 오른쪽 파일 영역에 선택한 폴더의 내용이 표시됩니다.`,
+        tip: `암기 팁: 탐색 창(모든 폴더 트리) vs 파일 영역(선택한 폴더의 하위 폴더 및 파일 표시).`
+      },
+      {
+        id: 8,
+        topic: `파일 및 폴더 관리`,
+        sourceTag: `2주차 3교시 · 이름 지정 규칙`,
+        stem: `한글 Windows 10에서 파일과 폴더의 이름을 지정하는 규칙으로 옳지 않은 것은?`,
+        hint: `Windows는 파일명에 영문 대·소문자를 섞어 표기할 수는 있지만, 서로 다른 파일명으로 구분하지는 않습니다.`,
+        options: [
+          `하나의 폴더 내에는 동일한 이름의 파일이나 폴더가 존재할 수 없다.`,
+          `파일과 폴더의 이름은 공백을 포함하여 최대 255자 이내로 작성할 수 있다.`,
+          `\\ / : * ? " < > | 등의 특수문자는 파일과 폴더 이름으로 사용할 수 없다.`,
+          `파일 이름의 영문 대문자와 소문자를 구분하므로 같은 폴더에 'Data.xlsx'와 'data.xlsx'를 동시에 저장할 수 있다.`
+        ],
+        correct: 3,
+        explanation: `Windows 10은 파일 이름에 입력한 대·소문자의 형태를 그대로 표시해 주기는 하지만, 내부적으로 대·소문자를 구분하지 않습니다. 따라서 같은 폴더 안에 'Data.xlsx'와 'data.xlsx'를 동시에 만들 수 없습니다. 사용 불가 9가지 특수문자(\\ / : * ? " < > |)도 단골 출제 항목입니다.`,
+        tip: `암기 팁: 255자 이내, 공백 가능, 대소문자 구분 안 함, 9가지 특수문자(\\ / : * ? " < > |) 사용 불가!`
+      },
+      {
+        id: 9,
+        topic: `파일 및 폴더 관리`,
+        sourceTag: `2주차 3교시 · 복사 및 이동`,
+        stem: `한글 Windows 10에서 마우스 드래그 앤 드롭을 이용한 파일·폴더의 복사 및 이동 방법으로 옳지 않은 것은?`,
+        hint: `같은 드라이브와 다른 드라이브 간 기본 드래그 동작은 서로 반대이며, Ctrl은 복사, Shift는 이동을 강제합니다.`,
+        options: [
+          `같은 드라이브 내에서 마우스로 그냥 드래그 앤 드롭하면 '이동' 된다.`,
+          `같은 드라이브 내에서 Ctrl 키를 누른 채 드래그 앤 드롭하면 '복사' 된다.`,
+          `다른 드라이브로 마우스로 그냥 드래그 앤 드롭하면 '복사' 된다.`,
+          `다른 드라이브로 Ctrl 키를 누른 채 드래그 앤 드롭하면 '이동' 된다.`
+        ],
+        correct: 3,
+        explanation: `다른 드라이브(예: C드라이브 → D드라이브)로 파일을 '이동'하려면 Shift 키를 누른 상태에서 드래그 앤 드롭해야 합니다. Ctrl 키를 누르고 드래그하면 드라이브와 무관하게 항상 '복사'가 수행됩니다.`,
+        tip: `암기 팁: 같은=이동 / 다른=복사! 단축키가 붙으면 Ctrl=무조건 복사(Copy), Shift=무조건 이동!`
+      },
+      {
+        id: 10,
+        topic: `파일 및 폴더 관리`,
+        sourceTag: `2024년 상시 기출 · 폴더 속성`,
+        stem: `한글 Windows 10에서 폴더의 바로 가기 메뉴 중 [속성]을 클릭하여 나타나는 속성 대화상자의 탭 구성에 해당하지 않는 것은?`,
+        hint: `폴더 속성 대화상자는 '일·공·보·이·사' 다섯 글자로 외우는 5개 탭으로 이루어져 있습니다.`,
+        options: [
+          `일반`,
+          `공유 및 보안`,
+          `이전 버전 및 사용자 지정`,
+          `연결 프로그램`
+        ],
+        correct: 3,
+        explanation: `폴더의 속성 대화상자는 [일반], [공유], [보안], [이전 버전], [사용자 지정] 등 5개 탭으로 구성되어 있습니다. '연결 프로그램'은 별도의 탭이 아니라 특정 파일 속성의 [일반] 탭에서 확인하고 변경하는 항목입니다. [일반] 탭에서는 파일 특성('읽기 전용', '숨김')도 설정합니다.`,
+        tip: `암기 팁: 폴더 속성 5개 탭 = 일(일반)·공(공유)·보(보안)·이(이전 버전)·사(사용자 지정)!`
+      },
+      {
+        id: 11,
+        topic: `파일 및 폴더 관리`,
+        sourceTag: `2주차 3교시 · 클립보드와 휴지통`,
+        stem: `한글 Windows 10의 '클립보드'와 '휴지통'에 대한 설명으로 옳지 않은 것은?`,
+        hint: `이동식 저장장치(USB 메모리)나 네트워크 드라이브에서 파일을 삭제할 때 휴지통을 거치는지 생각해 보세요.`,
+        options: [
+          `클립보드는 데이터를 일시적으로 보관하는 임시 저장공간으로, 시스템을 재시작하면 저장된 데이터는 지워진다.`,
+          `클립보드의 내용은 여러 번 붙여넣기 할 수 있지만, 기본 클립보드는 가장 최근에 저장된 것 하나만 기억한다.`,
+          `USB 메모리나 네트워크 드라이브에서 삭제한 파일도 휴지통에 보관되므로 나중에 복원할 수 있다.`,
+          `휴지통 크기가 0MB로 설정된 상태에서 삭제되거나 휴지통을 비운 파일은 복원할 수 없다.`
+        ],
+        correct: 2,
+        explanation: `USB 메모리 같은 이동식 디스크나 네트워크 드라이브에서 삭제된 파일은 휴지통에 임시 보관되지 않고 즉시 삭제되므로 복원할 수 없습니다. 또한 휴지통 크기가 0MB이거나 '휴지통에 버리지 않고 바로 제거' 옵션이 켜져 있을 때도 복원이 불가능합니다.`,
+        tip: `암기 팁: 휴지통 복원 불가 4가지 = 휴지통 비우기, USB 메모리 삭제, 네트워크 드라이브 삭제, 휴지통 크기 0MB(또는 Shift+Delete).`
+      },
+      {
+        id: 12,
+        topic: `제어판 · Windows 설정`,
+        sourceTag: `2024년 상시 기출 · 설정 경로`,
+        stem: `한글 Windows 10의 [설정] 메뉴에서 각 기능을 확인하거나 변경할 수 있는 경로가 옳지 않은 것은?`,
+        hint: `바탕 화면의 기본 아이콘(내 PC, 휴지통 등) 표시 여부와 아이콘 모양 변경은 '개인 설정' 안의 '테마'에 있습니다.`,
+        options: [
+          `현재 로그인한 사용자 정보, 메일 및 계정, 로그인 옵션 확인 → [설정] → [계정]`,
+          `바탕 화면 배경 그림(GIF, BMP, JPEG, PNG) 및 슬라이드 쇼 지정 → [설정] → [개인 설정] → [배경]`,
+          `잠금 화면 표시 앱, 배경, 화면 보호기 설정 → [설정] → [개인 설정] → [잠금 화면]`,
+          `바탕 화면의 기본 아이콘(내 PC, 휴지통 등) 표시 여부 및 아이콘 모양 변경 → [설정] → [장치] → [마우스]`
+        ],
+        correct: 3,
+        explanation: `바탕 화면 아이콘(내 PC, 휴지통, 문서, 제어판, 네트워크)의 표시 여부와 아이콘 모양 변경은 [설정] → [개인 설정] → [테마] → [바탕 화면 아이콘 설정]에서 수행합니다. [장치] → [마우스]에서는 마우스 단추 전환, 휠 스크롤 줄 수 등을 설정합니다.`,
+        tip: `암기 팁: 로그인·계정 정보는 [계정], 배경·색·잠금화면·테마·바탕화면 아이콘은 모두 [개인 설정]!`
+      },
+      {
+        id: 13,
+        topic: `제어판 · Windows 설정`,
+        sourceTag: `2주차 2교시 · 디스플레이 설정`,
+        stem: `한글 Windows 10의 [설정] → [시스템] → [디스플레이]에서 수행할 수 있는 작업으로 옳지 않은 것은?`,
+        hint: `디스플레이 설정은 화면 배율, 해상도, 방향, 다중 모니터 배치 등 화면 출력 관련 항목만 다룹니다.`,
+        options: [
+          `화면에 표시되는 텍스트, 앱 및 기타 항목의 크기 비율을 100~500% 범위에서 변경할 수 있다.`,
+          `모니터의 해상도 및 디스플레이 방향(가로·세로)을 설정할 수 있다.`,
+          `두 대의 모니터가 설정된 경우 기본 주 모니터(왼쪽)를 오른쪽 모니터로 변경할 수 있다.`,
+          `휴지통의 최대 저장 크기를 지정하고 파일 삭제 시 확인 대화상자 표시 여부를 설정할 수 있다.`
+        ],
+        correct: 3,
+        explanation: `휴지통의 최대 크기(MB) 및 삭제 확인 대화상자 표시 여부는 바탕 화면에 있는 휴지통 아이콘의 바로 가기 메뉴 → [속성]에서 설정합니다. [시스템] → [디스플레이]에서는 배율(100~500%), 해상도, 방향, 복수 모니터(다중 디스플레이) 설정을 다룹니다.`,
+        tip: `암기 팁: 다중 모니터 기본값은 '왼쪽'이 주 모니터! 필요 시 오른쪽을 주 모니터로 변경 가능.`
+      },
+      {
+        id: 14,
+        topic: `시스템 관리`,
+        sourceTag: `2주차 3교시 · 디스크 포맷`,
+        stem: `한글 Windows 10에서 디스크 드라이브의 바로 가기 메뉴 중 [포맷]을 선택했을 때 나타나는 '포맷' 대화상자에서 설정할 수 있는 항목이 아닌 것은?`,
+        hint: `포맷은 저장장치의 파일 시스템을 새로 구성하여 초기화하는 작업입니다. 주기억장치 관련 설정은 포함되지 않습니다.`,
+        options: [
+          `파일 시스템 (NTFS, FAT32, exFAT 등)`,
+          `할당 단위 크기 및 볼륨 레이블`,
+          `빠른 포맷 및 압축 사용`,
+          `가상 메모리 페이징 파일 크기`
+        ],
+        correct: 3,
+        explanation: `'포맷' 대화상자에서는 용량 확인 외에 [파일 시스템], [할당 단위 크기], [볼륨 레이블], [빠른 포맷], [압축 사용(NTFS 선택 시)]을 설정할 수 있습니다. 가상 메모리 크기 설정은 [제어판] → [시스템] → [고급 시스템 설정]에서 수행합니다.`,
+        tip: `암기 팁: 포맷 대화상자 5대 설정 항목 = 파일 시스템 · 할당 단위 · 볼륨 레이블 · 빠른 포맷 · 압축 사용.`
+      },
+      {
+        id: 15,
+        topic: `시스템 관리`,
+        sourceTag: `2주차 3교시 · OS 특징 및 유틸리티`,
+        stem: `한글 Windows 10 운영체제의 핵심 특징과 시스템 관리 도구에 대한 설명으로 옳지 않은 것은?`,
+        hint: `'디스크 정리'와 '드라이브 조각 모음 및 최적화'는 각각 공간 확보와 속도 향상이라는 서로 다른 목적을 가집니다.`,
+        options: [
+          `GUI(그래픽 사용자 인터페이스)를 제공하여 마우스로 아이콘과 메뉴를 선택해 직관적으로 작업할 수 있다.`,
+          `PnP(Plug and Play) 기능을 통해 새 하드웨어 연결 시 운영체제가 자동으로 인식하고 드라이버를 설정한다.`,
+          `가상 메모리(Virtual Memory)는 보조기억장치의 일부를 주기억장치처럼 사용하는 메모리 기법으로 전원이 꺼지면 데이터가 소실된다.`,
+          `디스크 정리는 단편화된 파일들을 연속된 공간으로 재배치하여 디스크의 접근 속도를 향상시키는 도구이다.`
+        ],
+        correct: 3,
+        explanation: `단편화(조각난) 파일을 연속된 공간으로 재배치하여 읽기/쓰기 접근 속도를 향상시키는 도구는 '드라이브 조각 모음 및 최적화'입니다. '디스크 정리'는 임시 인터넷 파일, 휴지통 파일, 다운로드한 프로그램 파일 등 불필요한 파일을 삭제해 디스크 여유 공간을 확보하는 도구입니다.`,
+        tip: `암기 팁: 디스크 정리 = 불필요한 파일 삭제(공간 확보) / 조각 모음 = 파일 재배치(접근 속도 향상).`
+      }
+    ];
+
+    const SUMMARY_DATA = [
+      {
+        topic: `바탕화면 · 작업 표시줄`,
+        title: `바로 가기 아이콘 & 작업 표시줄 핵심`,
+        rows: [
+          [`바로 가기 아이콘`, `원본 파일에 여러 개 생성 가능. 바로 가기 삭제 시 원본 유지 / 원본 삭제 시 바로 가기 실행 불가`],
+          [`바로 가기 생성`, `원본을 Ctrl + Shift(또는 Alt) 키를 누른 채 드래그 앤 드롭`],
+          [`작업 표시줄 메뉴`, `계단식 창 배열, 창 가로 정렬 보기, 모든 작업 표시줄 잠금, 도구 모음(링크·바탕 화면·새 도구 모음)`],
+          [`점프 목록 관리`, `항목 제거는 우클릭 → [이 목록에서 제거] / 표시 여부는 [개인 설정] → [시작]`]
+        ]
+      },
+      {
+        topic: `바로 가기 키`,
+        title: `컴활 2급 빈출 Windows 10 단축키`,
+        rows: [
+          [`Win + E`, `파일 탐색기(File Explorer) 실행`],
+          [`Alt + Tab / Alt + Esc`, `목록 보며 활성 창 전환(Alt + Tab) / 실행 순서대로 창 전환(Alt + Esc)`],
+          [`Ctrl + Shift + Esc`, `작업 관리자 바로 실행 (응답 없는 앱 강제 종료 및 성능 확인)`],
+          [`Alt + Enter / F2`, `선택 항목 속성 창 열기(Alt + Enter) / 이름 바꾸기(F2)`],
+          [`Shift + Delete`, `휴지통을 거치지 않고 영구 삭제 (복원 불가)`],
+          [`Ctrl + C / X / V / Z`, `복사 / 잘라내기 / 붙여넣기 / 실행 취소`]
+        ]
+      },
+      {
+        topic: `파일 탐색기`,
+        title: `파일 탐색기 구조 및 검색`,
+        rows: [
+          [`트리 구조 화면`, `왼쪽 탐색 창(모든 폴더 계층 표시) + 오른쪽 파일 영역(선택한 폴더의 내용 표시)`],
+          [`폴더 아이콘 기호`, `'>' 표시는 하위 폴더 있음(접힘), 클릭하면 하위 폴더가 열리며 '∨'로 변경`],
+          [`실시간 자동 검색`, `검색 상자에 검색어를 입력하면 Enter를 누르지 않아도 자동 검색 시작`],
+          [`바로 인쇄`, `탐색기에서 문서 파일을 직접 열지 않고 바로 인쇄 기능 실행 가능`]
+        ]
+      },
+      {
+        topic: `파일 및 폴더 관리`,
+        title: `이름 규칙 · 드래그 복사/이동 · 속성 · 휴지통`,
+        rows: [
+          [`이름 지정 규칙`, `동일 폴더 내 중복 불가, 공백 포함 255자 이내, 영문 대소문자 구분 안 함, 9가지(\\ / : * ? " < > |) 불가`],
+          [`마우스 드래그 규칙`, `같은 드라이브: 그냥 드래그=이동, Ctrl+드래그=복사 / 다른 드라이브: 그냥=복사, Shift+드래그=이동`],
+          [`폴더 속성 5개 탭`, `일반, 공유, 보안, 이전 버전, 사용자 지정 (일반 탭에서 읽기 전용·숨김 특성 설정)`],
+          [`클립보드 특성`, `임시 저장공간, 여러 번 붙여넣기 가능하나 최근 1개만 기억, 시스템 재시작 시 삭제`],
+          [`휴지통 복원 불가`, `휴지통 비우기, USB 메모리·네트워크 드라이브 삭제, 휴지통 크기 0MB, Shift+Delete`]
+        ]
+      },
+      {
+        topic: `제어판 · Windows 설정`,
+        title: `Windows 10 주요 설정 경로`,
+        rows: [
+          [`[설정] → [계정]`, `현재 로그인한 사용자 정보, 메일 및 계정, 로그인 옵션 확인`],
+          [`[개인 설정] → [배경]`, `GIF, BMP, JPEG, PNG 그림 배경 지정, 위치(채우기·맞춤·확대·바둑판식·가운데), 슬라이드 쇼`],
+          [`[개인 설정] → [테마]`, `테마 변경 및 저장, 바탕 화면 아이콘 설정(내 PC·휴지통 등), 마우스 커서, 소리`],
+          [`[개인 설정] → [잠금 화면]`, `잠금 화면 표시 앱, 배경, 화면 보호기 설정`],
+          [`[시스템] → [디스플레이]`, `텍스트·항목 크기(100~500%), 해상도·방향, 복수(다중) 모니터(기본 주 모니터는 왼쪽)`]
+        ]
+      },
+      {
+        topic: `시스템 관리`,
+        title: `포맷 · OS 특징 · 시스템 유틸리티`,
+        rows: [
+          [`포맷 대화상자`, `파일 시스템(NTFS/FAT32), 할당 단위 크기, 볼륨 레이블, 빠른 포맷, 압축 사용`],
+          [`Windows 핵심 특징`, `GUI(그래픽 사용자 인터페이스), 선점형 멀티태스킹, PnP(자동 하드웨어 인식), OLE`],
+          [`가상 · 캐시 메모리`, `가상 메모리(보조기억장치 일부를 주기억장치처럼 사용), 캐시 메모리(CPU와 RAM 사이 SRAM)`],
+          [`디스크 정리 vs 조각 모음`, `디스크 정리: 불필요한 파일 삭제로 여유 공간 확보 / 조각 모음: 파일 재배치로 접근 속도 향상`]
+        ]
+      }
+    ];
+
+    let appState = createInitialState();
+
+    function createInitialState() {
+      return {
+        mode: `quiz`,
+        currentIdx: 0,
+        answers: {},
+        hintsOpen: {},
+        retryQueue: [],
+        retryIdx: 0,
+        retryAnswers: {},
+        retryHintsOpen: {},
+        errorNotes: {},
+        summaryTopic: `ALL`
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function iconSvg(name) {
+      if (name === `hint`) {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>`;
+      }
+      if (name === `check`) {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+      }
+      if (name === `x`) {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+      }
+      if (name === `retry`) {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`;
+      }
+      if (name === `download`) {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+      }
+      return ``;
+    }
+
+    function getWrongQuestionIds() {
+      const wrong = [];
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const chosen = appState.answers[q.id];
+        if (chosen !== undefined && chosen !== q.correct) {
+          wrong.push(q.id);
+        }
+      }
+      return wrong;
+    }
+
+    function getStats() {
+      let answeredCount = 0;
+      let correctCount = 0;
+      let hintCount = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        if (appState.hintsOpen[q.id]) hintCount++;
+        const chosen = appState.answers[q.id];
+        if (chosen !== undefined) {
+          answeredCount++;
+          if (chosen === q.correct) correctCount++;
+        }
+      }
+      const wrongCount = answeredCount - correctCount;
+      const score100 = Math.round((correctCount / QUESTIONS.length) * 100);
+      return {
+        total: QUESTIONS.length,
+        answeredCount,
+        correctCount,
+        wrongCount,
+        hintCount,
+        score100
+      };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            mode: appState.mode,
+            currentIdx: appState.currentIdx,
+            answers: appState.answers,
+            hintsOpen: appState.hintsOpen,
+            retryQueue: appState.retryQueue,
+            retryIdx: appState.retryIdx,
+            retryAnswers: appState.retryAnswers,
+            retryHintsOpen: appState.retryHintsOpen,
+            errorNotes: appState.errorNotes,
+            summaryTopic: appState.summaryTopic
+          });
+        } catch (err) {
+          // Ignore persistence errors safely in offline previews
+        }
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      const fresh = createInitialState();
+      if (typeof saved.mode === `string` && [`quiz`, `retry`, `results`, `summary`].includes(saved.mode)) {
+        fresh.mode = saved.mode;
+      }
+      if (typeof saved.currentIdx === `number` && saved.currentIdx >= 0 && saved.currentIdx < QUESTIONS.length) {
+        fresh.currentIdx = saved.currentIdx;
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        fresh.answers = saved.answers;
+      }
+      if (saved.hintsOpen && typeof saved.hintsOpen === `object`) {
+        fresh.hintsOpen = saved.hintsOpen;
+      }
+      if (Array.isArray(saved.retryQueue)) {
+        fresh.retryQueue = saved.retryQueue.filter(function(id) {
+          return QUESTIONS.some(function(q) { return q.id === id; });
+        });
+      }
+      if (typeof saved.retryIdx === `number` && saved.retryIdx >= 0) {
+        fresh.retryIdx = saved.retryIdx;
+      }
+      if (saved.retryAnswers && typeof saved.retryAnswers === `object`) {
+        fresh.retryAnswers = saved.retryAnswers;
+      }
+      if (saved.retryHintsOpen && typeof saved.retryHintsOpen === `object`) {
+        fresh.retryHintsOpen = saved.retryHintsOpen;
+      }
+      if (saved.errorNotes && typeof saved.errorNotes === `object`) {
+        fresh.errorNotes = saved.errorNotes;
+      }
+      if (typeof saved.summaryTopic === `string`) {
+        fresh.summaryTopic = saved.summaryTopic;
+      }
+      if (fresh.mode === `retry` && fresh.retryQueue.length === 0) {
+        fresh.mode = `results`;
+      }
+      if (fresh.retryIdx >= fresh.retryQueue.length && fresh.retryQueue.length > 0) {
+        fresh.retryIdx = 0;
+      }
+      appState = fresh;
+    }
+
+    function switchMode(targetMode) {
+      appState.mode = targetMode;
+      persistState();
+      render();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      appState.mode = `quiz`;
+      appState.currentIdx = idx;
+      persistState();
+      render();
+    }
+
+    function goToRetryQuestion(idx) {
+      if (idx < 0 || idx >= appState.retryQueue.length) return;
+      appState.mode = `retry`;
+      appState.retryIdx = idx;
+      persistState();
+      render();
+    }
+
+    function toggleHint(qId, isRetry) {
+      if (isRetry) {
+        appState.retryHintsOpen[qId] = !appState.retryHintsOpen[qId];
+      } else {
+        appState.hintsOpen[qId] = !appState.hintsOpen[qId];
+      }
+      persistState();
+      render();
+    }
+
+    function selectAnswer(qId, optIdx, isRetry) {
+      if (isRetry) {
+        if (appState.retryAnswers[qId] !== undefined) return;
+        appState.retryAnswers[qId] = optIdx;
+      } else {
+        if (appState.answers[qId] !== undefined) return;
+        appState.answers[qId] = optIdx;
+      }
+      persistState();
+      render();
+    }
+
+    function nextQuestion(isRetry) {
+      if (isRetry) {
+        if (appState.retryIdx < appState.retryQueue.length - 1) {
+          appState.retryIdx += 1;
+        } else {
+          appState.mode = `results`;
+        }
+      } else {
+        if (appState.currentIdx < QUESTIONS.length - 1) {
+          appState.currentIdx += 1;
+        } else {
+          appState.mode = `results`;
+        }
+      }
+      persistState();
+      render();
+    }
+
+    function prevQuestion(isRetry) {
+      if (isRetry) {
+        if (appState.retryIdx > 0) {
+          appState.retryIdx -= 1;
+        }
+      } else {
+        if (appState.currentIdx > 0) {
+          appState.currentIdx -= 1;
+        }
+      }
+      persistState();
+      render();
+    }
+
+    function startRetryWrong(onlyRemainingWrong) {
+      let queue = getWrongQuestionIds();
+      if (onlyRemainingWrong && appState.retryQueue.length > 0) {
+        const stillWrong = [];
+        for (let i = 0; i < appState.retryQueue.length; i++) {
+          const qId = appState.retryQueue[i];
+          const q = QUESTIONS.find(function(item) { return item.id === qId; });
+          const ans = appState.retryAnswers[qId];
+          if (q && (ans === undefined || ans !== q.correct)) {
+            stillWrong.push(qId);
+          }
+        }
+        if (stillWrong.length > 0) queue = stillWrong;
+      }
+      if (queue.length === 0) return;
+      appState.retryQueue = queue;
+      appState.retryIdx = 0;
+      appState.retryAnswers = {};
+      appState.retryHintsOpen = {};
+      appState.mode = `retry`;
+      persistState();
+      render();
+    }
+
+    function setErrorReason(qId, reason) {
+      if (!appState.errorNotes[qId]) {
+        appState.errorNotes[qId] = { reason: ``, memo: `` };
+      }
+      appState.errorNotes[qId].reason = appState.errorNotes[qId].reason === reason ? `` : reason;
+      persistState();
+      render();
+    }
+
+    function updateErrorMemo(qId, val) {
+      if (!appState.errorNotes[qId]) {
+        appState.errorNotes[qId] = { reason: ``, memo: `` };
+      }
+      appState.errorNotes[qId].memo = val;
+      persistState();
+    }
+
+    function setSummaryTopic(topic) {
+      appState.summaryTopic = topic;
+      persistState();
+      render();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `정말 초기화할까요? (다시 클릭)`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `처음부터 다시 풀기`;
+      appState = createInitialState();
+      persistState();
+      render();
+    }
+
+    function exportErrorNotes() {
+      const wrongIds = getWrongQuestionIds();
+      const lines = [
+        `컴퓨터활용능력 2급 필기 | Windows 10 CBT 오답노트`,
+        `==================================================`,
+        ``
+      ];
+      if (wrongIds.length === 0) {
+        lines.push(`틀린 문항이 없습니다.`);
+      } else {
+        for (let i = 0; i < wrongIds.length; i++) {
+          const q = QUESTIONS.find(function(item) { return item.id === wrongIds[i]; });
+          if (!q) continue;
+          const chosenIdx = appState.answers[q.id];
+          const note = appState.errorNotes[q.id] || { reason: ``, memo: `` };
+          lines.push(`[문항 ${String(q.id).padStart(2, `0`)}] ${q.topic}`);
+          lines.push(`문제: ${q.stem}`);
+          lines.push(`내가 고른 답: ${OPTION_LABELS[chosenIdx]} ${q.options[chosenIdx]}`);
+          lines.push(`정답: ${OPTION_LABELS[q.correct]} ${q.options[q.correct]}`);
+          lines.push(`핵심 해설: ${q.explanation}`);
+          lines.push(`${q.tip}`);
+          if (note.reason) lines.push(`틀린 이유: ${note.reason}`);
+          if (note.memo) lines.push(`나만의 암기 문장: ${note.memo}`);
+          lines.push(``);
+          lines.push(`--------------------------------------------------`);
+          lines.push(``);
+        }
+      }
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `컴활2급_Windows10_오답노트.txt`
+        });
+      }
+    }
+
+    function renderHintBlock(q, isOpen, isRetry) {
+      const btnText = isOpen ? `힌트 닫기` : `힌트 보기`;
+      let html = `<div class="hint-area">`;
+      html += `<button type="button" class="btn btn--hint" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleHint(${q.id}, ${isRetry ? `true` : `false`})">`;
+      html += iconSvg(`hint`) + `<span>${btnText}</span></button>`;
+      if (isOpen) {
+        html += `<div class="inset" role="region" aria-label="문항 힌트">`;
+        html += `<p class="inset__title">핵심 힌트</p>`;
+        html += `<p class="inset__body">${escapeHtml(q.hint)}</p>`;
+        html += `</div>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function renderFeedbackPanel(q, chosenIdx, isRetry) {
+      const isCorrect = chosenIdx === q.correct;
+      const bannerClass = isCorrect ? `feedback-banner--correct` : `feedback-banner--wrong`;
+      const verdictIcon = isCorrect ? iconSvg(`check`) : iconSvg(`x`);
+      const verdictText = isCorrect
+        ? (isRetry ? `정답입니다 (오답 복습 완료)` : `정답입니다`)
+        : `오답입니다 — 정답은 ${OPTION_LABELS[q.correct]}번입니다`;
+
+      const note = appState.errorNotes[q.id] || { reason: ``, memo: `` };
+
+      let html = `<section class="feedback-panel" aria-live="polite">`;
+      html += `<div class="feedback-banner ${bannerClass}">`;
+      html += `<h3 class="feedback-verdict">${verdictIcon}<span>${verdictText}</span></h3>`;
+      if (!isCorrect && !isRetry) {
+        html += `<span class="status-tag status-tag--error">오답노트에 자동 저장됨</span>`;
+      } else if (isCorrect && isRetry) {
+        html += `<span class="status-tag status-tag--positive">재도전 통과</span>`;
+      }
+      html += `</div>`;
+
+      html += `<div class="feedback-body">`;
+      html += `<div>`;
+      html += `<p class="feedback-section-title">상세 해설</p>`;
+      html += `<p class="feedback-text">${escapeHtml(q.explanation)}</p>`;
+      html += `</div>`;
+
+      html += `<div class="tip-box">`;
+      html += `<p class="feedback-text"><strong>${escapeHtml(q.tip)}</strong></p>`;
+      html += `</div>`;
+
+      if (!isCorrect) {
+        html += `<div class="note-editor">`;
+        html += `<span class="note-label">오답 원인 체크</span>`;
+        html += `<div class="reason-chips">`;
+        for (let i = 0; i < REASON_OPTIONS.length; i++) {
+          const r = REASON_OPTIONS[i];
+          const pressed = note.reason === r;
+          html += `<button type="button" class="reason-chip" aria-pressed="${pressed ? `true` : `false`}" onclick="setErrorReason(${q.id}, '${escapeHtml(r)}')">${escapeHtml(r)}</button>`;
+        }
+        html += `</div>`;
+        html += `<div>`;
+        html += `<label class="note-label" for="memo-inline-${q.id}">나만의 한 줄 암기 문장</label>`;
+        html += `<input id="memo-inline-${q.id}" type="text" class="memo-input" value="${escapeHtml(note.memo)}" placeholder="예: Shift+Delete는 휴지통 없이 바로 영구 삭제!" oninput="updateErrorMemo(${q.id}, this.value)">`;
+        html += `</div>`;
+        html += `</div>`;
+      }
+
+      html += `</div></section>`;
+      return html;
+    }
+
+    function renderQuizWorkspace(isRetry) {
+      const stats = getStats();
+      const qList = isRetry
+        ? appState.retryQueue.map(function(id) { return QUESTIONS.find(function(item) { return item.id === id; }); }).filter(Boolean)
+        : QUESTIONS;
+
+      if (qList.length === 0) {
+        return `<div class="inset"><p class="inset__title">재도전할 오답 문항이 없습니다</p><p class="inset__body">먼저 실전 퀴즈에서 문제를 풀어보세요.</p></div>`;
+      }
+
+      const activeIdx = isRetry ? appState.retryIdx : appState.currentIdx;
+      const q = qList[activeIdx] || qList[0];
+      const chosenIdx = isRetry ? appState.retryAnswers[q.id] : appState.answers[q.id];
+      const isAnswered = chosenIdx !== undefined;
+      const hintOpen = isRetry ? Boolean(appState.retryHintsOpen[q.id]) : Boolean(appState.hintsOpen[q.id]);
+
+      const doneInView = isRetry
+        ? qList.filter(function(item) { return appState.retryAnswers[item.id] !== undefined; }).length
+        : stats.answeredCount;
+      const pct = Math.round((doneInView / qList.length) * 100);
+
+      let leftHtml = `<div>`;
+
+      if (isRetry) {
+        leftHtml += `<div class="inset" style="margin-top:0; margin-bottom: var(--space-lg);">`;
+        leftHtml += `<p class="inset__title">${iconSvg(`retry`)}<span>오답 재도전 모드 진행 중 (${qList.length}문항)</span></p>`;
+        leftHtml += `<p class="inset__body">틀렸던 문제만 모아 다시 풉니다. 힌트와 이전 답안은 초기화된 상태이며, 풀고 난 뒤 남은 오답만 한 번 더 좁혀서 반복할 수 있습니다.</p>`;
+        leftHtml += `</div>`;
+      }
+
+      leftHtml += `<div class="progress-strip">`;
+      leftHtml += `<div class="progress-meta">`;
+      leftHtml += `<span>${isRetry ? `재도전 진행률` : `전체 풀이 진행률`}: ${doneInView} / ${qList.length}문항 (${pct}%)</span>`;
+      leftHtml += `<span>문항 ${String(activeIdx + 1).padStart(2, `0`)} / ${String(qList.length).padStart(2, `0`)}</span>`;
+      leftHtml += `</div>`;
+      leftHtml += `<div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+      leftHtml += `</div>`;
+
+      leftHtml += `<article aria-label="현재 문항">`;
+      leftHtml += `<div class="question-header">`;
+      leftHtml += `<span class="step-badge">${String(q.id).padStart(2, `0`)}</span>`;
+      leftHtml += `<span class="status-tag ${isRetry ? `status-tag--retry` : ``}">${escapeHtml(q.topic)}</span>`;
+      leftHtml += `<span class="question-meta">${escapeHtml(q.sourceTag)}</span>`;
+      leftHtml += `</div>`;
+
+      leftHtml += `<h2 class="question-stem">${escapeHtml(q.stem)}</h2>`;
+
+      leftHtml += renderHintBlock(q, hintOpen, isRetry);
+
+      leftHtml += `<div class="options-list" role="radiogroup" aria-label="선택지">`;
+      for (let i = 0; i < q.options.length; i++) {
+        let optClass = `option-btn`;
+        let badgeText = ``;
+        if (isAnswered) {
+          if (i === q.correct) {
+            optClass += ` option-btn--correct`;
+            badgeText = `정답`;
+          } else if (i === chosenIdx) {
+            optClass += ` option-btn--wrong`;
+            badgeText = `선택한 오답`;
+          }
+        }
+        leftHtml += `<button type="button" class="${optClass}" ${isAnswered ? `disabled` : ``} onclick="selectAnswer(${q.id}, ${i}, ${isRetry ? `true` : `false`})">`;
+        leftHtml += `<span class="option-num">${OPTION_LABELS[i]}</span>`;
+        leftHtml += `<span class="option-text">${escapeHtml(q.options[i])}</span>`;
+        if (badgeText) {
+          leftHtml += `<span class="option-badge">${badgeText}</span>`;
+        }
+        leftHtml += `</button>`;
+      }
+      leftHtml += `</div>`;
+
+      if (isAnswered) {
+        leftHtml += renderFeedbackPanel(q, chosenIdx, isRetry);
+      }
+
+      const isLast = activeIdx === qList.length - 1;
+      const nextLabel = isLast
+        ? (isRetry ? `재도전 결과 확인하기` : `전체 결과 및 오답노트 보기`)
+        : `다음 문항으로`;
+
+      leftHtml += `<div class="nav-row">`;
+      leftHtml += `<button type="button" class="btn btn--secondary" ${activeIdx === 0 ? `disabled` : ``} onclick="prevQuestion(${isRetry ? `true` : `false`})">이전 문항</button>`;
+      leftHtml += `<button type="button" class="btn btn--primary" onclick="nextQuestion(${isRetry ? `true` : `false`})">${nextLabel}</button>`;
+      leftHtml += `</div>`;
+
+      leftHtml += `</article></div>`;
+
+      // Right sidebar: Question navigator & live stats
+      let asideHtml = `<aside class="aside-panel" aria-label="문항 이동 및 학습 현황">`;
+
+      asideHtml += `<section class="aside-section">`;
+      asideHtml += `<h3 class="aside-title">${isRetry ? `재도전 문항 번호표` : `문항 번호표`}</h3>`;
+      asideHtml += `<div class="q-map">`;
+      for (let i = 0; i < qList.length; i++) {
+        const item = qList[i];
+        const ans = isRetry ? appState.retryAnswers[item.id] : appState.answers[item.id];
+        let cls = `q-map-btn`;
+        if (i === activeIdx) cls += ` q-map-btn--current`;
+        if (ans !== undefined) {
+          cls += ans === item.correct ? ` q-map-btn--correct` : ` q-map-btn--wrong`;
+        }
+        const fn = isRetry ? `goToRetryQuestion(${i})` : `goToQuestion(${i})`;
+        asideHtml += `<button type="button" class="${cls}" aria-label="${item.id}번 문항 이동" onclick="${fn}">${String(item.id).padStart(2, `0`)}</button>`;
+      }
+      asideHtml += `</div></section>`;
+
+      asideHtml += `<section class="aside-section">`;
+      asideHtml += `<h3 class="aside-title">실시간 풀이 현황</h3>`;
+      asideHtml += `<ul class="summary-list">`;
+      asideHtml += `<li><span>풀이 완료</span><strong>${stats.answeredCount} / ${stats.total}</strong></li>`;
+      asideHtml += `<li><span>맞힌 문항</span><strong>${stats.correctCount}문항</strong></li>`;
+      asideHtml += `<li><span>틀린 문항 (오답)</span><strong>${stats.wrongCount}문항</strong></li>`;
+      asideHtml += `<li><span>환산 점수</span><strong>${stats.score100}점</strong></li>`;
+      asideHtml += `<li><span>힌트 확인</span><strong>${stats.hintCount}회</strong></li>`;
+      asideHtml += `</ul></section>`;
+
+      if (!isRetry && stats.wrongCount > 0) {
+        asideHtml += `<section class="aside-section">`;
+        asideHtml += `<h3 class="aside-title">바로 복습하기</h3>`;
+        asideHtml += `<p style="margin:0 0 var(--space-sm); font-size:0.875rem; color:var(--on-surface-variant);">지금까지 틀린 ${stats.wrongCount}개 문항만 따로 모아 바로 다시 풀 수 있습니다.</p>`;
+        asideHtml += `<button type="button" class="btn btn--secondary" style="width:100%;" onclick="startRetryWrong(false)">${iconSvg(`retry`)}<span>오답 ${stats.wrongCount}문항 재도전</span></button>`;
+        asideHtml += `</section>`;
+      }
+
+      asideHtml += `</aside>`;
+
+      return `<div class="workspace-grid">${leftHtml}${asideHtml}</div>`;
+    }
+
+    function renderResultsView() {
+      const stats = getStats();
+      const wrongIds = getWrongQuestionIds();
+      const passed = stats.score100 >= 60;
+      const isComplete = stats.answeredCount === stats.total;
+
+      let html = `<div class="workspace-grid workspace-grid--single"><div>`;
+
+      if (stats.answeredCount === 0) {
+        html += `<div class="inset">`;
+        html += `<p class="inset__title">아직 푼 문제가 없습니다</p>`;
+        html += `<p class="inset__body">실전 퀴즈 탭에서 Windows 10 기출 문항을 풀면 성적 분석표와 오답 재도전 노트가 자동으로 채워집니다.</p>`;
+        html += `<div class="action-row" style="margin-top: var(--space-md);">`;
+        html += `<button type="button" class="btn btn--primary" onclick="switchMode('quiz')">실전 퀴즈 시작하기</button>`;
+        html += `</div></div></div></div>`;
+        return html;
+      }
+
+      // KPI row
+      html += `<div class="kpi-grid">`;
+      html += `<div class="kpi-tile ${passed ? `kpi-tile--positive` : `kpi-tile--error`}">`;
+      html += `<div class="kpi-label">환산 점수 (100점 만점)</div>`;
+      html += `<div class="kpi-value">${stats.score100}점</div>`;
+      html += `<div class="kpi-desc">${passed ? `합격 기준(60점 이상) 충족` : `합격 기준(60점 이상) 미달 — 보충 필요`}</div>`;
+      html += `</div>`;
+
+      html += `<div class="kpi-tile">`;
+      html += `<div class="kpi-label">정답 / 풀이 현황</div>`;
+      html += `<div class="kpi-value">${stats.correctCount} / ${stats.answeredCount}</div>`;
+      html += `<div class="kpi-desc">${isComplete ? `전체 15문항 풀이 완료` : `미풀이 ${stats.total - stats.answeredCount}문항 남음`}</div>`;
+      html += `</div>`;
+
+      html += `<div class="kpi-tile ${wrongIds.length > 0 ? `kpi-tile--error` : `kpi-tile--positive`}">`;
+      html += `<div class="kpi-label">오답 재도전 대상</div>`;
+      html += `<div class="kpi-value">${wrongIds.length}문항</div>`;
+      html += `<div class="kpi-desc">${wrongIds.length > 0 ? `틀린 문제만 모아 바로 재도전 가능` : `모든 풀이 문항 정답 처리`}</div>`;
+      html += `</div>`;
+
+      html += `<div class="kpi-tile">`;
+      html += `<div class="kpi-label">힌트 사용</div>`;
+      html += `<div class="kpi-value">${stats.hintCount}회</div>`;
+      html += `<div class="kpi-desc">힌트 없이 풀 수 있을 때까지 반복</div>`;
+      html += `</div>`;
+      html += `</div>`;
+
+      // Primary action box for Retry Wrong Questions
+      if (wrongIds.length > 0) {
+        let retryDoneCount = 0;
+        let retryMasteredCount = 0;
+        let retryStillWrongCount = 0;
+        for (let i = 0; i < wrongIds.length; i++) {
+          const qId = wrongIds[i];
+          const q = QUESTIONS.find(function(item) { return item.id === qId; });
+          const rAns = appState.retryAnswers[qId];
+          if (rAns !== undefined) {
+            retryDoneCount++;
+            if (q && rAns === q.correct) retryMasteredCount++;
+            else retryStillWrongCount++;
+          }
+        }
+
+        html += `<div class="inset" style="margin-bottom: var(--space-xl);">`;
+        html += `<p class="inset__title">틀린 문제 모아 다시 풀기 (오답 재도전)</p>`;
+        html += `<p class="inset__body">오답 ${wrongIds.length}문항만 따로 추출하여 처음부터 다시 풀어볼 수 있습니다.${retryDoneCount > 0 ? ` (최근 재도전: ${retryMasteredCount}문항 복습 완료, ${retryStillWrongCount}문항 추가 확인 필요)` : ``}</p>`;
+        html += `<div class="action-row" style="margin-top: var(--space-md);">`;
+        html += `<button type="button" class="btn btn--primary" onclick="startRetryWrong(false)">${iconSvg(`retry`)}<span>오답 ${wrongIds.length}문항 재도전 시작</span></button>`;
+        if (retryStillWrongCount > 0 && retryDoneCount > 0) {
+          html += `<button type="button" class="btn btn--secondary" onclick="startRetryWrong(true)">재도전에서도 틀린 ${retryStillWrongCount}문항만 다시 풀기</button>`;
+        }
+        html += `<button type="button" class="btn btn--secondary" onclick="exportErrorNotes()">${iconSvg(`download`)}<span>오답노트(.txt) 저장</span></button>`;
+        html += `</div></div>`;
+      } else if (isComplete) {
+        html += `<div class="inset inset--positive" style="margin-bottom: var(--space-xl);">`;
+        html += `<p class="inset__title">${iconSvg(`check`)}<span>15문항 모두 정답입니다</span></p>`;
+        html += `<p class="inset__body">Windows 10 핵심 기출 영역을 완벽히 통과했습니다. 핵심 요약표로 단축키와 속성 탭을 최종 점검해 보세요.</p>`;
+        html += `<div class="action-row" style="margin-top: var(--space-md);">`;
+        html += `<button type="button" class="btn btn--primary" onclick="switchMode('summary')">Windows 10 핵심 요약표 보기</button>`;
+        html += `</div></div>`;
+      }
+
+      if (!isComplete) {
+        html += `<div class="action-row" style="margin-bottom: var(--space-lg);">`;
+        html += `<button type="button" class="btn btn--secondary" onclick="switchMode('quiz')">남은 문항 이어서 풀기</button>`;
+        html += `</div>`;
+      }
+
+      // Domain Breakdown Table
+      html += `<h2 class="section-heading">영역별 성취도 분석</h2>`;
+      html += `<div class="table-wrap"><table class="handbook-table">`;
+      html += `<thead><tr><th>출제 영역</th><th class="num-col">문항 수</th><th class="num-col">정답</th><th class="num-col">정답률</th><th>성취 막대</th></tr></thead><tbody>`;
+      for (let t = 0; t < TOPICS.length; t++) {
+        const topic = TOPICS[t];
+        const topicQs = QUESTIONS.filter(function(q) { return q.topic === topic; });
+        let tCorrect = 0;
+        let tAnswered = 0;
+        for (let j = 0; j < topicQs.length; j++) {
+          const ans = appState.answers[topicQs[j].id];
+          if (ans !== undefined) {
+            tAnswered++;
+            if (ans === topicQs[j].correct) tCorrect++;
+          }
+        }
+        const rate = topicQs.length > 0 ? Math.round((tCorrect / topicQs.length) * 100) : 0;
+        html += `<tr>`;
+        html += `<td><strong>${escapeHtml(topic)}</strong></td>`;
+        html += `<td class="num-col">${tAnswered} / ${topicQs.length}</td>`;
+        html += `<td class="num-col">${tCorrect}</td>`;
+        html += `<td class="num-col">${rate}%</td>`;
+        html += `<td><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${rate}%"></span></span></td>`;
+        html += `</tr>`;
+      }
+      html += `</tbody></table></div>`;
+
+      // Error Notebook List
+      html += `<h2 class="section-heading">나의 오답노트 (${wrongIds.length}문항)</h2>`;
+      if (wrongIds.length === 0) {
+        html += `<div class="inset"><p class="inset__body">현재 기록된 오답이 없습니다. 틀린 문제가 생기면 이곳에 자동으로 모여 원인 체크와 암기 메모를 작성할 수 있습니다.</p></div>`;
+      } else {
+        html += `<div class="wrong-list">`;
+        for (let i = 0; i < wrongIds.length; i++) {
+          const q = QUESTIONS.find(function(item) { return item.id === wrongIds[i]; });
+          if (!q) continue;
+          const chosenIdx = appState.answers[q.id];
+          const retryAns = appState.retryAnswers[q.id];
+          const note = appState.errorNotes[q.id] || { reason: ``, memo: `` };
+
+          html += `<article class="wrong-item">`;
+          html += `<div class="wrong-item__head">`;
+          html += `<div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">`;
+          html += `<span class="step-badge">${String(q.id).padStart(2, `0`)}</span>`;
+          html += `<span class="status-tag">${escapeHtml(q.topic)}</span>`;
+          if (retryAns !== undefined) {
+            html += retryAns === q.correct
+              ? `<span class="status-tag status-tag--positive">재도전 복습 완료</span>`
+              : `<span class="status-tag status-tag--error">재도전 오답</span>`;
+          }
+          html += `</div>`;
+          html += `<button type="button" class="btn btn--secondary" style="font-size:0.875rem;" onclick="goToQuestion(${q.id - 1})">문항으로 이동</button>`;
+          html += `</div>`;
+
+          html += `<h3 style="margin:0; font-size:var(--subhead-size); font-weight:700;">${escapeHtml(q.stem)}</h3>`;
+
+          html += `<div class="wrong-compare">`;
+          html += `<div class="compare-box compare-box--wrong"><strong>내가 고른 오답:</strong> ${OPTION_LABELS[chosenIdx]} ${escapeHtml(q.options[chosenIdx])}</div>`;
+          html += `<div class="compare-box compare-box--correct"><strong>정답:</strong> ${OPTION_LABELS[q.correct]} ${escapeHtml(q.options[q.correct])}</div>`;
+          html += `</div>`;
+
+          html += `<p class="feedback-text">${escapeHtml(q.explanation)}</p>`;
+          html += `<div class="tip-box"><p class="feedback-text"><strong>${escapeHtml(q.tip)}</strong></p></div>`;
+
+          html += `<div class="note-editor">`;
+          html += `<span class="note-label">틀린 이유 체크</span>`;
+          html += `<div class="reason-chips">`;
+          for (let rIdx = 0; rIdx < REASON_OPTIONS.length; rIdx++) {
+            const r = REASON_OPTIONS[rIdx];
+            const pressed = note.reason === r;
+            html += `<button type="button" class="reason-chip" aria-pressed="${pressed ? `true` : `false`}" onclick="setErrorReason(${q.id}, '${escapeHtml(r)}')">${escapeHtml(r)}</button>`;
+          }
+          html += `</div>`;
+          html += `<div>`;
+          html += `<label class="note-label" for="memo-result-${q.id}">나만의 한 줄 암기 문장</label>`;
+          html += `<input id="memo-result-${q.id}" type="text" class="memo-input" value="${escapeHtml(note.memo)}" placeholder="핵심 키워드나 헷갈린 포인트를 한 줄로 적어두세요." oninput="updateErrorMemo(${q.id}, this.value)">`;
+          html += `</div>`;
+          html += `</div>`;
+
+          html += `</article>`;
+        }
+        html += `</div>`;
+      }
+
+      html += `</div></div>`;
+      return html;
+    }
+
+    function renderSummaryView() {
+      let html = `<div class="workspace-grid workspace-grid--single"><div>`;
+      html += `<div class="inset" style="margin-top:0; margin-bottom: var(--space-lg);">`;
+      html += `<p class="inset__title">2주차 2·3교시 Windows 10 핵심 요약표</p>`;
+      html += `<p class="inset__body">컴활 2급 필기 1과목에서 매회 4~5문항 이상 출제되는 Windows 10 필수 개념을 영역별로 정리했습니다. 퀴즈를 풀기 전이나 오답 정리 시 참고하세요.</p>`;
+      html += `</div>`;
+
+      html += `<div class="filter-row" role="group" aria-label="영역 필터">`;
+      html += `<button type="button" class="filter-btn" aria-pressed="${appState.summaryTopic === `ALL` ? `true` : `false`}" onclick="setSummaryTopic('ALL')">전체 6대 영역</button>`;
+      for (let i = 0; i < TOPICS.length; i++) {
+        const t = TOPICS[i];
+        html += `<button type="button" class="filter-btn" aria-pressed="${appState.summaryTopic === t ? `true` : `false`}" onclick="setSummaryTopic('${escapeHtml(t)}')">${escapeHtml(t)}</button>`;
+      }
+      html += `</div>`;
+
+      const items = appState.summaryTopic === `ALL`
+        ? SUMMARY_DATA
+        : SUMMARY_DATA.filter(function(item) { return item.topic === appState.summaryTopic; });
+
+      for (let i = 0; i < items.length; i++) {
+        const block = items[i];
+        html += `<section style="margin-bottom: var(--space-xl);">`;
+        html += `<h2 class="section-heading" style="margin-top:0;">${escapeHtml(block.topic)} — ${escapeHtml(block.title)}</h2>`;
+        html += `<div class="table-wrap"><table class="handbook-table">`;
+        html += `<thead><tr><th style="width:28%;">핵심 항목</th><th>시험 출제 포인트</th></tr></thead><tbody>`;
+        for (let r = 0; r < block.rows.length; r++) {
+          const row = block.rows[r];
+          html += `<tr><td><strong>${escapeHtml(row[0])}</strong></td><td>${escapeHtml(row[1])}</td></tr>`;
+        }
+        html += `</tbody></table></div></section>`;
+      }
+
+      html += `<div class="action-row">`;
+      html += `<button type="button" class="btn btn--primary" onclick="switchMode('quiz')">실전 퀴즈로 돌아가기</button>`;
+      html += `</div>`;
+
+      html += `</div></div>`;
+      return html;
+    }
+
+    function render() {
+      const stats = getStats();
+      const pillProgress = document.getElementById(`pill-progress`);
+      if (pillProgress) pillProgress.textContent = `${stats.answeredCount}/${stats.total}`;
+
+      const pillWrong = document.getElementById(`pill-wrong`);
+      if (pillWrong) pillWrong.textContent = `오답 ${stats.wrongCount}`;
+
+      const tabQuiz = document.getElementById(`tab-quiz`);
+      const tabResults = document.getElementById(`tab-results`);
+      const tabSummary = document.getElementById(`tab-summary`);
+      if (tabQuiz) tabQuiz.setAttribute(`aria-selected`, appState.mode === `quiz` ? `true` : `false`);
+      if (tabResults) tabResults.setAttribute(`aria-selected`, (appState.mode === `results` || appState.mode === `retry`) ? `true` : `false`);
+      if (tabSummary) tabSummary.setAttribute(`aria-selected`, appState.mode === `summary` ? `true` : `false`);
+
+      const root = document.getElementById(`app-root`);
+      if (!root) return;
+
+      if (appState.mode === `quiz`) {
+        root.innerHTML = renderQuizWorkspace(false);
+      } else if (appState.mode === `retry`) {
+        root.innerHTML = renderQuizWorkspace(true);
+      } else if (appState.mode === `results`) {
+        root.innerHTML = renderResultsView();
+      } else if (appState.mode === `summary`) {
+        root.innerHTML = renderSummaryView();
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromState(saved);
+          }
+        } catch (err) {
+          // Proceed with fresh state
+        }
+      }
+      render();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
