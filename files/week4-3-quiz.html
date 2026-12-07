@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>컴활 2급 필기 핵심 기출 CBT 퀴즈 — 멀티미디어 · 소프트웨어</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven palette */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      /* Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      /* Accents */
+      --primary: #3c5a6e;
+      --primary-hover: #2f495a;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --error-container: #f9ecea;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans KR', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans KR', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Noto Sans KR', 'Outfit', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Semantic tokens */
+      --positive: #3b6b45;
+      --positive-container: #e3ebe2;
+      --warning: #8f5722;
+      --warning-container: #f6efe6;
+      --focus: #3c5a6e;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1.03125rem, 0.98rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.15vw, 1rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header / Title block (Haven Treatment #1 & #4) */
+    .quiz-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: none;
+    }
+    .tag--slate {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag--error {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+    .tag--positive {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong {
+      font-weight: 600;
+    }
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Top filter & utility bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons (Haven specs: 6px radius, no shadow) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      cursor: pointer;
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--elevation);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      background-color: var(--outline-variant);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn--primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn--filter {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .btn--filter.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .btn--ghost {
+      background-color: transparent;
+      border: var(--hairline-control);
+      color: var(--on-surface);
+    }
+    .btn--danger-armed {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn--hint {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: transparent;
+      border: var(--hairline-control);
+      color: var(--primary);
+      font-size: var(--label-size);
+    }
+    .btn--hint:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .btn--hint[aria-expanded="true"] {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Hairline Panel (Haven Treatment #2) */
+    .panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+    .panel--compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Quick summary cheat-sheet drawer */
+    .study-drawer {
+      display: none;
+      border-left: 3px solid var(--primary);
+    }
+    .study-drawer.is-open {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .study-block {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .study-block h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .study-block ul {
+      margin: 0;
+      padding-left: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Asymmetric 2-column workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .quiz-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Key Figures inside Status Rail */
+    .metrics-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .metric-cell {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+    }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-top: var(--space-xs);
+    }
+    .metric-val--positive { color: var(--positive); }
+    .metric-val--error { color: var(--error); }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-md);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Question Jump Map */
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .q-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .q-dot:hover {
+      background-color: var(--surface-container-high);
+    }
+    .q-dot.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .q-dot.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    /* Mode Banner (Retry Mode / Wrong Note Mode) */
+    .mode-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .mode-banner__text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mode-banner__title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .mode-banner__desc {
+      font-size: var(--label-size);
+      margin: 0;
+    }
+
+    /* Result Summary Card */
+    .result-card {
+      border-color: var(--primary);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .result-score-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .result-score {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+    .domain-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .domain-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .domain-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .domain-track {
+      height: 8px;
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .domain-fill--1 { height: 100%; background-color: var(--data-1); border-radius: var(--rounded-full); }
+    .domain-fill--2 { height: 100%; background-color: var(--data-2); border-radius: var(--rounded-full); }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Question Card */
+    .q-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      scroll-margin-top: var(--space-lg);
+    }
+    .q-card__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-card__badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .q-stem {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Hint Panel (Hidden until clicked) */
+    .hint-box {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--secondary);
+      background-color: var(--background);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .hint-box.is-visible {
+      display: block;
+      animation: fadeSlide var(--dur-micro) var(--ease-out);
+    }
+    .hint-box__label {
+      font-weight: 600;
+      color: var(--secondary);
+      margin-right: var(--space-xs);
+    }
+
+    /* Choice list */
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-num {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background-color: var(--background);
+    }
+    .choice-text {
+      flex: 1;
+    }
+    .choice-status {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-left: var(--space-sm);
+      align-self: center;
+    }
+
+    /* Choice Feedback States */
+    .choice-btn.is-correct-selected {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .choice-btn.is-correct-selected .choice-num {
+      background-color: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .choice-btn.is-correct-selected .choice-status {
+      color: var(--positive);
+    }
+
+    .choice-btn.is-correct-reveal {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .choice-btn.is-correct-reveal .choice-num {
+      background-color: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .choice-btn.is-correct-reveal .choice-status {
+      color: var(--positive);
+    }
+
+    .choice-btn.is-wrong-selected {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+    .choice-btn.is-wrong-selected .choice-num {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .choice-btn.is-wrong-selected .choice-status {
+      color: var(--error);
+    }
+
+    /* Explanation Box (Revealed immediately upon option click) */
+    .exp-box {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--background);
+      font-size: var(--body-size);
+    }
+    .exp-box.is-visible {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .exp-box--correct {
+      border-left: 3px solid var(--positive);
+    }
+    .exp-box--wrong {
+      border-left: 3px solid var(--error);
+    }
+    .exp-box__verdict {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      margin-bottom: var(--space-xs);
+    }
+    .exp-box--correct .exp-box__verdict { color: var(--positive); }
+    .exp-box--wrong .exp-box__verdict { color: var(--error); }
+    .exp-box__body {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+      line-height: 1.65;
+    }
+
+    /* Bottom submit bar */
+    .submit-footer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inline-notice {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--warning);
+      background-color: var(--warning-container);
+      color: var(--warning);
+      font-size: var(--label-size);
+      display: none;
+    }
+    .inline-notice.is-visible {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: left;
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .empty-state h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      margin: 0;
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 55ch;
+    }
+
+    /* Footer */
+    .quiz-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 880px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .quiz-rail {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .q-map {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="quiz-header">
+      <div class="header-meta-row">
+        <span class="label">컴퓨터활용능력 2급 필기 · 1과목 컴퓨터 일반 CBT 연습</span>
+        <span class="tag" id="header-badge">총 20문항 · 즉시 채점 · 오답 재도전</span>
+      </div>
+      <h1 class="headline">멀티미디어 · 소프트웨어 <strong>핵심 기출 CBT 퀴즈</strong></h1>
+      <p class="caption-sage">
+        선지를 클릭하면 즉시 정답·오답과 상세 해설을 확인할 수 있습니다. 막히는 문항은 힌트를 펼쳐보고, 제출 후 틀린 문제만 모아 다시 풀어보세요.
+      </p>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="filter-group" role="tablist" aria-label="출제 영역 필터">
+        <button type="button" class="btn btn--filter is-active" id="filter-all" onclick="setCategoryFilter('all')">전체 20문항</button>
+        <button type="button" class="btn btn--filter" id="filter-multimedia" onclick="setCategoryFilter('multimedia')">멀티미디어 10</button>
+        <button type="button" class="btn btn--filter" id="filter-software" onclick="setCategoryFilter('software')">소프트웨어 10</button>
+        <button type="button" class="btn btn--filter" id="filter-wrong" onclick="openWrongNotesView()">오답노트 <span id="wrong-count-pill">(0)</span></button>
+      </div>
+      <div class="filter-group">
+        <button type="button" class="btn btn--ghost" id="btn-cheat-sheet" aria-expanded="false" onclick="toggleCheatSheet()">
+          <i data-lucide="book-open" class="icon-sm" aria-hidden="true"></i>
+          <span>1분 핵심 요약표</span>
+        </button>
+        <button type="button" class="btn btn--ghost" id="btn-reset" onclick="handleResetClick(this)">
+          <i data-lucide="rotate-ccw" class="icon-sm" aria-hidden="true"></i>
+          <span>처음부터 다시 풀기</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible 1-minute Cheat Sheet -->
+    <section class="panel study-drawer" id="cheat-sheet" aria-label="1분 핵심 개념 요약표">
+      <div class="header-meta-row">
+        <span class="label">시험 직전 1분 핵심 개념 요약</span>
+        <button type="button" class="btn btn--hint" onclick="toggleCheatSheet()">접기</button>
+      </div>
+      <div class="study-grid">
+        <div class="study-block">
+          <h3>멀티미디어 4특징 &amp; 그래픽</h3>
+          <ul>
+            <li><strong>4대 특징</strong>: 디지털화 · 쌍방향성 · <strong>비선형성</strong>(순차 X) · 정보의 통합성</li>
+            <li><strong>비트맵</strong>: 픽셀(점), 확대 시 계단현상(앨리어싱), 사진 적합 (BMP/GIF/JPEG/PNG)</li>
+            <li><strong>벡터</strong>: 직선·곡선 수식, 확대 시 매끄러움, 도형 적합 (WMF/AI/DXF)</li>
+            <li><strong>주요 기법</strong>: 디더링(색 조합) · 모델링(3D 형태) · 렌더링(명암·색상) · 모핑(형상 변환) · 안티앨리어싱(계단 완화)</li>
+          </ul>
+        </div>
+        <div class="study-block">
+          <h3>그래픽 · 오디오 파일 포맷</h3>
+          <ul>
+            <li><strong>GIF</strong>: 8비트(256색), 무손실, 배경 투명, <strong>애니메이션 가능</strong></li>
+            <li><strong>JPEG</strong>: 24비트 트루 컬러, 손실+무손실, 사진 전송용</li>
+            <li><strong>PNG</strong>: 24~64비트, 무손실, 투명 가능, <strong>애니메이션 불가</strong></li>
+            <li><strong>MIDI</strong>: 연주 정보만 저장(소용량), 음성/효과음 불가</li>
+            <li><strong>WAVE</strong>: 샘플링으로 실제 소리 저장(대용량)</li>
+          </ul>
+        </div>
+        <div class="study-block">
+          <h3>소프트웨어 분류 &amp; OOP 5특징</h3>
+          <ul>
+            <li><strong>배포</strong>: 셰어웨어(구매유도/대부분 기능) · 트라이얼(기본 기능만) · 데모(홍보) · 프리웨어(무료) · 공개 SW(<strong>소스 공개</strong>)</li>
+            <li><strong>버전</strong>: 알파(내부 테스트) ➔ 베타(일반인 테스트) ➔ 패치(오류 수정)</li>
+            <li><strong>OOP 5특징</strong>: 캡슐화(묶기) · 정보은닉(내부 숨김) · 상속성(재사용) · 다형성(다르게 동작) · 추상화(핵심 추출)</li>
+          </ul>
+        </div>
+        <div class="study-block">
+          <h3>언어 번역 5단계 &amp; 웹 언어</h3>
+          <ul>
+            <li><strong>번역 5단계</strong>: 원시 ➔ 컴파일러 ➔ 목적 ➔ 링커(실행모듈) ➔ 로더(주기억장치 적재)</li>
+            <li><strong>번역기</strong>: 컴파일러(전체 번역, 빠름) vs 인터프리터(줄 단위 즉시 실행, 느림)</li>
+            <li><strong>클라이언트</strong>: HTML · CSS · JS · XML(사용자 태그 정의) · VRML(3D)</li>
+            <li><strong>서버 사이드</strong>: ASP · JSP · PHP</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-column Workspace -->
+    <div class="workspace">
+      <!-- Left Main Column: Mode Banner, Result Report, Question Cards -->
+      <main class="quiz-main" id="quiz-main">
+        <!-- Dynamic Mode Banner -->
+        <div class="mode-banner" id="mode-banner" style="display: none;">
+          <div class="mode-banner__text">
+            <h2 class="mode-banner__title" id="mode-banner-title">오답 재도전 모드</h2>
+            <p class="mode-banner__desc" id="mode-banner-desc">틀렸던 문항만 다시 풀고 있습니다. 모든 오답을 해결해 보세요.</p>
+          </div>
+          <button type="button" class="btn" onclick="exitRetryMode()">전체 문항으로 돌아가기</button>
+        </div>
+
+        <!-- Submission Result Summary Card -->
+        <section class="panel result-card" id="result-panel" style="display: none;" aria-live="polite">
+          <div class="result-header">
+            <div>
+              <span class="label" id="result-label">채점 결과 요약</span>
+              <div class="result-score-wrap">
+                <span class="result-score" id="result-score-text">0점</span>
+                <span class="label" id="result-count-text">(0 / 20문항 정답)</span>
+              </div>
+              <p class="caption-sage" id="result-verdict-msg" style="margin-top: var(--space-xs);"></p>
+            </div>
+            <span class="tag" id="result-pass-tag">판정</span>
+          </div>
+
+          <div class="domain-bars" id="result-domain-bars"></div>
+
+          <div id="wrong-chip-wrap" style="margin-top: var(--space-md); display: none;">
+            <span class="label">틀린 문항 번호 (클릭 시 이동)</span>
+            <div class="filter-group" id="wrong-chips" style="margin-top: var(--space-xs);"></div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn--primary" id="btn-start-retry" onclick="startWrongRetry()">
+              <i data-lucide="refresh-cw" class="icon-sm" aria-hidden="true"></i>
+              <span id="btn-start-retry-text">틀린 문제만 다시 풀기</span>
+            </button>
+            <button type="button" class="btn" onclick="openWrongNotesView()">
+              <i data-lucide="file-text" class="icon-sm" aria-hidden="true"></i>
+              <span>오답노트 모아보기</span>
+            </button>
+            <button type="button" class="btn btn--ghost" onclick="setCategoryFilter('all')">전체 문항 보기</button>
+          </div>
+        </section>
+
+        <!-- Question Cards Container -->
+        <div id="question-list" class="quiz-main"></div>
+
+        <!-- Bottom Submit Card -->
+        <section class="panel panel--compact submit-footer" id="submit-footer">
+          <div class="inline-notice" id="unanswered-notice" role="status">
+            <span id="unanswered-notice-text"></span>
+            <div class="filter-group">
+              <button type="button" class="btn btn--hint" onclick="jumpToFirstUnanswered()">안 푼 문제로 이동</button>
+              <button type="button" class="btn btn--primary" style="min-height: 38px;" onclick="submitQuiz(true)">미응답 포함 제출</button>
+            </div>
+          </div>
+          <div class="submit-row">
+            <div>
+              <strong id="footer-status-title">답안 제출 및 오답 분석</strong>
+              <div class="label" id="footer-status-sub">현재 0 / 20문항 풀이를 완료했습니다.</div>
+            </div>
+            <button type="button" class="btn btn--primary" id="btn-submit-bottom" onclick="submitQuiz(false)">
+              <i data-lucide="check-square" class="icon-sm" aria-hidden="true"></i>
+              <span id="btn-submit-bottom-text">퀴즈 제출하고 채점하기</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Status & Navigator Rail -->
+      <aside class="quiz-rail" aria-label="풀이 현황 및 문항 이동">
+        <section class="panel panel--compact">
+          <span class="label" id="rail-mode-label">실시간 풀이 현황</span>
+          <div class="metrics-pair">
+            <div class="metric-cell">
+              <span class="label">진행률</span>
+              <div class="metric-val" id="stat-progress">0/20</div>
+            </div>
+            <div class="metric-cell">
+              <span class="label">정답 / 오답</span>
+              <div class="metric-val">
+                <span class="metric-val--positive" id="stat-correct">0</span>
+                <span style="color: var(--on-surface-variant);">/</span>
+                <span class="metric-val--error" id="stat-wrong">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="caption-sage" style="font-size: var(--label-size); margin-top: var(--space-sm);" id="rail-tip">
+            컴활 2급 필기 과목 합격 기준은 40점(8문항) 이상, 평균 60점(12문항) 이상입니다.
+          </p>
+        </section>
+
+        <section class="panel panel--compact">
+          <div class="header-meta-row">
+            <span class="label">문항 빠른 이동</span>
+            <span class="label" id="rail-retry-badge"></span>
+          </div>
+          <div class="q-map" id="question-map"></div>
+          <div style="margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm);">
+            <button type="button" class="btn btn--primary" id="btn-submit-rail" onclick="submitQuiz(false)" style="width: 100%;">
+              <i data-lucide="check-square" class="icon-sm" aria-hidden="true"></i>
+              <span id="btn-submit-rail-text">퀴즈 제출하기</span>
+            </button>
+            <button type="button" class="btn" id="btn-retry-rail" onclick="startWrongRetry()" style="width: 100%; display: none;">
+              <i data-lucide="refresh-cw" class="icon-sm" aria-hidden="true"></i>
+              <span id="btn-retry-rail-text">틀린 문제만 다시 풀기</span>
+            </button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="quiz-footer">
+      <span>근거 자료: 멀티미디어수업 PPT · 소프트웨어 수업 PPT · 컴퓨터활용능력 2급 필기 기출 정리</span>
+      <span>오답은 제출 후 ‘오답 재도전’ 버튼으로 반복 학습할 수 있습니다.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        domain: `multimedia`,
+        domainLabel: `멀티미디어`,
+        topic: `멀티미디어 4대 특징`,
+        stem: `다음 중 멀티미디어(Multimedia)의 4대 특징에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `디지털화(Digitalization): 다양한 아날로그 데이터를 디지털 데이터로 변환하여 통합 처리한다.`,
+          `쌍방향성(Interactive): 정보 제공자와 사용자 간의 상호 작용에 의해 데이터가 전달된다.`,
+          `선형성(Linear): 데이터가 정해진 하나의 방향으로만 순차적으로 처리되도록 구성한다.`,
+          `정보의 통합성(Integration): 텍스트, 그래픽, 사운드, 동영상 등 여러 미디어를 통합·처리한다.`
+        ],
+        answerIndex: 2,
+        hint: `멀티미디어는 책처럼 앞장부터 끝까지 한 방향으로만 보는 것이 아니라, 사용자의 선택에 따라 자유롭게 이동할 수 있습니다.`,
+        explanation: `멀티미디어의 4대 특징은 <strong>디지털화, 쌍방향성, 비선형성, 정보의 통합성</strong>입니다. 일정한 방향으로 순차 처리되는 선형성이 아니라, 사용자의 선택에 따라 다양한 방향으로 처리되는 <strong>비선형성(Non-Linear)</strong>이 올바른 특징입니다.`
+      },
+      {
+        id: 2,
+        domain: `multimedia`,
+        domainLabel: `멀티미디어`,
+        topic: `하이퍼텍스트 · 하이퍼미디어`,
+        stem: `웹상에서 문자뿐만 아니라 그래픽, 사운드, 동영상 등의 멀티미디어 정보를 하이퍼링크로 서로 연결해 놓은 미디어 형식은?`,
+        options: [
+          `하이퍼텍스트(Hypertext)`,
+          `하이퍼미디어(Hypermedia)`,
+          `아카이브 파일(Archive File)`,
+          `메타데이터(Metadata)`
+        ],
+        answerIndex: 1,
+        hint: `문서와 문서를 연결하는 ‘하이퍼텍스트’에 여러 매체를 다루는 ‘멀티미디어’ 개념이 결합된 용어입니다.`,
+        explanation: `<strong>하이퍼미디어(Hypermedia)</strong>는 하이퍼텍스트와 멀티미디어를 합한 개념으로, 문자뿐만 아니라 그래픽, 사운드, 동영상 정보를 연결해 놓은 미디어 형식입니다. ① 하이퍼텍스트는 주로 문서 내 특정 문자를 선택해 연결된 다른 문서로 이동하는 형식입니다.`
+      },
+      {
+        id: 3,
+        domain: `multimedia`,
+        domainLabel: `멀티미디어`,
+        topic: `비트맵 vs 벡터`,
+        stem: `다음 중 그래픽 데이터 표현 방식인 비트맵(Bitmap)과 벡터(Vector)에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `비트맵 방식은 점(Pixel, 화소)으로 이미지를 표현하며 래스터 방식이라고도 한다.`,
+          `비트맵 이미지는 확대하면 테두리가 거칠어지는 계단 현상(앨리어싱)이 나타난다.`,
+          `벡터 방식은 점과 점을 연결하는 직선이나 곡선을 이용해 표현하므로 확대해도 테두리가 매끄럽다.`,
+          `벡터 방식은 사진과 같이 다양한 색상이 섞인 사실적인 이미지를 표현하는 데 가장 적합하다.`
+        ],
+        answerIndex: 3,
+        hint: `픽셀 하나하나에 색상을 담는 방식과 수학적 선(도형)으로 그리는 방식 중, 실제 사진처럼 풍부한 색감을 표현하기 좋은 쪽은 무엇일까요?`,
+        explanation: `사진과 같이 다양한 색상이 포함된 사실적인 이미지 표현에는 <strong>비트맵 방식</strong>(BMP, JPEG, PNG 등)이 적합합니다. <strong>벡터 방식</strong>(WMF, DXF, AI 등)은 단순한 도형이나 로고·글꼴 표현에 적합하며 확대해도 깨지지 않는다는 장점이 있습니다.`
+      },
+      {
+        id: 4,
+        domain: `multimedia`,
+        domainLabel: `멀티미디어`,
+        topic: `그래픽 기법 ①`,
+        stem: `픽셀 단위로 표현하는 비트맵 이미지에서 직선이나 곡선의 가장자리가 거칠게 표시되는 계단 현상(앨리어싱)을 보정하기 위해, 가장자리 픽셀에 주변 색상과 혼합된 중간 색상을 넣어 외형을 부드럽게 만드는 기법은?`,
+        options: [
+          `디더링(Dithering)`,
+          `안티앨리어싱(Anti-Aliasing)`,
+          `인터레이싱(Interlacing)`,
+          `솔러리제이션(Solarization)`
+        ],
+        answerIndex: 1,
+        hint: `계단 현상을 뜻하는 ‘앨리어싱(Aliasing)’을 막고 부드럽게 완화해 주는(Anti-) 기법입니다.`,
+        explanation: `<strong>안티앨리어싱(Anti-Aliasing)</strong>은 비트맵 이미지의 계단 현상을 완화하기 위해 외곽선 주변 색상을 혼합하여 부드럽게 처리하는 기법입니다. ① 디더링은 제한된 색상을 조합해 새로운 색을 만드는 기법, ③ 인터레이싱은 대략적인 모습을 먼저 보여주고 점차 선명하게 표시하는 기법, ④ 솔러리제이션은 필름을 빛에 노출해 반전된 것처럼 표현하는 기법입니다.`
+      },
+      {
+        id: 5,
+        domain: `multimedia`,
+        domainLabel: `멀티미디어`,
+        topic: `그래픽 기법 ②`,
+        stem: `다음 중 주요 그래픽 기법과 설명의 연결이 옳지 않은 것은?`,
+        options: [
+          `디더링(Dithering): 표현할 수 없는 색상이 있을 때 제한된 색상들을 조합해 새로운 색감을 내는 기법`,
+          `모핑(Morphing): 2개의 이미지나 사물의 형상을 부드럽게 연결하여 서서히 변화·통합시키는 기법`,
+          `모델링(Modeling): 3차원 물체의 모형에 명암과 색상을 입혀 사실감을 더해 주는 작업`,
+          `셀 애니메이션(Cell Animation): 종이에 그린 그림을 투명한 셀룰로이드 필름에 옮겨 채색·촬영하는 기법`
+        ],
+        answerIndex: 2,
+        hint: `3D 그래픽 제작에서는 먼저 물체의 형태를 만들고(전 단계), 그 위에 빛·명암·색상을 입혀 사실감을 더합니다(후 단계).`,
+        explanation: `물체의 모형에 명암과 색상을 입혀 사실감을 더해 주는 작업은 <strong>렌더링(Rendering)</strong>입니다. <strong>모델링(Modeling)</strong>은 렌더링을 하기 전에 수행되는 작업으로, 물체의 형태를 3차원 모형으로 만들고 어떤 방식으로 렌더링할지 정하는 단계입니다.`
+      },
+      {
+        id: 6,
+        domain: `multimedia`,
+        domainLabel: `멀티미디어`,
+        topic: `그래픽 포맷 ① (GIF)`,
+        stem: `다음 중 인터넷 표준 그래픽 형식으로 8비트(256가지)로 색 표현이 제한되지만, 무손실 압축 기법을 사용하고 배경 투명 처리와 애니메이션 표현이 모두 가능한 파일 형식은?`,
+        options: [
+          `BMP`,
+          `GIF`,
+          `JPEG(JPG)`,
+          `PNG`
+        ],
+        answerIndex: 1,
+        hint: `256색 제한을 개선해 24~64비트 컬러를 쓰는 PNG와 달리, 웹에서 ‘움직이는 이미지(애니메이션)’를 표현할 수 있는 포맷입니다.`,
+        explanation: `<strong>GIF</strong>는 8비트를 사용해 256(2⁸)가지 색으로 표현이 제한되지만, 무손실 압축으로 화질 손상이 없고 배경 투명 처리 및 애니메이션 표현이 가능합니다. ① BMP는 비압축 Windows 표준(대용량), ③ JPEG는 24비트 사진용 표준, ④ PNG는 애니메이션 표현이 불가능합니다.`
+      },
+      {
+        id: 7,
+        domain: `multimedia`,
+        domainLabel: `멀티미디어`,
+        topic: `그래픽 포맷 ② (JPEG · PNG · WMF)`,
+        stem: `다음 중 주요 그래픽 데이터의 파일 형식에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `BMP는 Windows의 표준 비트맵 파일 형식으로 압축하지 않아 파일의 크기가 크다.`,
+          `JPEG(JPG)는 24비트 트루 컬러를 사용하여 사진 같은 정지 영상을 표현하는 데 주로 사용된다.`,
+          `PNG는 GIF의 색상 제한을 개선한 무손실 압축 형식으로 웹에서 애니메이션 표현도 가능하다.`,
+          `WMF는 Windows에서 사용하는 대표적인 벡터(Vector) 그래픽 파일 형식이다.`
+        ],
+        answerIndex: 2,
+        hint: `GIF를 대체하여 웹에서 최상의 고화질 이미지를 표현하려고 고안된 포맷이지만, 움직이는 이미지는 지원하지 않는 형식을 찾아보세요.`,
+        explanation: `<strong>PNG</strong>는 GIF의 256색 한계를 개선해 최소 24비트에서 최대 64비트 컬러와 무손실 압축, 투명 처리를 지원하지만, <strong>애니메이션은 표현할 수 없습니다.</strong>`
+      },
+      {
+        id: 8,
+        domain: `multimedia`,
+        domainLabel: `멀티미디어`,
+        topic: `오디오 포맷 (MIDI · WAVE · MP3)`,
+        stem: `다음 중 멀티미디어 오디오 데이터 형식인 MIDI(미디)에 대한 설명으로 가장 옳은 것은?`,
+        options: [
+          `아날로그 소리를 일정 간격으로 측정하는 샘플링 과정을 통해 실제 소리를 저장하므로 용량이 크다.`,
+          `전자악기 간 디지털 통신 규약으로, 연주 정보만 저장되므로 파일 크기가 매우 작다.`,
+          `MPEG-1 압축 기술을 이용해 음반 CD 수준 음질을 유지하면서 용량을 1/12로 압축한다.`,
+          `사람의 실제 목소리나 자연의 효과음을 녹음·보관하는 데 가장 적합한 형식이다.`
+        ],
+        answerIndex: 1,
+        hint: `악기의 음정·박자 등 ‘연주 정보(악보 데이터)’만 저장하기 때문에 파일 크기는 작지만, 음성이나 효과음은 저장할 수 없습니다.`,
+        explanation: `<strong>MIDI</strong>는 전자악기 간 디지털 신호 통신 규약으로 시퀀싱 작업을 통해 작성되며, 16개 이상의 악기를 동시에 연주할 수 있고 연주 정보만 저장해 용량이 매우 작습니다(음성·효과음 저장 불가). ①, ④는 <strong>WAVE</strong>, ③은 <strong>MP3</strong>의 특징입니다.`
+      },
+      {
+        id: 9,
+        domain: `multimedia`,
+        domainLabel: `멀티미디어`,
+        topic: `샘플링 · MPEG 규격`,
+        stem: `음성·영상 등의 아날로그 신호를 일정한 간격으로 측정해 디지털 값으로 변환하는 작업과, 동영상 전문가 그룹에서 제정한 동영상 압축 국제 표준 규격을 바르게 짝지은 것은?`,
+        options: [
+          `샘플링(Sampling) — MPEG`,
+          `시퀀싱(Sequencing) — AVI`,
+          `디더링(Dithering) — JPEG`,
+          `렌더링(Rendering) — DivX`
+        ],
+        answerIndex: 0,
+        hint: `아날로그 파형을 일정 시간마다 표본(Sample)으로 뽑아 디지털화하는 작업과, 동영상+오디오 압축 표준(MPEG)을 떠올려 보세요.`,
+        explanation: `<strong>샘플링(Sampling)</strong>은 아날로그 신호를 일정 간격으로 측정하여 디지털화하는 작업이며, <strong>MPEG</strong>는 동영상 전문가 그룹에서 제정한 동영상 및 오디오 압축 기술의 국제 표준 규격입니다.`
+      },
+      {
+        id: 10,
+        domain: `multimedia`,
+        domainLabel: `멀티미디어`,
+        topic: `스트리밍 · VOD · AR · VR`,
+        stem: `다음 중 멀티미디어 활용 및 관련 기술에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `스트리밍(Streaming): 오디오 및 비디오 파일을 모두 다운로드하기 전이라도 전송받으면서 실시간으로 재생하는 기술`,
+          `VOD(주문형 비디오): 사용자의 선택과 요구에 의해 데이터베이스에 구축된 영상 정보를 원하는 시간에 전송해 주는 서비스`,
+          `증강현실(AR): 실제 세계와 완전히 차단된 채, 컴퓨터가 만든 100% 가상의 3차원 세계만 체험할 수 있도록 하는 기술`,
+          `하이퍼링크(Hyperlink): 웹상에서 문서와 문서를 연결하여 관련된 정보를 쉽게 찾아볼 수 있도록 하는 기능`
+        ],
+        answerIndex: 2,
+        hint: `실제 카메라 화면에 3차원 가상 정보를 덧입히는 기술(예: 포켓몬 GO)과, 컴퓨터가 만든 가상 세계 자체를 체험하는 VR을 구분해 보세요.`,
+        explanation: `컴퓨터 그래픽과 3차원 기법으로 만든 완전히 새로운 가상 세계를 체험하는 기술은 <strong>가상현실(VR)</strong>입니다. <strong>증강현실(AR)</strong>은 사람이 눈으로 보는 실세계 화면에 3차원의 가상 부가 정보를 겹쳐 제공하는 기술입니다.`
+      },
+      {
+        id: 11,
+        domain: `software`,
+        domainLabel: `소프트웨어`,
+        topic: `소프트웨어 사용권 분류`,
+        stem: `다음 중 사용권에 따른 소프트웨어의 분류에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `상용 소프트웨어: 정식으로 대가를 지불하고 사용해야 하는 소프트웨어이다.`,
+          `셰어웨어(Shareware): 기능 또는 사용 기간에 제한을 두어 정식 프로그램의 구입을 유도하기 위해 배포한다.`,
+          `프리웨어(Freeware): 개발자가 소스 코드까지 공개하여 누구나 자유롭게 수정하고 재배포할 수 있다.`,
+          `데모(Demo) 버전: 정식 프로그램의 기능을 홍보하기 위해 사용 기간이나 기능을 제한하여 배포한다.`
+        ],
+        answerIndex: 2,
+        hint: `무료로 사용·배포만 가능한 것과, 프로그램의 설계도(소스 코드)까지 공개해 수정·재배포가 가능한 것은 다릅니다.`,
+        explanation: `<strong>프리웨어(Freeware)</strong>는 무료로 사용 또는 배포가 가능한 소프트웨어로 소스 코드는 공개하지 않습니다. 개발자가 소스까지 공개해 누구나 수정 및 재배포할 수 있는 것은 <strong>공개 소프트웨어(Open Source, 예: 리눅스)</strong>입니다.`
+      },
+      {
+        id: 12,
+        domain: `software`,
+        domainLabel: `소프트웨어`,
+        topic: `소프트웨어 배포 버전`,
+        stem: `다음 중 소프트웨어 배포 버전에 대한 설명으로 옳은 것은?`,
+        options: [
+          `알파(Alpha) 버전은 정식 출시 전, 일반 사용자들에게 공개해 테스트하는 프로그램이다.`,
+          `베타(Beta) 버전은 제작 회사 내부 직원들이 자체 테스트를 하기 위해 제작한 프로그램이다.`,
+          `패치(Patch) 프로그램은 이미 배포된 프로그램의 오류 수정이나 성능 향상을 위해 일부 파일을 변경·재배포하는 것이다.`,
+          `번들(Bundle) 프로그램은 광고를 보는 대가로 무료로 이용할 수 있도록 배포하는 프로그램이다.`
+        ],
+        answerIndex: 2,
+        hint: `출시 후 발견된 버그나 보안 취약점을 고치기 위해 일부 파일만 보수(수선)하여 배포하는 버전을 찾아보세요.`,
+        explanation: `<strong>패치(Patch)</strong>는 이미 배포된 프로그램의 오류 수정이나 성능 향상을 위해 일부 파일을 수정해 재배포하는 버전입니다. ① 일반인 테스트용은 <strong>베타 버전</strong>, ② 회사 내부 테스트용은 <strong>알파 버전</strong>, ④ 광고를 보는 대가로 무료 이용하는 것은 <strong>애드웨어(Adware)</strong>이며 번들은 하드웨어/소프트웨어 구매 시 무료로 끼워주는 소프트웨어입니다.`
+      },
+      {
+        id: 13,
+        domain: `software`,
+        domainLabel: `소프트웨어`,
+        topic: `셰어웨어 vs 트라이얼 버전`,
+        stem: `정식 프로그램을 구매하기 전 미리 사용해 볼 수 있도록 배포하는 형태 중, 대부분의 기능을 사용할 수 있는 ‘셰어웨어’와 달리 일부 기본적인 기능만 사용할 수 있도록 제한한 버전은?`,
+        options: [
+          `트라이얼(Trial) 버전`,
+          `공개 소프트웨어(Open Software)`,
+          `패치(Patch) 버전`,
+          `번들(Bundle) 프로그램`
+        ],
+        answerIndex: 0,
+        hint: `영어로 ‘시도·체험판’을 뜻하며, 맛보기로 일부 기본 기능만 써볼 수 있는 배포 형태입니다.`,
+        explanation: `<strong>트라이얼(Trial) 버전</strong>은 셰어웨어처럼 구매 전 미리 사용해 볼 수 있도록 제작되지만, 일부 기능을 제외한 대부분을 쓸 수 있는 셰어웨어와 달리 <strong>일부 기본적인 기능만</strong> 사용할 수 있다는 점이 다릅니다.`
+      },
+      {
+        id: 14,
+        domain: `software`,
+        domainLabel: `소프트웨어`,
+        topic: `객체지향 5대 특징 ①`,
+        stem: `다음 중 객체지향 프로그래밍(OOP)의 특징에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `캡슐화(Encapsulation): 데이터(속성)와 기능(메서드)을 하나로 묶고 내부 접근을 제어한다.`,
+          `상속성(Inheritance): 기존 부모 클래스의 속성과 기능을 새 자식 클래스가 물려받아 코드를 재사용한다.`,
+          `다형성(Polymorphism): 같은 명령이나 메서드라도 객체에 따라 서로 다르게 동작한다.`,
+          `추상화(Abstraction): 기존 클래스의 속성과 기능을 물려받아 새로운 클래스를 정의하는 것이다.`
+        ],
+        answerIndex: 3,
+        hint: `복잡한 현실 대상에서 ‘핵심적인 속성·기능만 뽑아내는 것’과, 부모 클래스의 기능을 ‘물려받는 것’이 섞여 있지 않은지 살펴보세요.`,
+        explanation: `기존 클래스의 속성과 기능을 물려받는 특징은 <strong>상속성(Inheritance)</strong>입니다. <strong>추상화(Abstraction)</strong>는 복잡한 대상에서 불필요한 부분은 생략하고 핵심적인 속성·기능만 추출하여 모델링하는 특징입니다.`
+      },
+      {
+        id: 15,
+        domain: `software`,
+        domainLabel: `소프트웨어`,
+        topic: `객체지향 5대 특징 ② (정보은닉)`,
+        stem: `객체지향 프로그래밍에서 객체 내부의 데이터나 구체적인 구현 내용을 외부에 숨기고, 정해진 인터페이스를 통해서만 접근하게 하여 보안성과 유지보수성을 높이는 개념은?`,
+        options: [
+          `정보은닉(Information Hiding)`,
+          `다형성(Polymorphism)`,
+          `순차 제어(Sequential Control)`,
+          `링킹(Linking)`
+        ],
+        answerIndex: 0,
+        hint: `캡슐화와 밀접한 개념으로, 외부의 함부로 된 접근을 막기 위해 내부 정보를 ‘숨긴다’는 의미를 갖습니다.`,
+        explanation: `<strong>정보은닉(Information Hiding)</strong>은 객체 내부의 자료와 구현 세부 사항을 외부로부터 은닉하여, 외부의 잘못된 접근으로 데이터가 손상되는 것을 방지하고 모듈의 독립성과 유지보수성을 높이는 객체지향 핵심 특징입니다.`
+      },
+      {
+        id: 16,
+        domain: `software`,
+        domainLabel: `소프트웨어`,
+        topic: `절차지향 vs 객체지향 언어`,
+        stem: `다음 중 데이터와 기능을 하나의 객체로 묶어 프로그램을 구성하는 객체지향 프로그래밍 언어만으로 바르게 짝지어진 것은?`,
+        options: [
+          `C, COBOL, PASCAL`,
+          `C++, JAVA, Python`,
+          `FORTRAN, ALGOL, C`,
+          `COBOL, BASIC, 어셈블리어`
+        ],
+        answerIndex: 1,
+        hint: `C, COBOL, PASCAL, FORTRAN은 명령의 순서를 중시하는 대표적인 절차 중심 언어입니다.`,
+        explanation: `<strong>C++, JAVA, Python</strong>은 대표적인 <strong>객체지향 프로그래밍 언어</strong>입니다. 반면 C, COBOL, PASCAL, FORTRAN, ALGOL 등은 절차 중심(명령어 순서 중심) 언어입니다.`
+      },
+      {
+        id: 17,
+        domain: `software`,
+        domainLabel: `소프트웨어`,
+        topic: `언어 번역 5단계`,
+        stem: `고급 언어로 작성한 코드가 번역되어 주기억장치에 적재·실행되기까지의 언어 번역 5단계 순서로 옳은 것은?`,
+        options: [
+          `원시 프로그램 ➔ 컴파일러 ➔ 목적 프로그램 ➔ 링커 ➔ 로더`,
+          `목적 프로그램 ➔ 링커 ➔ 원시 프로그램 ➔ 컴파일러 ➔ 로더`,
+          `원시 프로그램 ➔ 로더 ➔ 목적 프로그램 ➔ 컴파일러 ➔ 링커`,
+          `원시 프로그램 ➔ 링커 ➔ 목적 프로그램 ➔ 로더 ➔ 컴파일러`
+        ],
+        answerIndex: 0,
+        hint: `사람이 작성한 코드(원시)를 번역해 기계어(목적)로 만들고, 실행 모듈로 연결(링커)한 뒤 메모리에 올립니다(로더).`,
+        explanation: `언어 번역 5단계는 <strong>원시 프로그램(Source Program) ➔ 컴파일러(번역) ➔ 목적 프로그램(Object Program) ➔ 링커(실행 가능한 로드 모듈 생성) ➔ 로더(주기억장치에 할당·적재)</strong> 순으로 진행됩니다.`
+      },
+      {
+        id: 18,
+        domain: `software`,
+        domainLabel: `소프트웨어`,
+        topic: `컴파일러 vs 인터프리터`,
+        stem: `다음 중 언어 번역 프로그램인 컴파일러(Compiler)와 인터프리터(Interpreter)에 대한 비교 설명으로 옳지 않은 것은?`,
+        options: [
+          `컴파일러는 고급 언어로 작성된 원시 프로그램 전체를 기계어 목적 프로그램으로 한 번에 번역한다.`,
+          `컴파일러는 초기 번역 과정이 필요하지만 한 번 번역된 후에는 실행 속도가 빠르다.`,
+          `인터프리터는 목적 프로그램을 생성하지 않고 원시 프로그램을 줄 단위로 번역하여 즉시 실행한다.`,
+          `인터프리터는 한 줄씩 바로 실행하므로 컴파일러에 비해 전체 프로그램의 실행 속도가 훨씬 빠르다.`
+        ],
+        answerIndex: 3,
+        hint: `문서를 통째로 번역본으로 만들어 두고 읽는 것과, 실행할 때마다 한 줄씩 실시간 통역하는 것 중 어느 쪽이 실행 속도가 느릴까요?`,
+        explanation: `<strong>인터프리터(Interpreter)</strong>는 목적 프로그램을 만들지 않고 줄 단위로 번역해 바로 실행하므로 오류 수정이 간편하지만, 실행할 때마다 번역 과정이 일어나므로 전체 <strong>실행 속도는 컴파일러보다 느립니다.</strong>`
+      },
+      {
+        id: 19,
+        domain: `software`,
+        domainLabel: `소프트웨어`,
+        topic: `웹 언어 ① (XML)`,
+        stem: `웹 브라우저(클라이언트) 측에서 처리되는 언어 중, 기존 HTML의 단점을 보완하여 사용자가 직접 필요한 태그를 정의할 수 있는 확장성 생성 언어는?`,
+        options: [
+          `XML`,
+          `PHP`,
+          `JSP`,
+          `ASP`
+        ],
+        answerIndex: 0,
+        hint: `HTML이 정해진 태그만 쓰는 반면, 이 언어는 ‘eXtensible(확장 가능한) Markup Language’의 약자입니다.`,
+        explanation: `<strong>XML(eXtensible Markup Language)</strong>은 기존 HTML의 한계를 보완하여 사용자가 직접 태그를 정의할 수 있고 문서 호환성이 뛰어난 마크업 언어입니다. ② PHP, ③ JSP, ④ ASP는 서버 사이드 스크립트 언어입니다.`
+      },
+      {
+        id: 20,
+        domain: `software`,
+        domainLabel: `소프트웨어`,
+        topic: `웹 언어 ② (클라이언트 vs 서버)`,
+        stem: `다음 중 웹 프로그래밍 언어의 구분과 특징에 대한 연결이 옳지 않은 것은?`,
+        options: [
+          `HTML5 · CSS: 클라이언트 사이드 — 웹 브라우저에서 문서 구조와 디자인을 해석·표시`,
+          `JavaScript: 클라이언트 사이드 — 웹 브라우저에서 사용자 상호작용 및 동적 기능 처리`,
+          `ASP · JSP · PHP: 서버 사이드 — 웹 서버에서 실행되어 결과를 클라이언트에 전송`,
+          `XML · VRML: 서버 사이드 — 웹 서버의 데이터베이스와 직접 연동하는 서버 스크립트 언어`
+        ],
+        answerIndex: 3,
+        hint: `XML(사용자 태그 정의)과 VRML(웹 3차원 그래픽 구현)은 어느 쪽에서 해석되는 언어인지 구분해 보세요.`,
+        explanation: `<strong>XML</strong>(사용자 태그 정의 마크업 언어)과 <strong>VRML</strong>(웹 3차원 가상현실 구현 언어)은 모두 <strong>클라이언트 사이드</strong>에서 해석·표현되는 웹 언어입니다. 대표적인 <strong>서버 사이드</strong> 언어에는 <strong>ASP, JSP, PHP</strong>가 있습니다.`
+      }
+    ];
+
+    const CIRCLED_NUMS = [`①`, `②`, `③`, `④`];
+
+    const DEFAULT_STATE = {
+      answers: {},
+      revealedHints: {},
+      submitted: false,
+      categoryFilter: `all`,
+      retryMode: false,
+      retryIds: [],
+      retryAnswers: {},
+      retrySubmitted: false,
+      wrongHistoryIds: [],
+      cheatSheetOpen: false
+    };
+
+    let appState = cloneDefaultState();
+    let showUnansweredPrompt = false;
+
+    function cloneDefaultState() {
+      return {
+        answers: {},
+        revealedHints: {},
+        submitted: false,
+        categoryFilter: `all`,
+        retryMode: false,
+        retryIds: [],
+        retryAnswers: {},
+        retrySubmitted: false,
+        wrongHistoryIds: [],
+        cheatSheetOpen: false
+      };
+    }
+
+    function getActiveAnswersMap() {
+      return appState.retryMode ? appState.retryAnswers : appState.answers;
+    }
+
+    function getVisibleQuestions() {
+      if (appState.retryMode) {
+        const retrySet = new Set(appState.retryIds);
+        return QUESTIONS.filter(function(q) { return retrySet.has(q.id); });
+      }
+      if (appState.categoryFilter === `multimedia`) {
+        return QUESTIONS.filter(function(q) { return q.domain === `multimedia`; });
+      }
+      if (appState.categoryFilter === `software`) {
+        return QUESTIONS.filter(function(q) { return q.domain === `software`; });
+      }
+      if (appState.categoryFilter === `wrong`) {
+        const wrongIds = getWrongQuestionIds();
+        const wrongSet = new Set(wrongIds);
+        return QUESTIONS.filter(function(q) { return wrongSet.has(q.id); });
+      }
+      return QUESTIONS;
+    }
+
+    function getWrongQuestionIds() {
+      const wrong = [];
+      QUESTIONS.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        if (typeof chosen === `number` && chosen !== q.answerIndex) {
+          wrong.push(q.id);
+        }
+      });
+      return wrong;
+    }
+
+    function getRetryWrongIds() {
+      const wrong = [];
+      appState.retryIds.forEach(function(qid) {
+        const q = QUESTIONS.find(function(item) { return item.id === qid; });
+        if (!q) return;
+        const chosen = appState.retryAnswers[qid];
+        if (typeof chosen !== `number` || chosen !== q.answerIndex) {
+          wrong.push(qid);
+        }
+      });
+      return wrong;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Ignore storage errors gracefully in preview */
+      }
+    }
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneDefaultState(), saved);
+          }
+        }
+      } catch (err) {
+        appState = cloneDefaultState();
+      }
+    }
+
+    function setCategoryFilter(filter) {
+      appState.retryMode = false;
+      appState.categoryFilter = filter;
+      showUnansweredPrompt = false;
+      renderAll();
+      persistState();
+    }
+
+    function openWrongNotesView() {
+      appState.retryMode = false;
+      appState.categoryFilter = `wrong`;
+      showUnansweredPrompt = false;
+      renderAll();
+      persistState();
+    }
+
+    function toggleCheatSheet() {
+      appState.cheatSheetOpen = !appState.cheatSheetOpen;
+      renderCheatSheet();
+      persistState();
+    }
+
+    function renderCheatSheet() {
+      const drawer = document.getElementById(`cheat-sheet`);
+      const btn = document.getElementById(`btn-cheat-sheet`);
+      if (!drawer || !btn) return;
+      if (appState.cheatSheetOpen) {
+        drawer.classList.add(`is-open`);
+        btn.setAttribute(`aria-expanded`, `true`);
+      } else {
+        drawer.classList.remove(`is-open`);
+        btn.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    function toggleHint(qId) {
+      appState.revealedHints[qId] = !appState.revealedHints[qId];
+      const hintBox = document.getElementById(`hint-box-` + qId);
+      const hintBtn = document.getElementById(`hint-btn-` + qId);
+      if (hintBox && hintBtn) {
+        const isOpen = !!appState.revealedHints[qId];
+        hintBox.classList.toggle(`is-visible`, isOpen);
+        hintBtn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+        const labelEl = hintBtn.querySelector(`span`);
+        if (labelEl) {
+          labelEl.textContent = isOpen ? `힌트 닫기` : `힌트 보기`;
+        }
+      }
+      persistState();
+    }
+
+    function selectOption(qId, optionIdx) {
+      const activeMap = getActiveAnswersMap();
+      if (typeof activeMap[qId] === `number`) return;
+      activeMap[qId] = optionIdx;
+      showUnansweredPrompt = false;
+      renderAll();
+      persistState();
+    }
+
+    function scrollToQuestion(qId) {
+      const card = document.getElementById(`q-card-` + qId);
+      if (card) {
+        card.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function jumpToFirstUnanswered() {
+      const visible = getVisibleQuestions();
+      const activeMap = getActiveAnswersMap();
+      const firstMissing = visible.find(function(q) {
+        return typeof activeMap[q.id] !== `number`;
+      });
+      if (firstMissing) {
+        scrollToQuestion(firstMissing.id);
+      }
+    }
+
+    function submitQuiz(forceIncludeUnanswered) {
+      const visible = getVisibleQuestions();
+      if (visible.length === 0) return;
+
+      const activeMap = getActiveAnswersMap();
+      const unanswered = visible.filter(function(q) {
+        return typeof activeMap[q.id] !== `number`;
+      });
+
+      if (unanswered.length > 0 && !forceIncludeUnanswered) {
+        showUnansweredPrompt = true;
+        renderUnansweredNotice(unanswered);
+        return;
+      }
+
+      showUnansweredPrompt = false;
+      if (appState.retryMode) {
+        appState.retrySubmitted = true;
+      } else {
+        appState.submitted = true;
+        if (appState.categoryFilter !== `all` && appState.categoryFilter !== `wrong`) {
+          /* Keep filter or let user see result */
+        }
+      }
+
+      renderAll();
+      persistState();
+
+      const resultPanel = document.getElementById(`result-panel`);
+      if (resultPanel) {
+        resultPanel.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function startWrongRetry() {
+      let targetIds = [];
+      if (appState.retryMode && appState.retrySubmitted) {
+        targetIds = getRetryWrongIds();
+      } else if (!appState.retryMode && appState.submitted && appState.categoryFilter !== `wrong`) {
+        const scope = getVisibleQuestions();
+        scope.forEach(function(q) {
+          if (appState.answers[q.id] !== q.answerIndex) {
+            targetIds.push(q.id);
+          }
+        });
+      } else {
+        targetIds = getWrongQuestionIds();
+      }
+
+      if (targetIds.length === 0) {
+        return;
+      }
+
+      appState.retryMode = true;
+      appState.retryIds = targetIds.slice();
+      appState.retryAnswers = {};
+      appState.retrySubmitted = false;
+      showUnansweredPrompt = false;
+      renderAll();
+      persistState();
+
+      const mainEl = document.getElementById(`quiz-main`);
+      if (mainEl) {
+        mainEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function exitRetryMode() {
+      appState.retryMode = false;
+      appState.categoryFilter = `all`;
+      showUnansweredPrompt = false;
+      renderAll();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn--danger-armed`);
+        const spanEl = btn.querySelector(`span`);
+        if (spanEl) spanEl.textContent = `다시 클릭하면 초기화`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn--danger-armed`);
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `처음부터 다시 풀기`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn--danger-armed`);
+      const spanEl = btn.querySelector(`span`);
+      if (spanEl) spanEl.textContent = `처음부터 다시 풀기`;
+
+      appState = cloneDefaultState();
+      showUnansweredPrompt = false;
+      renderAll();
+      persistState();
+    }
+
+    function renderFilterButtons() {
+      const wrongCount = getWrongQuestionIds().length;
+      const wrongPill = document.getElementById(`wrong-count-pill`);
+      if (wrongPill) {
+        wrongPill.textContent = `(` + wrongCount + `)`;
+      }
+
+      const map = {
+        all: document.getElementById(`filter-all`),
+        multimedia: document.getElementById(`filter-multimedia`),
+        software: document.getElementById(`filter-software`),
+        wrong: document.getElementById(`filter-wrong`)
+      };
+
+      Object.keys(map).forEach(function(key) {
+        const el = map[key];
+        if (!el) return;
+        const isActive = !appState.retryMode && appState.categoryFilter === key;
+        el.classList.toggle(`is-active`, isActive);
+      });
+    }
+
+    function renderModeBanner() {
+      const banner = document.getElementById(`mode-banner`);
+      const title = document.getElementById(`mode-banner-title`);
+      const desc = document.getElementById(`mode-banner-desc`);
+      if (!banner || !title || !desc) return;
+
+      if (appState.retryMode) {
+        banner.style.display = `flex`;
+        title.textContent = `오답 재도전 모드 (${appState.retryIds.length}문항 집중 복습)`;
+        desc.textContent = `앞서 틀렸거나 놓친 문항만 추려 다시 풀고 있습니다. 힌트 확인과 즉시 해설이 동일하게 지원됩니다.`;
+      } else if (appState.categoryFilter === `wrong`) {
+        const wrongCount = getWrongQuestionIds().length;
+        banner.style.display = `flex`;
+        title.textContent = `오답노트 모아보기 (${wrongCount}문항)`;
+        desc.textContent = `지금까지 틀린 문제와 상세 해설만 모아 확인하는 화면입니다. 다시 풀려면 ‘틀린 문제만 다시 풀기’를 누르세요.`;
+      } else {
+        banner.style.display = `none`;
+      }
+    }
+
+    function renderResultPanel() {
+      const panel = document.getElementById(`result-panel`);
+      if (!panel) return;
+
+      const isRetryResult = appState.retryMode && appState.retrySubmitted;
+      const isMainResult = !appState.retryMode && appState.submitted && appState.categoryFilter !== `wrong`;
+
+      if (!isRetryResult && !isMainResult) {
+        panel.style.display = `none`;
+        return;
+      }
+
+      panel.style.display = `block`;
+
+      const targetQuestions = isRetryResult
+        ? QUESTIONS.filter(function(q) { return appState.retryIds.indexOf(q.id) !== -1; })
+        : getVisibleQuestions();
+
+      const activeMap = isRetryResult ? appState.retryAnswers : appState.answers;
+
+      let correctCount = 0;
+      const wrongList = [];
+      let multiTotal = 0;
+      let multiCorrect = 0;
+      let softTotal = 0;
+      let softCorrect = 0;
+
+      targetQuestions.forEach(function(q) {
+        const chosen = activeMap[q.id];
+        const isCorrect = typeof chosen === `number` && chosen === q.answerIndex;
+        if (q.domain === `multimedia`) {
+          multiTotal += 1;
+          if (isCorrect) multiCorrect += 1;
+        } else {
+          softTotal += 1;
+          if (isCorrect) softCorrect += 1;
+        }
+        if (isCorrect) {
+          correctCount += 1;
+        } else {
+          wrongList.push(q);
+        }
+      });
+
+      const total = targetQuestions.length || 1;
+      const score = Math.round((correctCount / total) * 100);
+
+      const labelEl = document.getElementById(`result-label`);
+      const scoreEl = document.getElementById(`result-score-text`);
+      const countEl = document.getElementById(`result-count-text`);
+      const verdictEl = document.getElementById(`result-verdict-msg`);
+      const passTag = document.getElementById(`result-pass-tag`);
+      const domainBars = document.getElementById(`result-domain-bars`);
+      const wrongWrap = document.getElementById(`wrong-chip-wrap`);
+      const wrongChips = document.getElementById(`wrong-chips`);
+      const retryBtn = document.getElementById(`btn-start-retry`);
+      const retryBtnText = document.getElementById(`btn-start-retry-text`);
+
+      if (labelEl) {
+        labelEl.textContent = isRetryResult ? `오답 재도전 채점 결과` : `최종 채점 결과 요약`;
+      }
+      if (scoreEl) scoreEl.textContent = score + `점`;
+      if (countEl) countEl.textContent = `(` + correctCount + ` / ` + targetQuestions.length + `문항 정답)`;
+
+      if (passTag && verdictEl) {
+        passTag.className = `tag`;
+        if (score === 100) {
+          passTag.classList.add(`tag--positive`);
+          passTag.textContent = `만점 · 완전 정복`;
+          verdictEl.textContent = `모든 문항을 정확히 맞혔습니다! 핵심 개념이 탄탄하게 정리되었습니다.`;
+        } else if (score >= 60) {
+          passTag.classList.add(`tag--positive`);
+          passTag.textContent = `합격 안정권`;
+          verdictEl.textContent = `컴활 2급 필기 합격 기준(60점 이상)을 충족했습니다. 틀린 ${wrongList.length}문항만 다시 풀어 완벽히 다져보세요.`;
+        } else if (score >= 40) {
+          passTag.classList.add(`tag--slate`);
+          passTag.textContent = `과락 면제 · 복습 권장`;
+          verdictEl.textContent = `과목 과락(40점 미만)은 면했으나 합격선(60점)까지 조금 더 보완이 필요합니다. 오답 재도전으로 바로 복습해 보세요.`;
+        } else {
+          passTag.classList.add(`tag--error`);
+          passTag.textContent = `과락 주의 (40점 미만)`;
+          verdictEl.textContent = `아직 40점 미만입니다. 상단의 ‘1분 핵심 요약표’를 먼저 살펴본 뒤 틀린 문항을 다시 풀어보세요.`;
+        }
+      }
+
+      if (domainBars) {
+        let barsHtml = ``;
+        if (multiTotal > 0) {
+          const mp = Math.round((multiCorrect / multiTotal) * 100);
+          barsHtml += `
+            <div class="domain-bar-item">
+              <div class="domain-bar-head">
+                <span>멀티미디어 영역</span>
+                <span>${multiCorrect} / ${multiTotal}문항 (${mp}%)</span>
+              </div>
+              <div class="domain-track">
+                <div class="domain-fill--1" style="width: ${mp}%;"></div>
+              </div>
+            </div>
+          `;
+        }
+        if (softTotal > 0) {
+          const sp = Math.round((softCorrect / softTotal) * 100);
+          barsHtml += `
+            <div class="domain-bar-item">
+              <div class="domain-bar-head">
+                <span>소프트웨어 영역</span>
+                <span>${softCorrect} / ${softTotal}문항 (${sp}%)</span>
+              </div>
+              <div class="domain-track">
+                <div class="domain-fill--2" style="width: ${sp}%;"></div>
+              </div>
+            </div>
+          `;
+        }
+        domainBars.innerHTML = barsHtml;
+      }
+
+      if (wrongWrap && wrongChips) {
+        if (wrongList.length > 0) {
+          wrongWrap.style.display = `block`;
+          wrongChips.innerHTML = wrongList.map(function(q) {
+            return `<button type="button" class="btn btn--hint" onclick="scrollToQuestion(${q.id})">${q.id}번 · ${q.topic}</button>`;
+          }).join(``);
+        } else {
+          wrongWrap.style.display = `none`;
+          wrongChips.innerHTML = ``;
+        }
+      }
+
+      if (retryBtn && retryBtnText) {
+        if (wrongList.length > 0) {
+          retryBtn.style.display = `inline-flex`;
+          retryBtnText.textContent = isRetryResult
+            ? `남은 오답 ${wrongList.length}문항 다시 풀기`
+            : `틀린 문제만 다시 풀기 (${wrongList.length}문항)`;
+        } else {
+          retryBtn.style.display = `none`;
+        }
+      }
+    }
+
+    function renderQuestionList() {
+      const container = document.getElementById(`question-list`);
+      if (!container) return;
+
+      const visible = getVisibleQuestions();
+      const activeMap = getActiveAnswersMap();
+
+      if (visible.length === 0) {
+        if (appState.categoryFilter === `wrong`) {
+          container.innerHTML = `
+            <section class="panel empty-state">
+              <span class="tag tag--positive">오답 0문항</span>
+              <h3>아직 틀린 문제가 없습니다</h3>
+              <p>문제를 풀다가 오답이 발생하면 이곳에 자동으로 모여, 틀린 문제와 해설만 집중적으로 복습할 수 있습니다.</p>
+              <button type="button" class="btn btn--primary" onclick="setCategoryFilter('all')">전체 20문항 풀러 가기</button>
+            </section>
+          `;
+        } else {
+          container.innerHTML = `
+            <section class="panel empty-state">
+              <h3>표시할 문항이 없습니다</h3>
+              <p>전체 문항 보기로 돌아가 퀴즈를 시작해 보세요.</p>
+              <button type="button" class="btn btn--primary" onclick="setCategoryFilter('all')">전체 문항 보기</button>
+            </section>
+          `;
+        }
+        return;
+      }
+
+      const cardsHtml = visible.map(function(q, idx) {
+        const chosen = activeMap[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === q.answerIndex;
+        const hintOpen = !!appState.revealedHints[q.id];
+
+        let statusTagHtml = ``;
+        if (hasAnswered) {
+          statusTagHtml = isCorrect
+            ? `<span class="tag tag--positive">정답</span>`
+            : `<span class="tag tag--error">오답</span>`;
+        }
+
+        const optionsHtml = q.options.map(function(optText, oIdx) {
+          let cls = `choice-btn`;
+          let statusTxt = ``;
+          if (hasAnswered) {
+            if (oIdx === q.answerIndex && chosen === oIdx) {
+              cls += ` is-correct-selected`;
+              statusTxt = `정답`;
+            } else if (oIdx === q.answerIndex && chosen !== oIdx) {
+              cls += ` is-correct-reveal`;
+              statusTxt = `정답`;
+            } else if (chosen === oIdx && oIdx !== q.answerIndex) {
+              cls += ` is-wrong-selected`;
+              statusTxt = `내 선택`;
+            }
+          }
+          return `
+            <button type="button"
+              class="${cls}"
+              ${hasAnswered ? `disabled` : ``}
+              onclick="selectOption(${q.id}, ${oIdx})"
+              aria-pressed="${chosen === oIdx ? `true` : `false`}">
+              <span class="choice-num">${CIRCLED_NUMS[oIdx]}</span>
+              <span class="choice-text">${optText}</span>
+              ${statusTxt ? `<span class="choice-status">${statusTxt}</span>` : ``}
+            </button>
+          `;
+        }).join(``);
+
+        const expClass = hasAnswered
+          ? (isCorrect ? `exp-box is-visible exp-box--correct` : `exp-box is-visible exp-box--wrong`)
+          : `exp-box`;
+
+        const verdictIcon = isCorrect ? `check-circle-2` : `x-circle`;
+        const verdictTitle = isCorrect
+          ? `정답입니다! (${CIRCLED_NUMS[q.answerIndex]})`
+          : `오답입니다. 정답은 ${CIRCLED_NUMS[q.answerIndex]} 입니다.`;
+
+        return `
+          <article class="panel q-card" id="q-card-${q.id}" aria-labelledby="q-stem-${q.id}">
+            <div class="q-card__head">
+              <div class="q-card__badges">
+                <span class="q-num">문항 ${q.id < 10 ? `0` + q.id : q.id}</span>
+                <span class="tag">${q.domainLabel} · ${q.topic}</span>
+                ${statusTagHtml}
+              </div>
+              <button type="button"
+                class="btn btn--hint"
+                id="hint-btn-${q.id}"
+                aria-expanded="${hintOpen ? `true` : `false`}"
+                onclick="toggleHint(${q.id})">
+                <i data-lucide="lightbulb" class="icon-sm" aria-hidden="true"></i>
+                <span>${hintOpen ? `힌트 닫기` : `힌트 보기`}</span>
+              </button>
+            </div>
+
+            <h2 class="q-stem" id="q-stem-${q.id}">${q.stem}</h2>
+
+            <div class="hint-box ${hintOpen ? `is-visible` : ``}" id="hint-box-${q.id}">
+              <span class="hint-box__label">핵심 힌트</span>${q.hint}
+            </div>
+
+            <div class="choices" role="group" aria-label="${q.id}번 선택지">
+              ${optionsHtml}
+            </div>
+
+            <div class="${expClass}" aria-live="polite">
+              ${hasAnswered ? `
+                <div class="exp-box__verdict">
+                  <i data-lucide="${verdictIcon}" class="icon-sm" aria-hidden="true"></i>
+                  <span>${verdictTitle}</span>
+                </div>
+                <p class="exp-box__body">${q.explanation}</p>
+              ` : ``}
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      container.innerHTML = cardsHtml;
+    }
+
+    function renderRailAndFooter() {
+      const visible = getVisibleQuestions();
+      const activeMap = getActiveAnswersMap();
+      const total = visible.length;
+
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      visible.forEach(function(q) {
+        const chosen = activeMap[q.id];
+        if (typeof chosen === `number`) {
+          answered += 1;
+          if (chosen === q.answerIndex) {
+            correct += 1;
+          } else {
+            wrong += 1;
+          }
+        }
+      });
+
+      const statProg = document.getElementById(`stat-progress`);
+      const statCorr = document.getElementById(`stat-correct`);
+      const statWrong = document.getElementById(`stat-wrong`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const railLabel = document.getElementById(`rail-mode-label`);
+      const railRetryBadge = document.getElementById(`rail-retry-badge`);
+      const mapEl = document.getElementById(`question-map`);
+
+      if (statProg) statProg.textContent = answered + `/` + total;
+      if (statCorr) statCorr.textContent = String(correct);
+      if (statWrong) statWrong.textContent = String(wrong);
+      if (fillEl) {
+        const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+        fillEl.style.width = pct + `%`;
+      }
+      if (railLabel) {
+        railLabel.textContent = appState.retryMode ? `오답 재도전 진행 현황` : `실시간 풀이 현황`;
+      }
+      if (railRetryBadge) {
+        railRetryBadge.textContent = appState.retryMode ? `재도전 중` : ``;
+      }
+
+      if (mapEl) {
+        if (visible.length === 0) {
+          mapEl.innerHTML = `<span class="label" style="grid-column: 1 / -1;">표시할 문항 없음</span>`;
+        } else {
+          mapEl.innerHTML = visible.map(function(q) {
+            const chosen = activeMap[q.id];
+            let cls = `q-dot`;
+            if (typeof chosen === `number`) {
+              cls += chosen === q.answerIndex ? ` is-correct` : ` is-wrong`;
+            }
+            return `<button type="button" class="${cls}" onclick="scrollToQuestion(${q.id})" aria-label="${q.id}번 문항으로 이동">${q.id}</button>`;
+          }).join(``);
+        }
+      }
+
+      const submitFooter = document.getElementById(`submit-footer`);
+      const footerSub = document.getElementById(`footer-status-sub`);
+      const btnBottom = document.getElementById(`btn-submit-bottom`);
+      const btnBottomText = document.getElementById(`btn-submit-bottom-text`);
+      const btnRail = document.getElementById(`btn-submit-rail`);
+      const btnRailText = document.getElementById(`btn-submit-rail-text`);
+      const btnRetryRail = document.getElementById(`btn-retry-rail`);
+      const btnRetryRailText = document.getElementById(`btn-retry-rail-text`);
+
+      const hideSubmit = (visible.length === 0) || (!appState.retryMode && appState.categoryFilter === `wrong`);
+      if (submitFooter) {
+        submitFooter.style.display = hideSubmit ? `none` : `flex`;
+      }
+      if (btnRail) {
+        btnRail.style.display = hideSubmit ? `none` : `inline-flex`;
+      }
+
+      if (footerSub) {
+        footerSub.textContent = `현재 ${answered} / ${total}문항 풀이를 완료했습니다.`;
+      }
+      if (btnBottomText && btnRailText) {
+        if (appState.retryMode) {
+          btnBottomText.textContent = `오답 재도전 채점하기`;
+          btnRailText.textContent = `오답 재도전 채점하기`;
+        } else {
+          btnBottomText.textContent = `퀴즈 제출하고 채점하기`;
+          btnRailText.textContent = `퀴즈 제출하기`;
+        }
+      }
+
+      const wrongAll = getWrongQuestionIds();
+      if (btnRetryRail && btnRetryRailText) {
+        if (!appState.retryMode && wrongAll.length > 0) {
+          btnRetryRail.style.display = `inline-flex`;
+          btnRetryRailText.textContent = `틀린 문제만 다시 풀기 (${wrongAll.length})`;
+        } else if (appState.retryMode && appState.retrySubmitted && getRetryWrongIds().length > 0) {
+          btnRetryRail.style.display = `inline-flex`;
+          btnRetryRailText.textContent = `남은 오답 다시 풀기 (${getRetryWrongIds().length})`;
+        } else {
+          btnRetryRail.style.display = `none`;
+        }
+      }
+    }
+
+    function renderUnansweredNotice(unansweredList) {
+      const notice = document.getElementById(`unanswered-notice`);
+      const textEl = document.getElementById(`unanswered-notice-text`);
+      if (!notice || !textEl) return;
+
+      if (!showUnansweredPrompt || !unansweredList || unansweredList.length === 0) {
+        notice.classList.remove(`is-visible`);
+        return;
+      }
+
+      const previewNums = unansweredList.slice(0, 5).map(function(q) { return q.id + `번`; }).join(`, `);
+      const suffix = unansweredList.length > 5 ? ` 외` : ``;
+      textEl.textContent = `아직 풀지 않은 문항이 ${unansweredList.length}개(${previewNums}${suffix}) 있습니다. 미응답을 오답으로 처리하고 제출할까요?`;
+      notice.classList.add(`is-visible`);
+    }
+
+    function renderAll() {
+      renderCheatSheet();
+      renderFilterButtons();
+      renderModeBanner();
+      renderResultPanel();
+      renderQuestionList();
+      renderRailAndFooter();
+
+      if (!showUnansweredPrompt) {
+        renderUnansweredNotice([]);
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initQuizApp() {
+      await loadSavedState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initQuizApp();
+    });
+  </script>
+</body>
+</html>
