@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>컴활 2급 필기 2과목 — 데이터 분석 5대 기능 CBT 기출 퀴즈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Haven palette tokens */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      --primary: #3c5a6e;
+      --primary-hover: #2f4859;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+      --error-container: #faeae8;
+      --on-error-container: #7c2820;
+
+      /* Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Fonts (Korean first for non-Latin legibility) */
+      --font-headline: 'Noto Sans KR', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans KR', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Noto Sans KR', 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans KR', monospace;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* 3. Shared semantic, focus, type, spacing, motion tokens */
+      --positive: #2b633c;
+      --positive-container: #e6f1e9;
+      --on-positive-container: #1d472a;
+      --warning: #8a5314;
+      --warning-container: #faf0e1;
+      --focus: #3c5a6e;
+      --focus-ring: 0 0 0 2px var(--surface-container-low), 0 0 0 4px var(--focus);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.8125rem;
+      --micro-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .title-block {
+      max-width: 68ch;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .tag-sage {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--micro-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      line-height: 1.3;
+    }
+
+    .tag-slate {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--micro-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      line-height: 1.3;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .headline strong {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.25;
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--elevation);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary-accent {
+      background-color: var(--surface-container);
+      border-color: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .btn-secondary-accent:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--surface-container-high);
+    }
+
+    .btn-danger-armed {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .btn-danger-armed:hover:not(:disabled) {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Filter strip */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .filter-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-tab:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .filter-tab.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .filter-tab:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.35rem;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-mono);
+      font-size: var(--micro-size);
+      font-variant-numeric: tabular-nums;
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+    }
+
+    .filter-tab.is-active .count-pill {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-number-badge {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .trap-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--micro-size);
+      font-weight: 500;
+      color: var(--warning);
+      background-color: var(--warning-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .question-stem {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .question-context {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 0.1em 0.35em;
+      color: var(--primary);
+    }
+
+    /* Hint toggle & box */
+    .hint-area {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .hint-box {
+      width: 100%;
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .hint-label {
+      display: block;
+      font-size: var(--micro-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--background);
+      border-color: var(--primary);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-num {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background-color: var(--background);
+      margin-top: 1px;
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    .option-status-tag {
+      flex-shrink: 0;
+      font-size: var(--micro-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+
+    .option-btn.is-correct .option-num {
+      background-color: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-correct .option-status-tag {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .option-btn.is-wrong .option-num {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .option-btn.is-wrong .option-status-tag {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--hairline);
+      background-color: var(--background);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .explanation-box.verdict-correct {
+      border-left: 4px solid var(--positive);
+    }
+
+    .explanation-box.verdict-wrong {
+      border-left: 4px solid var(--error);
+    }
+
+    .verdict-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-sm);
+    }
+
+    .verdict-header.is-correct {
+      color: var(--positive);
+    }
+
+    .verdict-header.is-wrong {
+      color: var(--error);
+    }
+
+    .explanation-text {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--body-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .trap-note {
+      margin: 0;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .trap-note strong {
+      color: var(--primary);
+    }
+
+    /* Card Footer Navigation */
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Side Rail */
+    .side-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .rail-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .stat-tile {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: var(--micro-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .q-map-btn {
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .q-map-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .q-map-btn.is-current {
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .q-map-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+
+    .q-map-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .rail-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .rail-actions .btn {
+      width: 100%;
+    }
+
+    .inline-notice {
+      font-size: var(--micro-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Results View */
+    .results-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .results-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .kpi-card.is-highlight {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 1.875rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr) 72px;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-xs) 0;
+    }
+
+    .breakdown-name {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .breakdown-bar-bg {
+      height: 10px;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .breakdown-bar-fill {
+      height: 100%;
+      background-color: var(--data-1);
+      border-radius: var(--rounded-full);
+    }
+
+    .breakdown-bar-fill.is-perfect {
+      background-color: var(--data-2);
+    }
+
+    .breakdown-bar-fill.is-weak {
+      background-color: var(--error);
+    }
+
+    .breakdown-score {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      color: var(--on-surface-variant);
+    }
+
+    .wrong-review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .wrong-item {
+      border: var(--hairline);
+      border-left: 3px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+    }
+
+    .wrong-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .wrong-item-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .retry-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Reference Cheat Sheet */
+    .cheat-section {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+
+    .cheat-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+      text-align: left;
+    }
+
+    .cheat-table th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      white-space: nowrap;
+    }
+
+    .cheat-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .cheat-table tr:hover td {
+      background-color: var(--background);
+    }
+
+    .footer-note {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: var(--micro-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @container (max-width: 500px) {
+      .card-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-group {
+        width: 100%;
+      }
+      .nav-group .btn {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .breakdown-row {
+        grid-template-columns: 95px minmax(0, 1fr) 56px;
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="site-header">
+      <div class="header-top">
+        <div class="title-block">
+          <div class="kicker-row">
+            <span class="tag-sage">컴퓨터활용능력 2급 필기 · 제2과목 스프레드시트 일반</span>
+            <span id="mode-indicator" class="tag-slate">전체 모의고사 모드</span>
+          </div>
+          <h1 class="headline">데이터 분석 <strong>5대 핵심 기능</strong> CBT 기출 퀴즈</h1>
+          <p class="caption-sage">부분합 · 피벗 테이블 · 시나리오 · 목표값 찾기 · 데이터 표 빈출 함정 선지 실전 훈련</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn" id="btn-toggle-cheat" onclick="toggleCheatSheet()">
+            <i data-lucide="book-open" aria-hidden="true" width="16" height="16"></i>
+            <span id="cheat-btn-label">5대 파트 핵심 요약표 보기</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="filter-strip" aria-label="파트별 문항 필터">
+        <button type="button" class="filter-tab is-active" data-filter="all" onclick="setFilter('all')">
+          <span>전체 모의고사</span>
+          <span class="count-pill" id="count-all">15</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="subtotal" onclick="setFilter('subtotal')">
+          <span>부분합</span>
+          <span class="count-pill">3</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="pivot" onclick="setFilter('pivot')">
+          <span>피벗 테이블</span>
+          <span class="count-pill">3</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="scenario" onclick="setFilter('scenario')">
+          <span>시나리오</span>
+          <span class="count-pill">3</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="goalseek" onclick="setFilter('goalseek')">
+          <span>목표값 찾기</span>
+          <span class="count-pill">3</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="datatable" onclick="setFilter('datatable')">
+          <span>데이터 표</span>
+          <span class="count-pill">3</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="wrong" id="tab-wrong-note" onclick="setFilter('wrong')">
+          <span>오답노트 재도전</span>
+          <span class="count-pill" id="count-wrong">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Collapsible Quick Reference -->
+    <section id="cheat-sheet-section" class="panel cheat-section hidden" aria-label="데이터 분석 5대 기능 핵심 암기 요약">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+        <h2 style="margin:0; font-size:var(--headline-size); font-weight:600;">시험 직전 5대 핵심 기능 &amp; 함정 포인트 총정리</h2>
+        <button type="button" class="btn" onclick="toggleCheatSheet()">닫기</button>
+      </div>
+      <div class="cheat-table-wrap">
+        <table class="cheat-table">
+          <thead>
+            <tr>
+              <th>핵심 파트</th>
+              <th>실행 메뉴 경로</th>
+              <th>필수 출제 포인트</th>
+              <th>CBT 단골 함정 선지</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 부분합</strong><br>(Subtotal)</td>
+              <td><span class="code-inline">[데이터] → [개요] → 부분합</span></td>
+              <td>기준 필드 <strong>사전 정렬 필수</strong>(오름/내림차순 무관), <span class="code-inline">[모두 제거]</span>로 해제</td>
+              <td>중첩 부분합 시 <strong>'새로운 값으로 대치' 해제</strong>해야 기존 부분합 유지</td>
+            </tr>
+            <tr>
+              <td><strong>2. 피벗 테이블</strong><br>(Pivot Table)</td>
+              <td><span class="code-inline">[삽입] → [표] → 피벗 테이블</span></td>
+              <td>숫자=<strong>합계(SUM)</strong> / 문자=<strong>개수(COUNTA)</strong>, 셀 더블클릭 시 세부 데이터 <strong>새 시트</strong> 생성</td>
+              <td>원본 변경 시 <strong>[모두 새로 고침]</strong> 필수 / 피벗 테이블 삭제 시 피벗 차트는 <strong>일반 차트로 변경</strong></td>
+            </tr>
+            <tr>
+              <td><strong>3. 시나리오</strong><br>(Scenario)</td>
+              <td><span class="code-inline">[데이터] → [가상 분석] → 시나리오</span></td>
+              <td>변경 셀 <strong>최대 32개</strong>, 요약/피벗 보고서 제공, 현재 시트 <strong>앞</strong>에 별도 시트 생성</td>
+              <td>원본 데이터 수정 시 <strong>이미 만든 요약 보고서에 자동 반영 불가</strong> / 값 변경 시 되돌리기 불가</td>
+            </tr>
+            <tr>
+              <td><strong>4. 목표값 찾기</strong><br>(Goal Seek)</td>
+              <td><span class="code-inline">[데이터] → [가상 분석] → 목표값 찾기</span></td>
+              <td>결과값 기준으로 <strong>단 하나의 입력값</strong>만 역산, 수식 셀에는 반드시 수식 필요</td>
+              <td><strong>'찾는 값' 항목에는 셀 주소 지정 불가</strong> (원하는 숫자를 키보드로 직접 입력)</td>
+            </tr>
+            <tr>
+              <td><strong>5. 데이터 표</strong><br>(Data Table)</td>
+              <td><span class="code-inline">[데이터] → [가상 분석] → 데이터 표</span></td>
+              <td>1~2개 변수(행/열 입력 셀) 변화에 따른 수식 결과 변화를 표 형태로 집계</td>
+              <td><span class="code-inline">{=TABLE}</span> 배열 결과이므로 <strong>결과의 일부분만 수정·삭제 불가</strong> (전체 선택 후 삭제)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <!-- Primary Quiz or Results Column -->
+      <section id="quiz-stage" class="panel quiz-card" aria-live="polite">
+        <div class="question-meta">
+          <div class="meta-left">
+            <span class="tag-sage" id="q-part-badge">부분합</span>
+            <span class="q-number-badge" id="q-progress-text">문항 1 / 15</span>
+          </div>
+          <span class="trap-badge" id="q-trap-label">빈출 함정 유형</span>
+        </div>
+
+        <h2 class="question-stem" id="q-stem">문항을 불러오는 중입니다…</h2>
+
+        <div id="q-context" class="question-context hidden"></div>
+
+        <div class="hint-area">
+          <button type="button" class="btn btn-secondary-accent" id="btn-hint" aria-expanded="false" onclick="toggleHint()">
+            <i data-lucide="lightbulb" aria-hidden="true" width="16" height="16"></i>
+            <span id="hint-btn-text">힌트 보기</span>
+          </button>
+          <div id="hint-box" class="hint-box hidden">
+            <span class="hint-label">CBT 출제 포인트 힌트</span>
+            <span id="hint-text"></span>
+          </div>
+        </div>
+
+        <div class="options-list" id="options-list" role="group" aria-label="선택지"></div>
+
+        <div id="explanation-box" class="explanation-box hidden">
+          <div id="verdict-header" class="verdict-header"></div>
+          <p id="explanation-text" class="explanation-text"></p>
+          <p id="trap-note" class="trap-note"></p>
+        </div>
+
+        <div class="card-footer">
+          <div class="nav-group">
+            <button type="button" class="btn" id="btn-prev" onclick="prevQuestion()">
+              <i data-lucide="arrow-left" aria-hidden="true" width="16" height="16"></i>
+              <span>이전 문항</span>
+            </button>
+            <button type="button" class="btn" id="btn-next" onclick="nextQuestion()">
+              <span>다음 문항</span>
+              <i data-lucide="arrow-right" aria-hidden="true" width="16" height="16"></i>
+            </button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-submit-inline" onclick="submitQuiz()">
+            <i data-lucide="check-circle-2" aria-hidden="true" width="16" height="16"></i>
+            <span id="submit-inline-label">퀴즈 제출 및 결과 보기</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Empty Wrong-Note State (when user clicks wrong filter with 0 wrong items) -->
+      <section id="empty-wrong-stage" class="panel quiz-card hidden">
+        <h2 class="question-stem">현재 오답노트에 등록된 틀린 문항이 없습니다.</h2>
+        <p class="explanation-text">
+          먼저 전체 모의고사나 파트별 퀴즈를 풀고 <strong>결과 제출하기</strong>를 완료하면, 틀렸던 문항들이 자동으로 이곳에 모여 오답 재도전이 가능해집니다.
+        </p>
+        <div>
+          <button type="button" class="btn btn-primary" onclick="setFilter('all')">전체 모의고사(15문항) 풀러 가기</button>
+        </div>
+      </section>
+
+      <!-- Submitted Results Stage -->
+      <section id="results-stage" class="panel results-panel hidden" aria-live="polite">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); border-bottom:var(--hairline); padding-bottom:var(--space-md);">
+          <div>
+            <span class="tag-slate" id="result-mode-badge">채점 결과 리포트</span>
+            <h2 style="margin:var(--space-xs) 0 0 0; font-size:var(--headline-size); font-weight:600;">퀴즈 채점 결과 및 오답 분석</h2>
+          </div>
+          <button type="button" class="btn" onclick="backToQuestions()">문항 해설 다시 보기</button>
+        </div>
+
+        <div class="results-hero">
+          <div class="kpi-card is-highlight">
+            <span class="stat-label">환산 점수 (합격 기준 60점)</span>
+            <div class="kpi-num" id="res-score">0점</div>
+            <span class="stat-label" id="res-pass-label" style="margin:0; font-weight:600;"></span>
+          </div>
+          <div class="kpi-card">
+            <span class="stat-label">정답 / 응시 문항</span>
+            <div class="kpi-num" id="res-correct-ratio">0 / 15</div>
+            <span class="stat-label" id="res-unanswered-note" style="margin:0;"></span>
+          </div>
+          <div class="kpi-card">
+            <span class="stat-label">오답 문항 수</span>
+            <div class="kpi-num" id="res-wrong-count">0문항</div>
+            <span class="stat-label" style="margin:0;">오답노트 자동 저장됨</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 var(--space-sm) 0; font-size:var(--subhead-size); font-weight:600;">5대 핵심 파트별 정답률</h3>
+          <div id="breakdown-list" class="breakdown-list"></div>
+        </div>
+
+        <div id="retry-cta-box" class="retry-banner">
+          <div>
+            <strong id="retry-cta-title" style="display:block; font-size:var(--subhead-size); color:var(--on-surface);">틀린 문제만 모아 다시 풀기</strong>
+            <span id="retry-cta-desc" style="font-size:var(--label-size); color:var(--on-surface-variant);"></span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" id="btn-start-retry" onclick="startWrongRetry()">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+              <span>오답 재도전 시작하기</span>
+            </button>
+            <button type="button" class="btn" onclick="resetCurrentModeConfirm(this)">전체 다시 풀기</button>
+          </div>
+        </div>
+
+        <div id="wrong-list-container">
+          <h3 style="margin:0 0 var(--space-sm) 0; font-size:var(--subhead-size); font-weight:600;">이번 회차 틀린 문제 요약</h3>
+          <div id="wrong-review-list" class="wrong-review-list"></div>
+        </div>
+      </section>
+
+      <!-- Right Side Rail -->
+      <aside class="panel side-rail" aria-label="진행 현황 및 문항 번호표">
+        <div>
+          <h2 class="rail-title">학습 진행 현황</h2>
+          <div class="stat-pair">
+            <div class="stat-tile">
+              <span class="stat-label">풀이 완료</span>
+              <span class="stat-value" id="rail-answered">0/15</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">현재 정답</span>
+              <span class="stat-value" id="rail-correct">0</span>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="rail-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="rail-title">문항 빠른 이동</h2>
+          <div class="q-map-grid" id="q-map-grid"></div>
+        </div>
+
+        <div class="rail-actions">
+          <button type="button" class="btn btn-primary" id="btn-submit-rail" onclick="submitQuiz()">
+            <i data-lucide="clipboard-check" aria-hidden="true" width="16" height="16"></i>
+            <span>퀴즈 결과 제출하기</span>
+          </button>
+          <button type="button" class="btn" id="btn-reset-rail" onclick="resetCurrentModeConfirm(this)">
+            <i data-lucide="refresh-cw" aria-hidden="true" width="16" height="16"></i>
+            <span>풀이 기록 초기화</span>
+          </button>
+          <p class="inline-notice" id="rail-status-msg">선지를 선택하면 즉시 정답과 해설을 확인할 수 있습니다.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer-note">
+      <span>출제 근거: 컴퓨터활용능력 2급 필기(2과목 스프레드시트 일반) 출제기준 및 핵심 기출 요약 자료 기반 재구성</span>
+      <span>진행 상태 및 오답노트는 자동 저장됩니다.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const PART_LABELS = {
+      subtotal: `부분합`,
+      pivot: `피벗 테이블`,
+      scenario: `시나리오`,
+      goalseek: `목표값 찾기`,
+      datatable: `데이터 표`
+    };
+
+    const PART_ORDER = [`subtotal`, `pivot`, `scenario`, `goalseek`, `datatable`];
+
+    const QUESTIONS = [
+      {
+        id: `q1`,
+        part: `subtotal`,
+        trapLabel: `정렬 방향 함정`,
+        stem: `다음 중 엑셀의 [부분합] 기능에 대한 설명으로 가장 옳지 않은 것은?`,
+        context: ``,
+        hint: `부분합을 구하기 전 '사전 정렬'은 필수 조건이지만, 정렬 방식이 오름차순으로만 제한되는지 생각해 보세요.`,
+        options: [
+          `[데이터] 탭 → [개요] 그룹 → [부분합]을 클릭하여 실행한다.`,
+          `부분합을 실행하기 전에 반드시 기준이 되는 필드가 오름차순으로만 정렬되어 있어야 한다.`,
+          `그룹화할 항목을 기준으로 합계, 평균, 개수 등 요약 함수를 계산할 수 있다.`,
+          `[모두 제거] 단추를 클릭하면 작성된 부분합이 해제되고 원래의 데이터 목록이 표시된다.`
+        ],
+        answerIndex: 1,
+        explanation: `부분합을 실행하려면 그룹핑의 기준이 되는 필드가 사전에 반드시 정렬되어 있어야 하지만, 오름차순 또는 내림차순 관계없이 정렬만 되어 있으면 정상적으로 실행됩니다.`,
+        trapNote: `CBT 함정 포인트: "반드시 오름차순으로만 정렬"이라는 표현은 오답 유도를 위한 대표적인 함정 선지입니다.`
+      },
+      {
+        id: `q2`,
+        part: `subtotal`,
+        trapLabel: `중첩 부분합 필수 옵션`,
+        stem: `부서별 매출 '합계' 부분합을 이미 작성한 상태에서, 기존 부분합을 지우지 않고 부서별 매출 '평균'을 추가로 함께 표시(중첩 부분합)하려고 한다. [부분합] 대화상자에서 반드시 취해야 할 설정은?`,
+        context: ``,
+        hint: `기존 부분합 위에 새로운 함수 결과를 덧붙이려면 기존 값을 덮어쓰는 체크박스를 해제해야 합니다.`,
+        options: [
+          `[그룹 사이에서 페이지 나누기] 옵션을 선택한다.`,
+          `[데이터 아래에 요약 표시] 옵션을 해제한다.`,
+          `[새로운 값으로 대치] 옵션의 선택을 해제한다.`,
+          `[모두 제거]를 클릭한 후 평균 함수를 다시 선택한다.`
+        ],
+        answerIndex: 2,
+        explanation: `둘 이상의 함수로 중첩 부분합을 작성할 때는 [새로운 값으로 대치] 체크박스를 해제해야 기존 부분합을 유지한 채 새로운 부분합이 추가됩니다.`,
+        trapNote: `CBT 함정 포인트: [새로운 값으로 대치]가 기본으로 체크되어 있으므로, 이를 해제하지 않고 실행하면 기존 합계 부분합이 사라집니다.`
+      },
+      {
+        id: `q3`,
+        part: `subtotal`,
+        trapLabel: `요약 행 위치 옵션`,
+        stem: `다음 중 [부분합] 대화상자의 각 옵션에 대한 설명으로 옳지 않은 것은?`,
+        context: ``,
+        hint: `[데이터 아래에 요약 표시]를 해제했을 때 부분합 요약 행이 어디로 이동하는지 확인해 보세요.`,
+        options: [
+          `그룹화할 항목: 부분합을 구하는 기준이 되는 필드를 선택한다.`,
+          `부분합 계산 항목: 선택한 함수를 적용할 수치 필드를 지정한다.`,
+          `그룹 사이에서 페이지 나누기: 각 그룹의 부분합 계산 후 다음 그룹 전에 자동으로 페이지 나누기를 삽입한다.`,
+          `데이터 아래에 요약 표시: 선택을 해제하면 부분합 결과가 표 전체의 맨 마지막 행에만 모여서 표시된다.`
+        ],
+        answerIndex: 3,
+        explanation: `[데이터 아래에 요약 표시]를 선택하면 요약 행이 각 그룹의 아래에 표시되고, 선택을 해제하면 각 그룹의 위(상단)에 표시됩니다.`,
+        trapNote: `CBT 함정 포인트: 요약 위치는 '각 그룹의 아래' 또는 '각 그룹의 위'를 결정하는 옵션이며, 표 전체 끝에 모아서 표시하는 기능이 아닙니다.`
+      },
+      {
+        id: `q4`,
+        part: `pivot`,
+        trapLabel: `기본 집계 함수 & 새로 고침`,
+        stem: `다음 중 피벗 테이블의 동작 특성 및 기본 설정에 대한 설명으로 가장 옳은 것은?`,
+        context: ``,
+        hint: `원본 데이터가 바뀔 때 자동 반영되는지 여부와, 값 영역에 문자/숫자 필드를 넣었을 때의 기본 함수를 구분하세요.`,
+        options: [
+          `원본 데이터가 수정되면 피벗 테이블의 값도 즉시 자동으로 업데이트된다.`,
+          `값 영역에 필드를 배치하면 데이터 형식과 무관하게 모두 합계(SUM)가 기본으로 적용된다.`,
+          `값 영역의 데이터 형식이 숫자일 때는 합계(SUM), 문자일 때는 개수(COUNTA)가 기본으로 표시된다.`,
+          `피벗 테이블의 값 영역에 계산되어 표시된 데이터 셀은 사용자가 직접 숫자를 수정하거나 삭제할 수 있다.`
+        ],
+        answerIndex: 2,
+        explanation: `피벗 테이블의 값 영역에 필드를 추가하면 숫자 데이터는 합계(SUM), 문자 데이터는 개수(COUNTA)로 기본 집계됩니다.`,
+        trapNote: `CBT 함정 포인트: ① 원본이 변경되면 [모두 새로 고침]을 실행해야 반영됩니다. ④ 값 영역의 함수는 바꿀 수 있으나, 표시된 셀 값 자체를 직접 수정·삭제할 수는 없습니다.`
+      },
+      {
+        id: `q5`,
+        part: `pivot`,
+        trapLabel: `피벗 테이블 삭제 시 차트 변화`,
+        stem: `피벗 테이블과 피벗 차트 보고서에 대한 설명으로 가장 옳지 않은 것은?`,
+        context: ``,
+        hint: `피벗 테이블을 삭제했을 때, 연결되어 있던 피벗 차트가 함께 사라질지 일반 차트로 남을지 떠올려 보세요.`,
+        options: [
+          `피벗 테이블 값 영역의 특정 항목을 마우스로 더블클릭하면 해당 항목의 세부 데이터가 새로운 워크시트에 표시된다.`,
+          `피벗 테이블에서 항목이나 필드의 배치를 변경하면 연결된 피벗 차트도 함께 변경된다.`,
+          `피벗 테이블과 피벗 차트를 함께 만든 후 피벗 테이블을 삭제하면 피벗 차트도 자동으로 함께 삭제된다.`,
+          `피벗 차트 보고서를 작성하면 원본 피벗 테이블도 자동으로 함께 작성된다.`
+        ],
+        answerIndex: 2,
+        explanation: `피벗 테이블과 피벗 차트를 함께 만든 뒤 피벗 테이블을 삭제하면 피벗 차트는 삭제되지 않고 '일반 차트'로 변환됩니다.`,
+        trapNote: `CBT 함정 포인트: 피벗 차트는 피벗 테이블 없이 혼자 생성할 수는 없지만, 이미 만든 뒤 피벗 테이블을 삭제하면 '일반 차트'로 살아남습니다.`
+      },
+      {
+        id: `q6`,
+        part: `pivot`,
+        trapLabel: `작성 위치 지정 제약`,
+        stem: `[피벗 테이블 만들기] 및 삭제 방법에 대한 설명으로 옳지 않은 것은?`,
+        context: ``,
+        hint: `'새 워크시트' 옵션과 '기존 워크시트' 옵션 중 시작 셀 주소를 직접 입력할 수 없는 쪽은 어디일까요?`,
+        options: [
+          `피벗 테이블은 현재 작업 중인 워크시트나 새로운 워크시트에 작성할 수 있다.`,
+          `작성 위치로 [새 워크시트]를 선택하면 사용자가 원하는 정확한 시작 셀 주소를 직접 지정할 수 있다.`,
+          `작성된 피벗 테이블을 삭제하려면 피벗 테이블 전체를 범위로 지정한 후 Delete 키를 누른다.`,
+          `엑셀 워크시트 표뿐만 아니라 외부 데이터베이스나 텍스트 파일 등의 외부 데이터 원본도 사용할 수 있다.`
+        ],
+        answerIndex: 1,
+        explanation: `[기존 워크시트]를 선택할 때만 원하는 시작 셀 위치를 지정할 수 있으며, [새 워크시트]를 선택하면 새 시트에 자동 배치되므로 정확한 시작 위치를 지정할 수 없습니다.`,
+        trapNote: `CBT 함정 포인트: 피벗 테이블 전체를 선택하지 않고 일부만 지우려 하면 삭제되지 않으므로 전체 범위 지정 후 Delete 키를 눌러야 합니다.`
+      },
+      {
+        id: `q7`,
+        part: `scenario`,
+        trapLabel: `원본 수정 시 요약 보고서 미반영`,
+        stem: `다음 중 엑셀의 [시나리오] 기능에 대한 설명으로 가장 옳지 않은 것은?`,
+        context: ``,
+        hint: `이미 작성된 '시나리오 요약 보고서' 시트가 원본 데이터 수정에 따라 실시간으로 연동되는지 확인하세요.`,
+        options: [
+          `다양한 상황과 변수에 따른 결과값의 변화를 가상의 상황을 통해 예측·분석하는 도구이다.`,
+          `하나의 시나리오에는 최대 32개의 변경 셀을 지정할 수 있다.`,
+          `시나리오가 작성된 원본 데이터를 변경하면 이미 작성된 시나리오 요약 보고서에도 자동으로 반영된다.`,
+          `결과 셀은 반드시 변경 셀을 참조하는 수식으로 입력되어 있어야 한다.`
+        ],
+        answerIndex: 2,
+        explanation: `시나리오가 작성된 원본 데이터를 변경하더라도 이미 작성되어 있는 시나리오 요약 보고서에는 자동으로 반영되지 않습니다. 변경된 결과를 반영하려면 보고서를 새로 생성해야 합니다.`,
+        trapNote: `CBT 함정 포인트: "최대 32개의 변경 셀"은 옳은 설명이며, "이미 작성된 요약 보고서에 자동 반영된다"가 대표적인 오답 함정입니다.`
+      },
+      {
+        id: `q8`,
+        part: `scenario`,
+        trapLabel: `보고서 형태 & 시트 위치`,
+        stem: `[시나리오 관리자]의 보고서 작성 및 관리에 대한 설명으로 가장 옳은 것은?`,
+        context: ``,
+        hint: `시나리오 결과 보고서로 선택할 수 있는 2가지 형태와, 시트가 삽입되는 위치(앞 vs 뒤), 되돌리기 가능 여부를 따져 보세요.`,
+        options: [
+          `시나리오를 사용하여 워크시트의 값을 변경한 후에도 실행 취소로 원래 값으로 되돌릴 수 있다.`,
+          `시나리오의 결과는 [시나리오 요약] 또는 [시나리오 피벗 테이블 보고서]로 작성할 수 있다.`,
+          `시나리오 요약 보고서는 항상 현재 작업 중인 워크시트의 바로 뒤(오른쪽)에 별도 시트로 작성된다.`,
+          `시나리오 추가 시 시나리오 이름과 설명은 모두 반드시 입력해야 하는 필수 항목이다.`
+        ],
+        answerIndex: 1,
+        explanation: `시나리오의 결과는 요약 보고서 또는 피벗 테이블 보고서 두 가지 형태로 작성할 수 있습니다.`,
+        trapNote: `CBT 함정 포인트: ① 값을 변경하면 원래 값으로 되돌릴 수 없고, ③ 결과는 현재 시트 '앞(왼쪽)'에 생성되며, ④ 시나리오 이름만 필수이고 설명은 생략할 수 있습니다.`
+      },
+      {
+        id: `q9`,
+        part: `scenario`,
+        trapLabel: `시나리오 병합 & 다중 시나리오`,
+        stem: `다음 중 [시나리오] 기능의 활용 및 특징에 대한 설명으로 옳지 않은 것은?`,
+        context: ``,
+        hint: `시나리오는 '최상', '평균', '최악' 등 여러 가상 상황을 동시에 만들어 비교하는 기능입니다.`,
+        options: [
+          `이자율 변동, 손익 분기점, 주가 분석 등 변수 변화에 따른 결과 예측에 많이 사용된다.`,
+          `[시나리오 병합]을 통하여 다른 통합 문서나 다른 워크시트에 저장된 시나리오를 가져올 수 있다.`,
+          `[데이터] 탭 → [데이터 도구] → [가상 분석] → [시나리오 관리자]에서 실행한다.`,
+          `하나의 워크시트에는 최대 1개의 시나리오만 작성할 수 있으며 새 시나리오를 추가하면 기존 것이 덮어써진다.`
+        ],
+        answerIndex: 3,
+        explanation: `하나의 워크시트에는 여러 개의 시나리오를 만들어 저장해 두고 한 번에 요약 보고서로 비교할 수 있습니다. (32개 제한은 '시나리오 개수'가 아니라 '하나의 시나리오 내 변경 셀 개수'입니다.)`,
+        trapNote: `CBT 함정 포인트: 시나리오 병합 기능과 다중 시나리오 비교 개념을 정확히 구분해야 합니다.`
+      },
+      {
+        id: `q10`,
+        part: `goalseek`,
+        trapLabel: `'찾는 값' 셀 주소 불가`,
+        stem: `[목표값 찾기] 대화상자의 각 입력 항목에 대한 설명으로 가장 옳지 않은 것은?`,
+        context: ``,
+        hint: `목표값 찾기 대화상자의 세 칸 중 키보드로 숫자를 직접 입력해야만 하고 셀 주소를 지정할 수 없는 칸을 찾으세요.`,
+        options: [
+          `수식 셀: 결과값이 출력되는 셀 주소로, 해당 셀에는 반드시 수식이 입력되어 있어야 한다.`,
+          `찾는 값: 목표로 하는 값을 키보드로 직접 입력하거나, 해당 목표값이 입력된 셀 주소를 마우스로 선택해 지정할 수 있다.`,
+          `값을 바꿀 셀: 목표값을 만들기 위해 변경되는 입력값이 들어 있는 셀 주소를 지정한다.`,
+          `[데이터] 탭 → [데이터 도구] → [가상 분석] → [목표값 찾기]를 선택해 실행한다.`
+        ],
+        answerIndex: 1,
+        explanation: `[목표값 찾기] 대화상자의 [찾는 값] 항목에는 셀 주소를 지정할 수 없으며, 사용자가 원하는 목표값(데이터)을 키보드를 통해 직접 입력해야 합니다.`,
+        trapNote: `CBT 최다 빈출 함정: '찾는 값 = 셀 주소 지정 불가(직접 입력)'는 컴활 2급 필기·실기 모두에서 가장 자주 출제되는 함정입니다.`
+      },
+      {
+        id: `q11`,
+        part: `goalseek`,
+        trapLabel: `단일 입력값 역산 규칙`,
+        stem: `다음 중 [목표값 찾기] 기능에 대한 설명으로 가장 옳은 것은?`,
+        context: ``,
+        hint: `목표값 찾기가 변경할 수 있는 입력 셀의 개수와, 수식이 반드시 위치해야 하는 셀이 어디인지 구분해 보세요.`,
+        options: [
+          `원하는 결과(목표)값은 알고 있지만 그 결과를 계산하기 위해 필요한 단 하나의 입력값을 모를 때 역산하여 찾는 도구이다.`,
+          `주어진 결과값에 대해 동시에 최대 32개의 입력값을 한꺼번에 변경하여 목표값을 맞출 수 있다.`,
+          `값을 바꿀 셀에는 반드시 수식 셀을 참조하는 수식이 입력되어 있어야 한다.`,
+          `수식 셀에는 수식 대신 단순 상수(숫자)가 입력되어 있어도 목표값 찾기를 실행할 수 있다.`
+        ],
+        answerIndex: 0,
+        explanation: `목표값 찾기는 결과(목표)값을 기준으로 이를 참조하는 단 하나의 입력값(값을 바꿀 셀)만 변경하여 역산하는 도구입니다.`,
+        trapNote: `CBT 함정 포인트: 여러 입력값을 동시에 바꾸거나(시나리오), 수식이 없는 셀을 수식 셀로 지정하면 오류가 발생합니다.`
+      },
+      {
+        id: `q12`,
+        part: `goalseek`,
+        trapLabel: `대화상자 항목 실전 매핑`,
+        stem: `중간(C2=80), 기말(C3=70), 과제(C4) 점수의 평균을 구하는 수식 =AVERAGE(C2:C4)가 [C5] 셀에 입력되어 있다. 평균을 '85'점으로 만들기 위해 필요한 과제 점수를 구하고자 할 때 [목표값 찾기] 대화상자의 올바른 설정은?`,
+        context: `수식 위치: [C5] = AVERAGE(C2:C4)  |  목표 평균 점수: 85  |  구하려는 입력 셀: 과제 점수 [C4]`,
+        hint: `수식이 있는 셀 = 수식 셀 / 목표 수치 = 찾는 값 / 역산해서 바꿀 단일 셀 = 값을 바꿀 셀`,
+        options: [
+          `수식 셀: C4  /  찾는 값: 85  /  값을 바꿀 셀: C5`,
+          `수식 셀: C5  /  찾는 값: 85  /  값을 바꿀 셀: C4`,
+          `수식 셀: C5  /  찾는 값: =85  /  값을 바꿀 셀: C2:C4`,
+          `수식 셀: C2:C4  /  찾는 값: C5  /  값을 바꿀 셀: 85`
+        ],
+        answerIndex: 1,
+        explanation: `평균 수식이 들어 있는 C5가 [수식 셀], 목표 점수 85를 직접 입력하는 칸이 [찾는 값], 역산되어 값이 바뀔 단일 입력 셀 C4가 [값을 바꿀 셀]입니다.`,
+        trapNote: `CBT 함정 포인트: [값을 바꿀 셀]에는 C2:C4처럼 여러 셀 범위를 지정할 수 없으며 단일 셀 주소만 지정 가능합니다.`
+      },
+      {
+        id: `q13`,
+        part: `datatable`,
+        trapLabel: `일부 수정 및 삭제 불가`,
+        stem: `다음 중 엑셀의 가상 분석 도구인 [데이터 표]에 대한 설명으로 가장 옳지 않은 것은?`,
+        context: ``,
+        hint: `데이터 표의 결과 영역은 배열 수식 {=TABLE(...)}으로 묶여 있습니다. 결과 셀 중 딱 한 칸만 지울 수 있을까요?`,
+        options: [
+          `특정 값의 변화에 따른 수식 결과값의 변화 과정을 표의 형태로 표시해 주는 도구이다.`,
+          `[데이터] 탭 → [데이터 도구] → [가상 분석] → [데이터 표]를 선택하여 실행한다.`,
+          `데이터 표로 작성된 결과 영역 중 수정하고 싶은 일부분의 셀만 선택하여 수정하거나 삭제할 수 있다.`,
+          `변수가 1개 또는 2개일 때의 결과값 변화를 한눈에 비교할 수 있다.`
+        ],
+        answerIndex: 2,
+        explanation: `데이터 표의 결과는 배열 수식으로 계산되므로 결과의 일부분만 수정하거나 삭제할 수 없습니다. 삭제하려면 결과 영역 전체를 지정한 뒤 삭제해야 합니다.`,
+        trapNote: `CBT 최다 빈출 함정: "일부분만 수정 또는 삭제할 수 없다"는 데이터 표의 가장 핵심적인 출제 문장입니다.`
+      },
+      {
+        id: `q14`,
+        part: `datatable`,
+        trapLabel: `가상 분석 3대 도구 비교`,
+        stem: `다음 설명에 해당하는 엑셀의 데이터 분석 도구로 가장 옳은 것은?`,
+        context: `[보기] 대출 이자율과 상환 기간이라는 두 가지 입력 값이 변할 때마다 월 상환액이 어떻게 달라지는지, 모든 조합의 결과값을 하나의 표 형태로 한눈에 표시하여 비교하고 싶다.`,
+        hint: `단일 입력값 역산(목표값 찾기)이나 32개 변수 보고서(시나리오)가 아니라, 1~2개 변수의 변화 과정을 '표 형태'로 집계하는 기능입니다.`,
+        options: [
+          `목표값 찾기`,
+          `시나리오 관리자`,
+          `데이터 표`,
+          `부분합`
+        ],
+        answerIndex: 2,
+        explanation: `특정 값(1개 또는 2개 변수)의 변화에 따른 결과값의 변화 과정을 표의 형태로 표시해 주는 도구는 [데이터 표]입니다.`,
+        trapNote: `CBT 함정 포인트: 목표값 찾기(결과→입력 1개 역산), 시나리오(최대 32개 변경 셀 기반 가상 상황 요약), 데이터 표(1~2개 변수 변화의 표 형태 비교)를 명확히 구분하세요.`
+      },
+      {
+        id: `q15`,
+        part: `datatable`,
+        trapLabel: `원본 수식 연동 재계산`,
+        stem: `다음 중 [데이터 표]의 작성 및 특성에 대한 설명으로 옳지 않은 것은?`,
+        context: ``,
+        hint: `데이터 표의 결과는 단순 숫자 복사본이 아니라 {=TABLE(행입력셀, 열입력셀)} 수식으로 원본과 연결되어 있습니다.`,
+        options: [
+          `변수가 1개인 경우와 변수가 2개인 경우를 모두 데이터 표로 작성할 수 있다.`,
+          `변수가 1개일 때 변화할 기준 값이 행 방향으로 나열되어 있으면 [행 입력 셀]에, 열 방향이면 [열 입력 셀]에 지정한다.`,
+          `데이터 표가 한 번 작성된 이후에는 원본 수식이나 기준 입력값을 수정해도 데이터 표의 결과가 절대 재계산되지 않는다.`,
+          `데이터 표의 결과 값을 삭제하려면 결과 범위 전체를 선택한 후 Delete 키를 눌러야 한다.`
+        ],
+        answerIndex: 2,
+        explanation: `데이터 표의 결과 영역은 {=TABLE(...)} 배열 수식으로 원본 수식과 연결되어 있으므로, 원본 수식이나 입력 값을 수정하면 데이터 표의 결과도 함께 재계산됩니다.`,
+        trapNote: `CBT 함정 포인트: 요약 보고서에 자동 반영되지 않는 것은 '시나리오 요약 보고서'이며, '데이터 표'는 수식으로 연결되어 재계산됩니다.`
+      }
+    ];
+
+    // App State (persisted via window.notebookAppApi)
+    let appState = {
+      activeFilter: `all`,
+      currentIndex: 0,
+      answers: {},         // { q1: 1, ... }
+      revealedHints: {},   // { q1: true, ... }
+      submitted: false,
+      wrongIds: [],        // question ids missed at last submission
+      cheatSheetOpen: false
+    };
+
+    let showingResults = false;
+
+    function getActiveQuestions() {
+      if (appState.activeFilter === `all`) {
+        return QUESTIONS;
+      }
+      if (appState.activeFilter === `wrong`) {
+        return QUESTIONS.filter(function(q) {
+          return appState.wrongIds.indexOf(q.id) !== -1;
+        });
+      }
+      return QUESTIONS.filter(function(q) {
+        return q.part === appState.activeFilter;
+      });
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeFilter: appState.activeFilter,
+            currentIndex: appState.currentIndex,
+            answers: appState.answers,
+            revealedHints: appState.revealedHints,
+            submitted: appState.submitted,
+            wrongIds: appState.wrongIds,
+            cheatSheetOpen: appState.cheatSheetOpen
+          });
+        }
+      } catch (err) {
+        // Silent fail if outside host
+      }
+    }
+
+    function setFilter(filterKey) {
+      appState.activeFilter = filterKey;
+      appState.currentIndex = 0;
+      showingResults = false;
+      clearResetArm();
+      renderAll();
+      persistState();
+    }
+
+    function selectOption(optionIdx) {
+      const list = getActiveQuestions();
+      const q = list[appState.currentIndex];
+      if (!q) return;
+      if (typeof appState.answers[q.id] === `number`) return;
+
+      appState.answers[q.id] = optionIdx;
+      clearResetArm();
+      renderAll();
+      persistState();
+    }
+
+    function toggleHint() {
+      const list = getActiveQuestions();
+      const q = list[appState.currentIndex];
+      if (!q) return;
+      appState.revealedHints[q.id] = !appState.revealedHints[q.id];
+      renderQuestionStage();
+      persistState();
+    }
+
+    function prevQuestion() {
+      if (appState.currentIndex > 0) {
+        appState.currentIndex -= 1;
+        renderAll();
+        persistState();
+      }
+    }
+
+    function nextQuestion() {
+      const list = getActiveQuestions();
+      if (appState.currentIndex < list.length - 1) {
+        appState.currentIndex += 1;
+        renderAll();
+        persistState();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      const list = getActiveQuestions();
+      if (idx >= 0 && idx < list.length) {
+        appState.currentIndex = idx;
+        showingResults = false;
+        renderAll();
+        persistState();
+      }
+    }
+
+    function submitQuiz() {
+      const list = getActiveQuestions();
+      if (list.length === 0) return;
+
+      // Collect wrong & unanswered questions in active list into wrongIds
+      const newWrong = [];
+      list.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        if (typeof chosen !== `number` || chosen !== q.answerIndex) {
+          newWrong.push(q.id);
+        }
+      });
+
+      // If submitting inside wrong-note retry, keep only still-wrong items; otherwise replace/merge cleanly
+      if (appState.activeFilter === `wrong`) {
+        appState.wrongIds = newWrong;
+      } else if (appState.activeFilter === `all`) {
+        appState.wrongIds = newWrong;
+      } else {
+        // Part mode: update wrongIds for this part while keeping other parts' wrongIds
+        const partIds = list.map(function(q) { return q.id; });
+        const keptOthers = appState.wrongIds.filter(function(id) {
+          return partIds.indexOf(id) === -1;
+        });
+        appState.wrongIds = keptOthers.concat(newWrong);
+      }
+
+      appState.submitted = true;
+      showingResults = true;
+      clearResetArm();
+      renderAll();
+      persistState();
+    }
+
+    function backToQuestions() {
+      showingResults = false;
+      renderAll();
+    }
+
+    function startWrongRetry() {
+      if (!appState.wrongIds || appState.wrongIds.length === 0) return;
+      // Clear answers and hints for the wrong questions so the user solves them cleanly
+      appState.wrongIds.forEach(function(id) {
+        delete appState.answers[id];
+        delete appState.revealedHints[id];
+      });
+      appState.activeFilter = `wrong`;
+      appState.currentIndex = 0;
+      showingResults = false;
+      renderAll();
+      persistState();
+    }
+
+    function clearResetArm() {
+      const btn = document.getElementById(`btn-reset-rail`);
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-armed`);
+        btn.innerHTML = `<i data-lucide="refresh-cw" aria-hidden="true" width="16" height="16"></i><span>풀이 기록 초기화</span>`;
+      }
+    }
+
+    function resetCurrentModeConfirm(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `한 번 더 누르면 초기화됩니다`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+
+      // Reset all answers in current filter (or all if on results)
+      const list = getActiveQuestions();
+      if (appState.activeFilter === `all` || showingResults) {
+        appState.answers = {};
+        appState.revealedHints = {};
+        appState.submitted = false;
+        appState.wrongIds = [];
+        appState.activeFilter = `all`;
+      } else {
+        list.forEach(function(q) {
+          delete appState.answers[q.id];
+          delete appState.revealedHints[q.id];
+        });
+      }
+      appState.currentIndex = 0;
+      showingResults = false;
+      renderAll();
+      persistState();
+    }
+
+    function toggleCheatSheet() {
+      appState.cheatSheetOpen = !appState.cheatSheetOpen;
+      renderCheatSheet();
+      persistState();
+    }
+
+    function renderCheatSheet() {
+      const sec = document.getElementById(`cheat-sheet-section`);
+      const lbl = document.getElementById(`cheat-btn-label`);
+      if (!sec || !lbl) return;
+      if (appState.cheatSheetOpen) {
+        sec.classList.remove(`hidden`);
+        lbl.textContent = `5대 파트 핵심 요약표 닫기`;
+      } else {
+        sec.classList.add(`hidden`);
+        lbl.textContent = `5대 파트 핵심 요약표 보기`;
+      }
+    }
+
+    function renderHeaderAndFilters() {
+      const modeIndicator = document.getElementById(`mode-indicator`);
+      const wrongCountEl = document.getElementById(`count-wrong`);
+      if (wrongCountEl) {
+        wrongCountEl.textContent = String(appState.wrongIds.length);
+      }
+
+      if (modeIndicator) {
+        if (appState.activeFilter === `wrong`) {
+          modeIndicator.textContent = `오답노트 재도전 모드`;
+        } else if (appState.activeFilter === `all`) {
+          modeIndicator.textContent = `전체 모의고사 모드 (15문항)`;
+        } else {
+          modeIndicator.textContent = `파트 집중 학습 · ${PART_LABELS[appState.activeFilter]}`;
+        }
+      }
+
+      const tabs = document.querySelectorAll(`.filter-tab`);
+      tabs.forEach(function(tab) {
+        const key = tab.getAttribute(`data-filter`);
+        if (key === appState.activeFilter) {
+          tab.classList.add(`is-active`);
+        } else {
+          tab.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    function renderQuestionStage() {
+      const quizStage = document.getElementById(`quiz-stage`);
+      const emptyWrong = document.getElementById(`empty-wrong-stage`);
+      const resultsStage = document.getElementById(`results-stage`);
+      if (!quizStage || !emptyWrong || !resultsStage) return;
+
+      const list = getActiveQuestions();
+
+      if (showingResults) {
+        quizStage.classList.add(`hidden`);
+        emptyWrong.classList.add(`hidden`);
+        resultsStage.classList.remove(`hidden`);
+        renderResultsStage();
+        return;
+      }
+
+      resultsStage.classList.add(`hidden`);
+
+      if (list.length === 0) {
+        quizStage.classList.add(`hidden`);
+        emptyWrong.classList.remove(`hidden`);
+        return;
+      }
+
+      emptyWrong.classList.add(`hidden`);
+      quizStage.classList.remove(`hidden`);
+
+      if (appState.currentIndex >= list.length) {
+        appState.currentIndex = 0;
+      }
+
+      const q = list[appState.currentIndex];
+      const chosen = appState.answers[q.id];
+      const isAnswered = typeof chosen === `number`;
+
+      const partBadge = document.getElementById(`q-part-badge`);
+      const progressText = document.getElementById(`q-progress-text`);
+      const trapLabel = document.getElementById(`q-trap-label`);
+      const stemEl = document.getElementById(`q-stem`);
+      const contextEl = document.getElementById(`q-context`);
+      const btnHint = document.getElementById(`btn-hint`);
+      const hintBtnText = document.getElementById(`hint-btn-text`);
+      const hintBox = document.getElementById(`hint-box`);
+      const hintText = document.getElementById(`hint-text`);
+      const optionsList = document.getElementById(`options-list`);
+      const expBox = document.getElementById(`explanation-box`);
+      const verdictHeader = document.getElementById(`verdict-header`);
+      const expText = document.getElementById(`explanation-text`);
+      const trapNote = document.getElementById(`trap-note`);
+      const btnPrev = document.getElementById(`btn-prev`);
+      const btnNext = document.getElementById(`btn-next`);
+
+      if (partBadge) partBadge.textContent = PART_LABELS[q.part];
+      if (progressText) progressText.textContent = `문항 ${appState.currentIndex + 1} / ${list.length}`;
+      if (trapLabel) trapLabel.textContent = q.trapLabel;
+      if (stemEl) stemEl.textContent = q.stem;
+
+      if (contextEl) {
+        if (q.context && q.context.trim().length > 0) {
+          contextEl.textContent = q.context;
+          contextEl.classList.remove(`hidden`);
+        } else {
+          contextEl.classList.add(`hidden`);
+        }
+      }
+
+      // Hint visibility (only shown when user clicks)
+      const hintOpen = !!appState.revealedHints[q.id];
+      if (btnHint && hintBtnText && hintBox && hintText) {
+        btnHint.setAttribute(`aria-expanded`, hintOpen ? `true` : `false`);
+        hintBtnText.textContent = hintOpen ? `힌트 숨기기` : `힌트 보기`;
+        hintText.textContent = q.hint;
+        if (hintOpen) {
+          hintBox.classList.remove(`hidden`);
+        } else {
+          hintBox.classList.add(`hidden`);
+        }
+      }
+
+      // Options
+      if (optionsList) {
+        optionsList.innerHTML = ``;
+        const circled = [`①`, `②`, `③`, `④`];
+        q.options.forEach(function(optText, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.disabled = isAnswered;
+
+          let statusHtml = ``;
+          if (isAnswered) {
+            if (idx === q.answerIndex) {
+              btn.classList.add(`is-correct`);
+              statusHtml = `<span class="option-status-tag">정답</span>`;
+            } else if (idx === chosen) {
+              btn.classList.add(`is-wrong`);
+              statusHtml = `<span class="option-status-tag">내 선택</span>`;
+            }
+          }
+
+          btn.innerHTML = `<span class="option-num">${circled[idx]}</span><span class="option-text"></span>${statusHtml}`;
+          const textSpan = btn.querySelector(`.option-text`);
+          if (textSpan) textSpan.textContent = optText;
+          btn.onclick = function() {
+            selectOption(idx);
+          };
+          optionsList.appendChild(btn);
+        });
+      }
+
+      // Immediate explanation
+      if (expBox && verdictHeader && expText && trapNote) {
+        if (isAnswered) {
+          const isCorrect = chosen === q.answerIndex;
+          expBox.classList.remove(`hidden`, `verdict-correct`, `verdict-wrong`);
+          expBox.classList.add(isCorrect ? `verdict-correct` : `verdict-wrong`);
+          verdictHeader.classList.remove(`is-correct`, `is-wrong`);
+          verdictHeader.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+          verdictHeader.innerHTML = isCorrect
+            ? `<i data-lucide="check-circle-2" aria-hidden="true" width="20" height="20"></i><span>정답입니다!</span>`
+            : `<i data-lucide="x-circle" aria-hidden="true" width="20" height="20"></i><span>오답입니다 — 정답은 ${q.answerIndex + 1}번입니다.</span>`;
+          expText.textContent = q.explanation;
+          trapNote.innerHTML = `<strong>핵심 출제 포인트 · </strong>`;
+          const noteSpan = document.createElement(`span`);
+          noteSpan.textContent = q.trapNote;
+          trapNote.appendChild(noteSpan);
+        } else {
+          expBox.classList.add(`hidden`);
+        }
+      }
+
+      if (btnPrev) btnPrev.disabled = appState.currentIndex === 0;
+      if (btnNext) btnNext.disabled = appState.currentIndex >= list.length - 1;
+    }
+
+    function renderSideRail() {
+      const list = getActiveQuestions();
+      const railAnswered = document.getElementById(`rail-answered`);
+      const railCorrect = document.getElementById(`rail-correct`);
+      const railFill = document.getElementById(`rail-progress-fill`);
+      const mapGrid = document.getElementById(`q-map-grid`);
+      const submitInlineLabel = document.getElementById(`submit-inline-label`);
+      const railStatusMsg = document.getElementById(`rail-status-msg`);
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      list.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        if (typeof chosen === `number`) {
+          answeredCount += 1;
+          if (chosen === q.answerIndex) {
+            correctCount += 1;
+          }
+        }
+      });
+
+      if (railAnswered) railAnswered.textContent = `${answeredCount}/${list.length}`;
+      if (railCorrect) railCorrect.textContent = String(correctCount);
+
+      const pct = list.length > 0 ? Math.round((answeredCount / list.length) * 100) : 0;
+      if (railFill) railFill.style.width = `${pct}%`;
+
+      if (submitInlineLabel) {
+        if (list.length > 0 && answeredCount === list.length) {
+          submitInlineLabel.textContent = `모든 문항 완료 — 결과 제출하기`;
+        } else {
+          submitInlineLabel.textContent = `퀴즈 제출 및 결과 보기`;
+        }
+      }
+
+      if (railStatusMsg) {
+        if (list.length === 0) {
+          railStatusMsg.textContent = `오답노트에 문항이 없습니다.`;
+        } else if (answeredCount < list.length) {
+          railStatusMsg.textContent = `남은 문항 ${list.length - answeredCount}개를 풀거나 지금 제출할 수 있습니다.`;
+        } else {
+          railStatusMsg.textContent = `모든 문항을 풀었습니다. 제출하여 파트별 결과를 확인하세요.`;
+        }
+      }
+
+      if (mapGrid) {
+        mapGrid.innerHTML = ``;
+        list.forEach(function(q, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `q-map-btn`;
+          btn.textContent = String(idx + 1);
+          btn.setAttribute(`aria-label`, `${idx + 1}번 문항으로 이동`);
+          if (!showingResults && idx === appState.currentIndex) {
+            btn.classList.add(`is-current`);
+          }
+          const chosen = appState.answers[q.id];
+          if (typeof chosen === `number`) {
+            btn.classList.add(chosen === q.answerIndex ? `is-correct` : `is-wrong`);
+          }
+          btn.onclick = function() {
+            jumpToQuestion(idx);
+          };
+          mapGrid.appendChild(btn);
+        });
+      }
+    }
+
+    function renderResultsStage() {
+      const list = getActiveQuestions();
+      const total = list.length;
+      let correct = 0;
+      let answered = 0;
+      const missedList = [];
+
+      list.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        if (typeof chosen === `number`) {
+          answered += 1;
+          if (chosen === q.answerIndex) {
+            correct += 1;
+          } else {
+            missedList.push({ question: q, chosen: chosen, unanswered: false });
+          }
+        } else {
+          missedList.push({ question: q, chosen: null, unanswered: true });
+        }
+      });
+
+      const score = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const scoreEl = document.getElementById(`res-score`);
+      const passEl = document.getElementById(`res-pass-label`);
+      const ratioEl = document.getElementById(`res-correct-ratio`);
+      const unansEl = document.getElementById(`res-unanswered-note`);
+      const wrongEl = document.getElementById(`res-wrong-count`);
+      const breakdownEl = document.getElementById(`breakdown-list`);
+      const retryTitle = document.getElementById(`retry-cta-title`);
+      const retryDesc = document.getElementById(`retry-cta-desc`);
+      const btnStartRetry = document.getElementById(`btn-start-retry`);
+      const wrongContainer = document.getElementById(`wrong-list-container`);
+      const wrongListEl = document.getElementById(`wrong-review-list`);
+
+      if (scoreEl) scoreEl.textContent = `${score}점`;
+      if (passEl) {
+        if (score >= 60) {
+          passEl.textContent = `합격 기준(60점) 통과`;
+          passEl.style.color = `var(--positive)`;
+        } else {
+          passEl.textContent = `합격 기준(60점) 미달 — 오답 복습 필요`;
+          passEl.style.color = `var(--error)`;
+        }
+      }
+      if (ratioEl) ratioEl.textContent = `${correct} / ${total}`;
+      if (unansEl) {
+        const unansCount = total - answered;
+        unansEl.textContent = unansCount > 0 ? `미응답 ${unansCount}문항 포함` : `전 문항 응시 완료`;
+      }
+      if (wrongEl) wrongEl.textContent = `${missedList.length}문항`;
+
+      // Part breakdown across the active questions
+      if (breakdownEl) {
+        breakdownEl.innerHTML = ``;
+        PART_ORDER.forEach(function(partKey) {
+          const partQs = list.filter(function(q) { return q.part === partKey; });
+          if (partQs.length === 0) return;
+          let partCorrect = 0;
+          partQs.forEach(function(q) {
+            if (appState.answers[q.id] === q.answerIndex) partCorrect += 1;
+          });
+          const pct = Math.round((partCorrect / partQs.length) * 100);
+          const row = document.createElement(`div`);
+          row.className = `breakdown-row`;
+          let fillClass = `breakdown-bar-fill`;
+          if (pct === 100) fillClass += ` is-perfect`;
+          else if (pct < 60) fillClass += ` is-weak`;
+
+          row.innerHTML = `<span class="breakdown-name">${PART_LABELS[partKey]}</span>`
+            + `<div class="breakdown-bar-bg"><div class="${fillClass}" style="width: ${pct}%;"></div></div>`
+            + `<span class="breakdown-score">${partCorrect}/${partQs.length} (${pct}%)</span>`;
+          breakdownEl.appendChild(row);
+        });
+      }
+
+      // Wrong-answer retry CTA & summary
+      if (retryTitle && retryDesc && btnStartRetry && wrongContainer && wrongListEl) {
+        if (appState.wrongIds.length > 0) {
+          retryTitle.textContent = `틀린 ${appState.wrongIds.length}문제만 모아 오답 재도전`;
+          retryDesc.textContent = `이전 오답 선택을 초기화하고, 틀렸던 문제만 집중해서 다시 풀어봅니다.`;
+          btnStartRetry.classList.remove(`hidden`);
+        } else {
+          retryTitle.textContent = `모든 문항을 완벽하게 정복했습니다!`;
+          retryDesc.textContent = `오답이 0문항입니다. 전체 문항을 초기화하고 처음부터 다시 점검할 수 있습니다.`;
+          btnStartRetry.classList.add(`hidden`);
+        }
+
+        if (missedList.length > 0) {
+          wrongContainer.classList.remove(`hidden`);
+          wrongListEl.innerHTML = ``;
+          missedList.forEach(function(item) {
+            const q = item.question;
+            const div = document.createElement(`div`);
+            div.className = `wrong-item`;
+            const chosenLabel = item.unanswered
+              ? `미응답`
+              : `${item.chosen + 1}번 (${q.options[item.chosen]})`;
+            const answerLabel = `${q.answerIndex + 1}번 (${q.options[q.answerIndex]})`;
+            div.innerHTML = `<div class="wrong-item-head">`
+              + `<span class="tag-sage">${PART_LABELS[q.part]} · ${q.trapLabel}</span>`
+              + `<span style="font-size:var(--micro-size); color:var(--error); font-weight:600;">내 답: ${chosenLabel}</span>`
+              + `</div>`
+              + `<p class="wrong-item-title"></p>`
+              + `<p style="margin:var(--space-xs) 0 0 0; font-size:var(--label-size); color:var(--positive); font-weight:600;">정답: ${answerLabel}</p>`
+              + `<p style="margin:var(--space-xs) 0 0 0; font-size:var(--label-size); color:var(--on-surface-variant);"></p>`;
+            const titleP = div.querySelector(`.wrong-item-title`);
+            if (titleP) titleP.textContent = q.stem;
+            const expP = div.querySelectorAll(`p`)[2];
+            if (expP) expP.textContent = q.explanation;
+            wrongListEl.appendChild(div);
+          });
+        } else {
+          wrongContainer.classList.add(`hidden`);
+        }
+      }
+    }
+
+    function renderAll() {
+      renderCheatSheet();
+      renderHeaderAndFilters();
+      renderQuestionStage();
+      renderSideRail();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeFilter === `string`) appState.activeFilter = saved.activeFilter;
+            if (typeof saved.currentIndex === `number`) appState.currentIndex = saved.currentIndex;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.revealedHints && typeof saved.revealedHints === `object`) appState.revealedHints = saved.revealedHints;
+            if (typeof saved.submitted === `boolean`) appState.submitted = saved.submitted;
+            if (Array.isArray(saved.wrongIds)) appState.wrongIds = saved.wrongIds;
+            if (typeof saved.cheatSheetOpen === `boolean`) appState.cheatSheetOpen = saved.cheatSheetOpen;
+          }
+        }
+      } catch (err) {
+        // Proceed with fresh state
+      }
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
