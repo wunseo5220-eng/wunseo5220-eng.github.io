@@ -2,6 +2,28 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+<script>
+/* 사이트용 저장 기능: 브라우저에 풀이 기록을 저장해요 */
+(function(){
+  if (window.notebookAppApi) return;
+  var KEY = 'quiz-state:' + location.pathname;
+  window.notebookAppApi = {
+    getAppState: function(){ try { var v = localStorage.getItem(KEY); return Promise.resolve(v ? JSON.parse(v) : null); } catch(e){ return Promise.resolve(null); } },
+    setAppState: function(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} return Promise.resolve(); },
+    notifyAppReady: function(){},
+    triggerFileDownload: function(o){
+      try {
+        var blob = new Blob(['\ufeff' + (o.content || '')], { type: (o.contentType || 'text/plain') + ';charset=utf-8' });
+        var u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = o.filename || 'download.txt';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 1000);
+      } catch(e){}
+      return Promise.resolve();
+    }
+  };
+})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="carbon">
