@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
 <script>
-/* 사이트용 저장 기능: 브라우저에 풀이 기록을 저장해요 */
+/* 들어올 때마다 새로 시작: 풀이 기록은 현재 탭에만 임시 저장(새로고침 시 유지, 탭을 닫으면 삭제) */
 (function(){
   if (window.notebookAppApi) return;
   var KEY = 'quiz-state:' + location.pathname;
+  try { localStorage.removeItem(KEY); } catch(e){} /* 예전에 저장된 기록 삭제 */
   window.notebookAppApi = {
-    getAppState: function(){ try { var v = localStorage.getItem(KEY); return Promise.resolve(v ? JSON.parse(v) : null); } catch(e){ return Promise.resolve(null); } },
-    setAppState: function(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} return Promise.resolve(); },
+    getAppState: function(){ try { var v = sessionStorage.getItem(KEY); return Promise.resolve(v ? JSON.parse(v) : null); } catch(e){ return Promise.resolve(null); } },
+    setAppState: function(s){ try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} return Promise.resolve(); },
     notifyAppReady: function(){},
     triggerFileDownload: function(o){
       try {
@@ -1286,7 +1287,7 @@
 
     <footer class="footer-note">
       <span>출제 근거: 컴퓨터활용능력 2급 필기(2과목 스프레드시트 일반) 출제기준 및 핵심 기출 요약 자료 기반 재구성</span>
-      <span>진행 상태 및 오답노트는 자동 저장됩니다.</span>
+      <span>새로고침해도 이어서 풀 수 있지만, 창을 닫으면 처음부터 다시 시작합니다.</span>
     </footer>
   </div>
 
