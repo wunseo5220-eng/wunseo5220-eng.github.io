@@ -6,7 +6,7 @@
 /* 들어올 때마다 새로 시작: 풀이 기록은 현재 탭에만 임시 저장(새로고침 시 유지, 탭을 닫으면 삭제) */
 (function(){
   if (window.notebookAppApi) return;
-  var KEY = 'quiz-state:' + location.pathname;
+  var KEY = 'quiz-state:v2:' + location.pathname;
   try { localStorage.removeItem(KEY); } catch(e){} /* 예전에 저장된 기록 삭제 */
   window.notebookAppApi = {
     getAppState: function(){ try { var v = sessionStorage.getItem(KEY); return Promise.resolve(v ? JSON.parse(v) : null); } catch(e){ return Promise.resolve(null); } },
@@ -28,7 +28,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="handbook">
-  <title>컴활 2급 필기 — 매크로 &amp; 차트 CBT 기출 퀴즈</title>
+  <title>컴활 2급 필기 — 매크로 · 차트 · 인쇄 CBT 퀴즈</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -752,6 +752,9 @@
       background-color: var(--data-1);
       transition: width var(--dur-long) var(--ease-out);
     }
+    .bar-fill--print {
+      background-color: var(--data-2);
+    }
     .bar-fill--chart {
       background-color: var(--data-3);
     }
@@ -923,9 +926,9 @@
         <span id="header-mode-badge" class="tag">실전 CBT 연습</span>
       </div>
       <div class="header-title-block">
-        <h1 class="page-title">매크로(Macro) &amp; 차트(Chart) CBT 기출 퀴즈</h1>
+        <h1 class="page-title">매크로 · 차트 · 인쇄/페이지 설정 CBT 퀴즈</h1>
         <p class="page-lede">
-          실제 CBT 기출 함정 선지를 반영한 14문항 실전 연습입니다. 문항별 힌트로 개념을 점검하고, 답안 선택 즉시 상세 해설을 확인한 뒤 틀린 문제만 모아 오답 재도전까지 완료해 보세요.
+          기출 유형의 함정 선지를 반영한 21문항 실전 연습입니다. 문항별 힌트로 개념을 점검하고, 답안 선택 즉시 상세 해설을 확인한 뒤 틀린 문제만 모아 오답 재도전까지 완료해 보세요.
         </p>
       </div>
     </header>
@@ -934,12 +937,13 @@
     <section class="toolbar" aria-label="영역 필터 및 진행 현황">
       <div class="filter-group" id="topic-filter-group">
         <span class="filter-label">출제 파트</span>
-        <button type="button" class="filter-btn is-active" data-topic="all" onclick="setTopicFilter('all')">전체 (14)</button>
+        <button type="button" class="filter-btn is-active" data-topic="all" onclick="setTopicFilter('all')">전체 (21)</button>
         <button type="button" class="filter-btn" data-topic="macro" onclick="setTopicFilter('macro')">매크로 (7)</button>
         <button type="button" class="filter-btn" data-topic="chart" onclick="setTopicFilter('chart')">차트 (7)</button>
+        <button type="button" class="filter-btn" data-topic="print" onclick="setTopicFilter('print')">인쇄·페이지 설정 (7)</button>
       </div>
       <div class="session-meta">
-        <span class="session-stat" id="toolbar-progress">진행 0 / 14</span>
+        <span class="session-stat" id="toolbar-progress">진행 0 / 21</span>
         <span class="session-stat" id="toolbar-score">정답 0개</span>
       </div>
     </section>
@@ -1016,7 +1020,7 @@
           <div class="sidebar-stats">
             <div class="mini-stat">
               <div class="mini-stat-label">응답 완료</div>
-              <div class="mini-stat-value" id="side-answered">0/14</div>
+              <div class="mini-stat-value" id="side-answered">0/21</div>
             </div>
             <div class="mini-stat">
               <div class="mini-stat-label">현재 정답</div>
@@ -1084,6 +1088,15 @@
               <div id="bar-chart-fill" class="bar-fill bar-fill--chart" style="width: 0%;"></div>
             </div>
           </div>
+          <div>
+            <div class="bar-row-head">
+              <span>인쇄 · 페이지 설정</span>
+              <span id="bar-print-label">0 / 0 (0%)</span>
+            </div>
+            <div class="bar-track">
+              <div id="bar-print-fill" class="bar-fill bar-fill--print" style="width: 0%;"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1113,7 +1126,7 @@
 
     <!-- Collapsible Exam Cheat Sheet -->
     <details class="cheat-sheet">
-      <summary>시험 직전 1분 핵심 요약 노트 (매크로 규칙 · 차트 제약)</summary>
+      <summary>시험 직전 1분 핵심 요약 노트 (매크로 규칙 · 차트 제약 · 인쇄 설정)</summary>
       <div class="cheat-grid">
         <div>
           <table class="cheat-table">
@@ -1167,6 +1180,34 @@
               <tr>
                 <td><strong>혼합형 차트 제약</strong></td>
                 <td><strong>2차원 차트만</strong> 혼합 가능. <strong>3차원, 주식형, 거품형, 표면형, 원통/원뿔/피라미드형</strong>은 혼합 불가.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <table class="cheat-table">
+            <thead>
+              <tr>
+                <th scope="col">인쇄·페이지 설정</th>
+                <th scope="col">반드시 암기할 규칙 &amp; 함정</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>페이지 설정 4개 탭</strong></td>
+                <td><strong>페</strong>이지(배율 10~400%·용지 방향) / <strong>여</strong>백(페이지 가운데 맞춤) / <strong>머</strong>리글·바닥글(페이지 번호) / <strong>시</strong>트(인쇄 제목·눈금선)</td>
+              </tr>
+              <tr>
+                <td><strong>인쇄 제목 · 눈금선</strong></td>
+                <td>제목 행 반복은 [시트] 탭 <strong>인쇄 제목의 반복할 행</strong>. 눈금선은 [시트] 탭에서 <strong>체크해야</strong> 인쇄.</td>
+              </tr>
+              <tr>
+                <td><strong>페이지 나누기</strong></td>
+                <td><strong>자동 = 파선(점선)</strong>, <strong>수동 = 실선</strong>. 선을 드래그해서 조정 가능.</td>
+              </tr>
+              <tr>
+                <td><strong>바닥글 코드 · 미리 보기</strong></td>
+                <td><span class="code-chip">&amp;[페이지 번호]</span> 현재 쪽 / <span class="code-chip">&amp;[전체 페이지 수]</span> 전체 쪽. 인쇄 미리 보기에서 <strong>셀 내용 수정 불가</strong>(여백 조절은 가능).</td>
               </tr>
             </tbody>
           </table>
@@ -1419,11 +1460,130 @@
         hint: `연동된 피벗 테이블을 지웠을 때 피벗 차트가 사라지는지, 아니면 일반 차트로 남는지 떠올려 보세요.`,
         explanation: `원본 피벗 테이블을 삭제하더라도 피벗 차트는 삭제되지 않고 연결이 끊어진 '일반 차트'로 전환되어 유지됩니다.`,
         trapNote: `함정 포인트: 피벗 테이블 삭제 → 피벗 차트는 일반 차트로 전환됨 (삭제되지 않음!).`
+      },
+      {
+        id: `p1`,
+        topic: `print`,
+        topicLabel: `인쇄·페이지 설정`,
+        trapLabel: `페이지 설정 4개 탭 구분`,
+        stem: `다음 중 [페이지 설정] 대화상자의 탭과 설정할 수 있는 기능의 연결이 옳지 않은 것은?`,
+        options: [
+          `[머리글/바닥글] 탭 — 페이지 가운데 맞춤(가로·세로)`,
+          `[페이지] 탭 — 용지 방향, 확대/축소 배율`,
+          `[여백] 탭 — 위쪽·아래쪽·왼쪽·오른쪽 여백`,
+          `[시트] 탭 — 인쇄 제목, 눈금선, 행/열 머리글`
+        ],
+        answerIndex: 0,
+        hint: `탭 이름은 '페·여·머·시'로 외웁니다. 종이의 남는 공간을 조정해 가운데로 맞추는 기능은 어느 탭에 어울릴까요?`,
+        explanation: `페이지 가운데 맞춤(가로·세로)은 [여백] 탭에서 지정합니다. [머리글/바닥글] 탭에서는 페이지 번호, 날짜처럼 매 쪽의 위아래에 들어갈 내용을 지정합니다.`,
+        trapNote: `함정 포인트: 페이지(배율·용지 방향) / 여백(가운데 맞춤) / 머리글·바닥글(페이지 번호) / 시트(인쇄 제목·눈금선)!`
+      },
+      {
+        id: `p2`,
+        topic: `print`,
+        topicLabel: `인쇄·페이지 설정`,
+        trapLabel: `확대/축소 배율 10~400%`,
+        stem: `다음 중 [페이지 설정] 대화상자의 [페이지] 탭에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `용지 방향을 세로 또는 가로로 지정할 수 있다.`,
+          `자동 맞춤을 이용하면 지정한 페이지 수에 맞추어 인쇄 배율이 자동으로 조정된다.`,
+          `인쇄에 사용할 용지 크기를 선택할 수 있다.`,
+          `확대/축소 배율은 최소 50%에서 최대 200%까지만 지정할 수 있다.`
+        ],
+        answerIndex: 3,
+        hint: `인쇄 배율은 생각보다 범위가 넓습니다. 최솟값과 최댓값 숫자를 떠올려 보세요.`,
+        explanation: `확대/축소 배율은 최소 10%에서 최대 400%까지 지정할 수 있습니다. 자동 맞춤은 용지 너비와 용지 높이를 몇 페이지로 할지 정하면 배율을 알아서 조정하는 기능입니다.`,
+        trapNote: `함정 포인트: 인쇄 배율 = 10~400%! 최솟값과 최댓값을 정확히 외워야 합니다.`
+      },
+      {
+        id: `p3`,
+        topic: `print`,
+        topicLabel: `인쇄·페이지 설정`,
+        trapLabel: `눈금선·행/열 머리글 인쇄`,
+        stem: `다음 중 워크시트의 눈금선과 행/열 머리글 인쇄에 대한 설명으로 옳은 것은?`,
+        options: [
+          `[페이지 설정]의 [시트] 탭에서 '눈금선'에 체크해야 눈금선이 인쇄된다.`,
+          `눈금선은 화면에 보이면 별도의 설정 없이 자동으로 인쇄된다.`,
+          `행/열 머리글은 인쇄할 수 없다.`,
+          `눈금선 인쇄 여부는 [페이지 설정]의 [여백] 탭에서 지정한다.`
+        ],
+        answerIndex: 0,
+        hint: `화면에 보이는 회색 눈금선이 실제로 종이에도 나오는지 생각해 보세요.`,
+        explanation: `눈금선과 행/열 머리글은 기본적으로 인쇄되지 않습니다. [페이지 설정]의 [시트] 탭에서 '눈금선'과 '행/열 머리글'에 각각 체크해야 인쇄됩니다.`,
+        trapNote: `함정 포인트: 화면에 보이는 눈금선 ≠ 인쇄되는 눈금선! 인쇄하려면 [시트] 탭에서 체크해야 합니다.`
+      },
+      {
+        id: `p4`,
+        topic: `print`,
+        topicLabel: `인쇄·페이지 설정`,
+        trapLabel: `인쇄 제목 vs 머리글`,
+        stem: `여러 페이지로 인쇄되는 표에서 1행의 제목 행을 모든 페이지의 위쪽에 반복해서 인쇄하려고 할 때, 설정 방법으로 옳은 것은?`,
+        options: [
+          `[페이지 설정]의 [머리글/바닥글] 탭에서 머리글에 제목 행의 내용을 입력한다.`,
+          `[페이지 설정]의 [시트] 탭에서 인쇄 제목의 '반복할 행'에 $1:$1을 지정한다.`,
+          `[페이지 설정]의 [페이지] 탭에서 자동 맞춤의 용지 높이를 1로 지정한다.`,
+          `[페이지 설정]의 [시트] 탭에서 '행/열 머리글'에 체크한다.`
+        ],
+        answerIndex: 1,
+        hint: `'머리글'과 '인쇄 제목'은 서로 다른 기능입니다. 시트의 특정 행을 반복하는 기능은 무엇일까요?`,
+        explanation: `매 페이지에 같은 행을 반복해 인쇄하려면 [시트] 탭의 인쇄 제목에서 '반복할 행'을 지정합니다. 1행이면 $1:$1로 표시됩니다. '행/열 머리글'은 A, B, C와 1, 2, 3 같은 시트의 열 이름과 행 번호를 인쇄하는 옵션입니다.`,
+        trapNote: `함정 포인트: 제목 행 반복 = [시트] 탭의 인쇄 제목! 머리글에 입력하는 것이 아닙니다.`
+      },
+      {
+        id: `p5`,
+        topic: `print`,
+        topicLabel: `인쇄·페이지 설정`,
+        trapLabel: `자동 = 파선, 수동 = 실선`,
+        stem: `다음 중 [페이지 나누기 미리 보기]에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `자동으로 삽입된 페이지 나누기는 실선, 수동으로 삽입한 페이지 나누기는 파선으로 표시된다.`,
+          `페이지 구분선을 마우스로 드래그하여 페이지 나누기 위치를 조정할 수 있다.`,
+          `[페이지 나누기 미리 보기] 상태에서도 셀에 데이터를 입력하거나 편집할 수 있다.`,
+          `인쇄되는 영역은 밝게, 인쇄되지 않는 영역은 어둡게 표시된다.`
+        ],
+        answerIndex: 0,
+        hint: `엑셀이 자동으로 나눈 선과 사용자가 직접 넣은 선의 모양을 구분해 보세요.`,
+        explanation: `자동 페이지 나누기는 파선(점선), 수동 페이지 나누기는 실선으로 표시됩니다. 구분선은 드래그해서 옮길 수 있고, 자동 구분선을 옮기면 수동 페이지 나누기(실선)로 바뀝니다.`,
+        trapNote: `함정 포인트: 자동 = 파선(점선) / 수동 = 실선! 두 가지를 서로 바꾼 선지에 주의하세요.`
+      },
+      {
+        id: `p6`,
+        topic: `print`,
+        topicLabel: `인쇄·페이지 설정`,
+        trapLabel: `머리글/바닥글 코드`,
+        stem: `전체 5쪽인 문서의 두 번째 쪽 바닥글에 "2 / 5"가 인쇄되도록 하려고 할 때, 바닥글에 입력할 내용으로 옳은 것은?`,
+        options: [
+          `&[전체 페이지 수] / &[페이지 번호]`,
+          `&[페이지 번호] / &[시트 번호]`,
+          `&[페이지 번호] / &[전체 페이지 수]`,
+          `&[현재 쪽] / &[마지막 쪽]`
+        ],
+        answerIndex: 2,
+        hint: `앞의 2는 현재 쪽, 뒤의 5는 전체 쪽수입니다. 각각에 해당하는 코드를 순서대로 찾아보세요.`,
+        explanation: `&[페이지 번호]는 현재 쪽 번호, &[전체 페이지 수]는 문서의 전체 쪽수를 나타냅니다. 따라서 두 번째 쪽에는 2 / 5로 인쇄됩니다. 1번은 순서가 바뀌어 5 / 2로 인쇄됩니다.`,
+        trapNote: `함정 포인트: 코드는 '&[ ]' 모양이며, 앞뒤 순서를 바꾼 선지에 주의해야 합니다.`
+      },
+      {
+        id: `p7`,
+        topic: `print`,
+        topicLabel: `인쇄·페이지 설정`,
+        trapLabel: `인쇄 미리 보기에서 가능한 작업`,
+        stem: `다음 중 엑셀의 인쇄 미리 보기와 인쇄에 대한 설명으로 옳지 않은 것은?`,
+        options: [
+          `인쇄 미리 보기 화면에서 셀의 내용을 직접 수정할 수 있다.`,
+          `인쇄 미리 보기에서 여백을 표시한 후 여백 선을 드래그하여 여백을 조절할 수 있다.`,
+          `인쇄 영역을 설정하면 워크시트에서 지정한 범위만 인쇄할 수 있다.`,
+          `Ctrl + P를 누르면 인쇄 미리 보기와 인쇄 설정을 함께 확인할 수 있다.`
+        ],
+        answerIndex: 0,
+        hint: `미리 보기 화면에서는 모양만 확인하고 조절할 수 있습니다. 데이터 자체를 고치려면 어디로 돌아가야 할까요?`,
+        explanation: `인쇄 미리 보기에서는 셀 내용을 수정할 수 없으므로 워크시트로 돌아가서 고쳐야 합니다. 여백 조절은 미리 보기 화면에서도 가능합니다.`,
+        trapNote: `함정 포인트: 인쇄 미리 보기에서 여백 조절은 O, 셀 내용 수정은 X! 반면 페이지 나누기 미리 보기에서는 셀을 편집할 수 있습니다.`
       }
     ];
 
     const appState = {
-      topicFilter: `all`,       // 'all' | 'macro' | 'chart'
+      topicFilter: `all`,       // 'all' | 'macro' | 'chart' | 'print'
       mode: `quiz`,             // 'quiz' | 'retry'
       view: `quiz`,             // 'quiz' | 'result'
       currentIdx: 0,
@@ -1936,6 +2096,8 @@
       let macroCorrect = 0;
       let chartTotal = 0;
       let chartCorrect = 0;
+      let printTotal = 0;
+      let printCorrect = 0;
 
       for (let i = 0; i < list.length; i++) {
         const q = list[i];
@@ -1948,6 +2110,9 @@
         if (q.topic === `macro`) {
           macroTotal++;
           if (isCorrect) macroCorrect++;
+        } else if (q.topic === `print`) {
+          printTotal++;
+          if (isCorrect) printCorrect++;
         } else {
           chartTotal++;
           if (isCorrect) chartCorrect++;
@@ -1980,7 +2145,7 @@
       // Part Breakdown Bars
       const breakdownBox = document.getElementById(`res-breakdown-box`);
       if (breakdownBox) {
-        if (macroTotal === 0 && chartTotal === 0) {
+        if (macroTotal === 0 && chartTotal === 0 && printTotal === 0) {
           breakdownBox.classList.add(`is-hidden`);
         } else {
           breakdownBox.classList.remove(`is-hidden`);
@@ -1994,6 +2159,11 @@
           if (mFill) mFill.style.width = `${macroPct}%`;
           if (cLabel) cLabel.textContent = chartTotal > 0 ? `${chartCorrect} / ${chartTotal} (${chartPct}%)` : `해당 없음`;
           if (cFill) cFill.style.width = `${chartPct}%`;
+          const printPct = printTotal > 0 ? Math.round((printCorrect / printTotal) * 100) : 0;
+          const pLabel = document.getElementById(`bar-print-label`);
+          const pFill = document.getElementById(`bar-print-fill`);
+          if (pLabel) pLabel.textContent = printTotal > 0 ? `${printCorrect} / ${printTotal} (${printPct}%)` : `해당 없음`;
+          if (pFill) pFill.style.width = `${printPct}%`;
         }
       }
 
