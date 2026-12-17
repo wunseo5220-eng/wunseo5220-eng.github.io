@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
 <script>
-/* 열 때마다 처음부터 시작: 풀이 기록을 어디에도 저장하지 않음 */
+/* 들어올 때마다 새로 시작: 풀이 기록은 현재 탭에만 임시 저장(새로고침 시 유지, 탭을 닫으면 삭제) */
 (function(){
   if (window.notebookAppApi) return;
   var KEY = 'quiz-state:' + location.pathname;
-  try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch(e){} /* 예전 기록 삭제 */
-  /* 뒤로 가기로 돌아왔을 때 이전 화면이 남지 않도록 새로 불러오기 */
-  window.addEventListener('pageshow', function(e){ if (e.persisted) location.reload(); });
+  try { localStorage.removeItem(KEY); } catch(e){} /* 예전에 저장된 기록 삭제 */
   window.notebookAppApi = {
+    getAppState: function(){ try { var v = sessionStorage.getItem(KEY); return Promise.resolve(v ? JSON.parse(v) : null); } catch(e){ return Promise.resolve(null); } },
+    setAppState: function(s){ try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} return Promise.resolve(); },
     notifyAppReady: function(){},
     triggerFileDownload: function(o){
       try {
