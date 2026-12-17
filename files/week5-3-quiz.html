@@ -6,7 +6,7 @@
 /* 들어올 때마다 새로 시작: 풀이 기록은 현재 탭에만 임시 저장(새로고침 시 유지, 탭을 닫으면 삭제) */
 (function(){
   if (window.notebookAppApi) return;
-  var KEY = 'quiz-state:' + location.pathname;
+  var KEY = 'quiz-state:v2:' + location.pathname;
   try { localStorage.removeItem(KEY); } catch(e){} /* 예전에 저장된 기록 삭제 */
   window.notebookAppApi = {
     getAppState: function(){ try { var v = sessionStorage.getItem(KEY); return Promise.resolve(v ? JSON.parse(v) : null); } catch(e){ return Promise.resolve(null); } },
@@ -28,7 +28,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="handbook">
-  <title>컴활 2급 필기 · 핵심 개념 CBT 퀴즈</title>
+  <title>컴활 2급 필기 · 정보 보안 CBT 퀴즈</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -941,12 +941,12 @@
     <header>
       <div class="index-header">
         <span>컴퓨터활용능력 2급 필기 · 1과목 컴퓨터 일반</span>
-        <span class="index-header__meta">고빈도 CBT 기출 유형 16선 · 즉시 채점 &amp; 오답 재도전</span>
+        <span class="index-header__meta">고빈도 CBT 기출 유형 8선 · 즉시 채점 &amp; 오답 재도전</span>
       </div>
       <div class="hero-block" style="margin-top: var(--space-md);">
-        <h1>정보 보안 · 인터넷 네트워크 CBT 실전 퀴즈</h1>
+        <h1>정보 보안 CBT 실전 퀴즈</h1>
         <p class="hero-lede">
-          최신 출제 기준과 수업 핵심 요약(보안 3요소, 악성코드·해킹, 암호화·방화벽, IPv4/IPv6, 네트워크 장비, 주요 프로토콜)을 16문항으로 압축했습니다. 로그인 없이 바로 풀고, 힌트 확인 후 즉시 정답 근거와 오답 함정을 점검하세요.
+          최신 출제 기준과 수업 핵심 요약(보안 3요소, 악성코드·해킹, 방화벽, 암호화·디지털 서명)을 8문항으로 압축했습니다. 로그인 없이 바로 풀고, 힌트 확인 후 즉시 정답 근거와 오답 함정을 점검하세요.
         </p>
       </div>
     </header>
@@ -955,13 +955,13 @@
     <section class="figures-grid" aria-label="학습 진행 요약">
       <div class="inset figure-tile">
         <span class="figure-tile__label" id="fig-progress-label">풀이 진행</span>
-        <span class="figure-tile__value" id="fig-progress-val">0 / 16</span>
-        <span class="figure-tile__note" id="fig-progress-note">남은 문항 16개</span>
+        <span class="figure-tile__value" id="fig-progress-val">0 / 8</span>
+        <span class="figure-tile__note" id="fig-progress-note">남은 문항 8개</span>
       </div>
       <div class="inset figure-tile">
         <span class="figure-tile__label" id="fig-score-label">현재 예상 점수</span>
         <span class="figure-tile__value" id="fig-score-val">0점</span>
-        <span class="figure-tile__note" id="fig-score-note">필기 합격 기준 60점 (10문항 이상)</span>
+        <span class="figure-tile__note" id="fig-score-note">필기 합격 기준 60점 (5문항 이상)</span>
       </div>
       <div class="inset figure-tile">
         <span class="figure-tile__label" id="fig-wrong-label">오답 누적</span>
@@ -972,12 +972,6 @@
 
     <!-- Controls Bar -->
     <section class="controls-bar" aria-label="퀴즈 필터 및 보기 설정">
-      <div class="control-group" id="topic-filter-group">
-        <span class="control-group__label">출제 영역</span>
-        <button type="button" class="button button--active-filter" id="filter-all" onclick="setTopicFilter('all')">전체 16문항</button>
-        <button type="button" class="button button--secondary" id="filter-security" onclick="setTopicFilter('security')">정보 보안·악성코드 (8)</button>
-        <button type="button" class="button button--secondary" id="filter-network" onclick="setTopicFilter('network')">인터넷·네트워크 (8)</button>
-      </div>
       <div class="control-group">
         <button type="button" class="button button--secondary" id="toggle-view-btn" onclick="toggleViewMode()">전체 문항 펼쳐보기</button>
         <button type="button" class="button button--secondary" id="header-retry-btn" onclick="startRetryMode()" style="display: none;">오답 재도전</button>
@@ -989,7 +983,7 @@
     <main id="workspace-root"></main>
 
     <footer class="footer-note">
-      <span>자료 출처: 컴활 2급 필기 수업 PPT(보안·인터넷 네트워크), 1일 차 컴퓨터 일반 핵심 요약노트, 시나공 2027 기본서 기출 유형</span>
+      <span>자료 출처: 컴활 2급 필기 수업 PPT(보안), 1일 차 컴퓨터 일반 핵심 요약노트, 시나공 2027 기본서 기출 유형</span>
       <span>새로고침해도 이어서 풀 수 있지만, 창을 닫으면 처음부터 다시 시작합니다.</span>
     </footer>
   </div>
@@ -1132,142 +1126,6 @@
         answer: 2,
         hint: `공개키(비대칭키)는 알고리즘이 복잡하고 파일 크기가 커서 처리 속도가 어떤지 생각해 보세요. 또한 '암호화는 받는 사람 키, 서명은 보내는 사람 키' 원칙을 점검하세요!`,
         explanation: `공개키(비대칭키) 암호화 방식(대표: RSA)은 암호화 키와 복호화 키가 달라 키 분배가 용이하고 관리할 키 수가 적지만, 알고리즘이 복잡하여 비밀키(대칭키, 대표: DES·AES) 방식보다 암호화/복호화 속도가 느립니다. [핵심 정리] 메시지 암호화는 '수신자의 공개키'로 잠그고 '수신자의 개인키'로 풀며, 디지털 서명은 '송신자의 개인키'로 생성해 '송신자의 공개키'로 검증합니다.`
-      },
-      {
-        id: 9,
-        domain: `network`,
-        domainLabel: `IP 주소 체계`,
-        topicTag: `IPv6 특징 및 표기법`,
-        stem: `기존 IPv4의 주소 부족 문제를 해결하기 위해 개발된 차세대 주소 체계 'IPv6'에 대한 설명으로 옳지 않은 것은?`,
-        excerpt: ``,
-        options: [
-          `총 128비트로 구성되어 주소 개수가 거의 무제한에 가깝다.`,
-          `16비트씩 8개 부분으로 나뉘며 각 부분은 16진수로 표현한다.`,
-          `각 부분은 세미콜론(;)으로 구분하며, 연속된 0은 생략할 수 없다.`,
-          `자체 인증 및 암호화 기능을 포함하여 IPv4보다 보안성과 확장성이 뛰어나다.`
-        ],
-        answer: 2,
-        hint: `IPv4는 10진수·마침표(.)를 쓰고, IPv6는 16진수·콜론(:)을 씁니다. 또한 연속된 0은 특정 기호(::)로 생략할 수 있습니다.`,
-        explanation: `IPv6는 16비트씩 8부분, 총 128비트로 구성되며 각 부분은 16진수로 표현하고 세미콜론(;)이 아닌 콜론(:)으로 구분합니다. 또한 주소의 연속된 0은 콜론 두 개(::)를 이용해 생략 표기할 수 있습니다.`
-      },
-      {
-        id: 10,
-        domain: `network`,
-        domainLabel: `IP 주소 체계`,
-        topicTag: `IPv4 vs IPv6 비교`,
-        stem: `IPv4와 IPv6 주소 체계의 비교 설명으로 옳은 것은?`,
-        excerpt: ``,
-        options: [
-          `IPv4는 8비트씩 4부분 총 32비트로 구성되며, 각 부분은 0~255의 16진수로 표기한다.`,
-          `IPv6의 주소 형태는 유니캐스트, 멀티캐스트, 브로드캐스트 3종류로 분류된다.`,
-          `IPv6는 브로드캐스트 대신 가장 가까운 수신자에게 전달하는 애니캐스트(Anycast)를 지원한다.`,
-          `IPv4의 5개 클래스 중 소규모 통신망(최대 254개 호스트)에 주로 사용되는 것은 Class A이다.`
-        ],
-        answer: 2,
-        hint: `IPv4는 '유니·멀티·브로드캐스트', IPv6는 '유니·멀티·애니캐스트' 통신 방식을 지원합니다!`,
-        explanation: `IPv6는 불필요한 전체 전파를 유발하는 브로드캐스트를 없애고 유니캐스트, 멀티캐스트, 애니캐스트(Anycast) 3가지 통신 방식으로 분류합니다. [오답 구분] ① IPv4의 각 부분은 0~255의 '10진수'로 표기하며 마침표(.)로 구분합니다. ④ 소규모 통신망(254개 호스트)용은 Class C이며, Class A는 국가·대형 통신망용입니다.`
-      },
-      {
-        id: 11,
-        domain: `network`,
-        domainLabel: `네트워크 진단`,
-        topicTag: `MAC 주소 · 진단 명령어`,
-        stem: `명령 프롬프트(cmd)에서 현재 컴퓨터의 IP 주소, 서브넷 마스크, 기본 게이트웨이 및 랜카드의 물리적 주소(MAC 주소)를 확인하기 위해 사용하는 명령어는?`,
-        excerpt: ``,
-        options: [
-          `Ping`,
-          `Ipconfig`,
-          `Tracert`,
-          `Telnet`
-        ],
-        answer: 1,
-        hint: `IP 구성(Configuration) 정보를 조회하는 명령어입니다. Ping은 연결 테스트, Tracert는 목적지까지 거치는 경로 추적용입니다.`,
-        explanation: `Ipconfig(세부 정보는 ipconfig /all)는 현재 컴퓨터의 IP 주소, 서브넷 마스크, 기본 게이트웨이, 물리적 MAC 주소를 확인하는 명령어입니다. [오답 구분] ① Ping: 원격 컴퓨터가 네트워크에 정상 연결되어 작동하는지 점검 ③ Tracert: 목적지 IP까지 거치는 네트워크 경로·장비 수·지연 시간 추적 ④ Telnet: 원격 접속 서비스.`
-      },
-      {
-        id: 12,
-        domain: `network`,
-        domainLabel: `네트워크 장비`,
-        topicTag: `리피터 · 브리지 · 허브`,
-        stem: `디지털 통신 선로에서 거리가 증가할수록 감쇠하여 약해진 신호를 수신한 뒤, 이를 재생시키거나 출력 전압을 높여 장거리로 전송하는 중계 장치는?`,
-        excerpt: ``,
-        options: [
-          `게이트웨이(Gateway)`,
-          `브리지(Bridge)`,
-          `리피터(Repeater)`,
-          `더미 허브(Dummy Hub)`
-        ],
-        answer: 2,
-        hint: `약해진 신호를 다시 반복(Repeat)해서 세게 쏘아주는 신호 증폭 장치입니다!`,
-        explanation: `리피터(Repeater)는 감쇠하는 디지털 신호의 장거리 전송을 위해 수신한 신호를 재생·증폭해 전달하는 장비입니다. [오답 구분] ② 브리지: 같은 프로토콜을 쓰는 두 LAN을 연결하고 네트워크 분할을 통해 트래픽을 감소시킴 ④ 더미 허브: 여러 대의 컴퓨터를 성형 구조로 단순 연결하는 장치(스위칭 허브는 흐름 제어 기능 포함).`
-      },
-      {
-        id: 13,
-        domain: `network`,
-        domainLabel: `네트워크 장비`,
-        topicTag: `라우터 vs 게이트웨이`,
-        stem: `인터넷 접속 시 필수적인 장비로 패킷의 주소를 해석해 최적의 전송 경로를 결정하는 장치(A)와, 서로 다른 네트워크(프로토콜) 간에 데이터를 주고받기 위한 출입구 역할을 하는 장치(B)가 바르게 짝지어진 것은?`,
-        excerpt: ``,
-        options: [
-          `A: 라우터(Router) — B: 게이트웨이(Gateway)`,
-          `A: 게이트웨이(Gateway) — B: 라우터(Router)`,
-          `A: 브리지(Bridge) — B: 리피터(Repeater)`,
-          `A: NIC(랜카드) — B: 스위칭 허브(Switching Hub)`
-        ],
-        answer: 0,
-        hint: `'최적 경로 탐색 = 라우터(Router), 서로 다른 네트워크 관문·프로토콜 변환 = 게이트웨이(Gateway)' 공식을 떠올려 보세요!`,
-        explanation: `라우터(Router)는 인터넷 연결에 반드시 필요한 장비로 최적의 경로를 설정(라우팅)하여 데이터를 전송하고 흐름을 제어합니다. 게이트웨이(Gateway)는 주로 LAN에서 다른 프로토콜·체계의 네트워크와 데이터를 주고받기 위한 관문(출입구) 역할을 합니다.`
-      },
-      {
-        id: 14,
-        domain: `network`,
-        domainLabel: `통신 프로토콜`,
-        topicTag: `TCP/IP 계층과 역할`,
-        stem: `인터넷 표준 프로토콜인 TCP/IP에 대한 설명으로 옳지 않은 것은?`,
-        excerpt: ``,
-        options: [
-          `서로 다른 기종의 컴퓨터들이 인터넷을 통해 데이터를 주고받을 수 있도록 하는 표준 프로토콜이다.`,
-          `TCP는 전송 계층 프로토콜로, 메시지를 패킷 단위로 분할하고 흐름 제어와 에러 유무를 검사한다.`,
-          `IP는 네트워크 계층 프로토콜로, 패킷의 주소를 해석하고 최적의 전송 경로를 결정하여 전달한다.`,
-          `IP는 데이터의 신뢰성을 보장하기 위해 패킷의 순서 제어와 오류 재전송을 전담하는 프로토콜이다.`
-        ],
-        answer: 3,
-        hint: `TCP(전송 계층)는 패킷 분할·에러 검사·신뢰성 보장을 맡고, IP(네트워크 계층)는 주소 해석·경로 결정을 맡습니다.`,
-        explanation: `패킷의 분할·재조립, 흐름 제어, 에러 유무 검사를 통해 데이터 전송의 신뢰성을 보장하는 역할은 IP가 아니라 전송 계층의 TCP(Transmission Control Protocol)가 담당합니다. IP는 비연결형 프로토콜로 주소 지정과 라우팅(경로 결정)을 수행합니다.`
-      },
-      {
-        id: 15,
-        domain: `network`,
-        domainLabel: `인터넷 서비스`,
-        topicTag: `DNS · URL · HTTP · ARP`,
-        stem: `사람이 읽기 쉬운 문자 형태의 도메인 네임(예: www.korcham.net)을 컴퓨터가 인식하는 숫자 형태의 IP 주소로 변환해 주는 시스템은?`,
-        excerpt: ``,
-        options: [
-          `URL (Uniform Resource Locator)`,
-          `HTTP (HyperText Transfer Protocol)`,
-          `DNS (Domain Name System)`,
-          `ARP (Address Resolution Protocol)`
-        ],
-        answer: 2,
-        hint: `도메인 이름(Domain Name)을 숫자 IP 주소로 바꿔주는 인터넷의 전화번호부 같은 시스템입니다.`,
-        explanation: `DNS(Domain Name System)는 문자 형태의 도메인 네임을 컴퓨터가 처리할 수 있는 숫자로 된 IP 주소로 변환해 주는 시스템입니다. [오답 구분] ① URL: 인터넷상 자원의 위치와 서비스 종류(http, ftp 등)를 나타내는 주소 ② HTTP: 웹 하이퍼텍스트 문서 전송 규약 ④ ARP: IP 주소를 이용해 물리적인 이더넷(MAC) 주소를 찾아주는 프로토콜.`
-      },
-      {
-        id: 16,
-        domain: `network`,
-        domainLabel: `전자우편 프로토콜`,
-        topicTag: `SMTP · POP3 · IMAP · MIME`,
-        stem: `전자우편(E-Mail) 서비스와 관련된 주요 프로토콜의 연결이 옳지 않은 것은?`,
-        excerpt: ``,
-        options: [
-          `SMTP: 작성한 메일을 상대방 메일 서버로 전송(발송)할 때 사용하는 프로토콜`,
-          `POP3: 메일 서버에 도착한 메일을 사용자 컴퓨터로 다운로드(수신)할 때 사용하는 프로토콜`,
-          `MIME: 기본 7비트 ASCII 문자 외에 그림·동영상 등 멀티미디어 파일을 첨부해 송수신할 수 있도록 해주는 프로토콜`,
-          `IMAP: 원격 컴퓨터와 파일 전송(업로드/다운로드)을 고속으로 처리하기 위한 파일 전송 전용 프로토콜`
-        ],
-        answer: 3,
-        hint: `메일 발송은 SMTP, 수신(다운로드)은 POP3, 동기화 수신은 IMAP, 멀티미디어 첨부는 MIME입니다. 파일 전송 전용 프로토콜은 FTP입니다!`,
-        explanation: `IMAP은 메일 서버에 메일을 보관한 채 사용자 PC·스마트폰과 동기화하여 선택적으로 메일을 다운로드할 수 있는 전자우편 수신 프로토콜입니다. 원격 파일 전송(업로드/다운로드) 전용 프로토콜은 ④번이 설명한 FTP(File Transfer Protocol)입니다.`
       }
     ];
 
@@ -1295,9 +1153,6 @@
       }
       if (appState.filterTopic === `security`) {
         return QUESTIONS.filter(function(q) { return q.domain === `security`; });
-      }
-      if (appState.filterTopic === `network`) {
-        return QUESTIONS.filter(function(q) { return q.domain === `network`; });
       }
       return QUESTIONS.slice();
     }
@@ -1437,7 +1292,7 @@
         if (figProgressNote) figProgressNote.textContent = answered === total ? `모든 문항 풀이 완료` : `남은 문항 ${total - answered}개`;
         if (figScoreLabel) figScoreLabel.textContent = `현재 환산 점수`;
         if (figScoreVal) figScoreVal.textContent = `${score}점`;
-        if (figScoreNote) figScoreNote.textContent = score >= 60 ? `합격 기준(60점) 도달 (${correct}문항 정답)` : `필기 합격 기준 60점 (10문항 이상)`;
+        if (figScoreNote) figScoreNote.textContent = score >= 60 ? `합격 기준(60점) 도달 (${correct}문항 정답)` : `필기 합격 기준 60점 (5문항 이상)`;
         if (figWrongLabel) figWrongLabel.textContent = `오답 누적`;
         if (figWrongVal) figWrongVal.textContent = `${wrong}문항`;
         if (figWrongNote) figWrongNote.textContent = wrong > 0 ? `제출 후 틀린 문제만 재도전 가능` : `틀린 문제가 아직 없습니다`;
@@ -1621,7 +1476,7 @@
         root.innerHTML = `
           <div class="inset">
             <p style="margin:0 0 var(--space-sm) 0; font-weight:700;">표시할 문항이 없습니다.</p>
-            <button type="button" class="button" onclick="setTopicFilter('all')">전체 16문항 보기</button>
+            <button type="button" class="button" onclick="setTopicFilter('all')">전체 문항 보기</button>
           </div>
         `;
         return;
@@ -1738,26 +1593,22 @@
       const total = QUESTIONS.length;
       let answered = 0;
       let correct = 0;
-      let secTotal = 0;
-      let secCorrect = 0;
-      let netTotal = 0;
-      let netCorrect = 0;
+      const areas = {};   // 주제별 { total, correct }
       let hintsCount = 0;
       const wrongList = [];
 
       for (let i = 0; i < total; i++) {
         const q = QUESTIONS[i];
         if (appState.hintsOpened[q.id]) hintsCount++;
-        if (q.domain === `security`) secTotal++;
-        else netTotal++;
+        const area = areas[q.domainLabel] || (areas[q.domainLabel] = { total: 0, correct: 0 });
+        area.total++;
 
         const chosen = appState.answers[q.id];
         if (chosen !== undefined) {
           answered++;
           if (chosen === q.answer) {
             correct++;
-            if (q.domain === `security`) secCorrect++;
-            else netCorrect++;
+            area.correct++;
           } else {
             wrongList.push(q);
           }
@@ -1766,8 +1617,20 @@
 
       const score = Math.round((correct / total) * 100);
       const passed = score >= 60;
-      const secPct = secTotal > 0 ? Math.round((secCorrect / secTotal) * 100) : 0;
-      const netPct = netTotal > 0 ? Math.round((netCorrect / netTotal) * 100) : 0;
+      const areaRowsHtml = Object.keys(areas).map(function(name) {
+        const ar = areas[name];
+        const pct = Math.round((ar.correct / ar.total) * 100);
+        return `
+              <div class="domain-row">
+                <div class="domain-row__head">
+                  <span>${escapeHtml(name)}</span>
+                  <span class="domain-row__nums">${ar.correct} / ${ar.total}문항 (${pct}%)</span>
+                </div>
+                <div class="bar-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="bar-fill bar-fill--security" style="width: ${pct}%;"></div>
+                </div>
+              </div>`;
+      }).join(``);
       const unansweredCount = total - answered;
 
       // Retry summary if user completed a retry round
@@ -1817,7 +1680,7 @@
       if (wrongList.length === 0 && unansweredCount === 0) {
         wrongSectionHtml = `
           <div class="inset inset--positive">
-            <p style="margin:0 0 var(--space-xs) 0; font-weight:800;">완벽합니다! 16문항 모두 정답입니다.</p>
+            <p style="margin:0 0 var(--space-xs) 0; font-weight:800;">완벽합니다! ${total}문항 모두 정답입니다.</p>
             <p style="margin:0;">오답이 없어 바로 시험장에 들어가도 좋은 상태입니다. 필요 시 '처음부터 다시 풀기'로 복습할 수 있습니다.</p>
           </div>
         `;
@@ -1906,26 +1769,9 @@
           ${retrySummaryHtml}
 
           <div class="chart-panel">
-            <h2>영역별 성취도 진단</h2>
+            <h2>주제별 성취도 진단</h2>
             <div class="domain-bars">
-              <div class="domain-row">
-                <div class="domain-row__head">
-                  <span>1영역 · 정보 보안 &amp; 악성코드</span>
-                  <span class="domain-row__nums">${secCorrect} / ${secTotal}문항 (${secPct}%)</span>
-                </div>
-                <div class="bar-track" role="progressbar" aria-valuenow="${secPct}" aria-valuemin="0" aria-valuemax="100">
-                  <div class="bar-fill bar-fill--security" style="width: ${secPct}%;"></div>
-                </div>
-              </div>
-              <div class="domain-row">
-                <div class="domain-row__head">
-                  <span>2영역 · 인터넷 &amp; 네트워크</span>
-                  <span class="domain-row__nums">${netCorrect} / ${netTotal}문항 (${netPct}%)</span>
-                </div>
-                <div class="bar-track" role="progressbar" aria-valuenow="${netPct}" aria-valuemin="0" aria-valuemax="100">
-                  <div class="bar-fill bar-fill--network" style="width: ${netPct}%;"></div>
-                </div>
-              </div>
+              ${areaRowsHtml}
             </div>
           </div>
 
@@ -2210,7 +2056,7 @@
           if (saved && typeof saved === `object`) {
             if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
             if (saved.hintsOpened && typeof saved.hintsOpened === `object`) appState.hintsOpened = saved.hintsOpened;
-            if (saved.filterTopic === `all` || saved.filterTopic === `security` || saved.filterTopic === `network`) {
+            if (saved.filterTopic === `all`) {
               appState.filterTopic = saved.filterTopic;
             }
             if (saved.viewMode === `focus` || saved.viewMode === `list`) {
