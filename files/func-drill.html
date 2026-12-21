@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>컴활 2급 필기 함수 계산 드릴</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1d2433;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;line-height:1.6}
+header{background:#1f2d4d;color:#fff;padding:22px 20px 18px;text-align:center}
+header h1{margin:0;font-size:26px;font-weight:900}header h1 b{color:#ffe14d}
+header p{margin:6px 0 0;font-size:14.5px;opacity:.85}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid #1f2d4d;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700}
+.bar .cnt{font-size:15px}
+button{font:inherit;font-weight:800;border:2px solid #1f2d4d;border-radius:12px;padding:8px 18px;cursor:pointer;background:#fff;color:#1f2d4d}
+button.main{background:#1f2d4d;color:#fff}button:disabled{opacity:.4;cursor:default}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+.sec{margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.sec span{background:var(--c);color:#fff;border-radius:10px;padding:4px 14px;font-weight:900;font-size:18px}
+.sec small{color:#555;font-weight:700}
+.q{background:#fff;border-radius:16px;border:2px solid #dfe3ea;padding:16px 18px;margin-bottom:12px}
+.q .t{font-weight:800;font-size:16.5px;margin-bottom:10px;display:flex;gap:8px}
+.q .n{flex:none;background:var(--c);color:#fff;border-radius:8px;min-width:32px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.o{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:15.5px;border:2px solid transparent}
+.o:hover{background:#f3f5f9}
+.o input{margin-top:5px;accent-color:#1f2d4d;flex:none}
+.o.sel{background:#eef3ff;border-color:#b9cdf5}
+.done .o{cursor:default}.done .o:hover{background:none}
+.o.ok{background:#e6f6ea;border-color:#2b8a3e;font-weight:800}
+.o.bad{background:#fdecec;border-color:#e03131;text-decoration:line-through}
+.ex{display:none;margin-top:10px;background:#fff8e1;border-radius:10px;padding:9px 14px;font-size:14.5px;font-weight:600}
+.done .ex{display:block}
+.ex b{color:#1f2d4d}
+.q.wrong{border-color:#e03131}.q.right{border-color:#2b8a3e}
+#result{display:none;background:#fff;border:3px solid #1f2d4d;border-radius:20px;padding:20px;margin-top:18px;text-align:center}
+#result h2{margin:0 0 12px;font-size:24px}
+.sc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.sc div{background:#f4f6fa;border-radius:14px;padding:10px 14px;min-width:120px;font-weight:700;font-size:14px}
+.sc div b{display:block;font-size:24px;font-weight:900}
+.sc div.fail{background:#fdecec;color:#c92a2a}
+.verdict{margin-top:14px;font-size:20px;font-weight:900}
+.rule{margin-top:6px;font-size:13.5px;color:#555}
+.hidecorrect .q.right{display:none}
+.tb{width:100%;max-width:420px;border-collapse:separate;border-spacing:0;border:2px solid #1f2d4d;border-radius:12px;overflow:hidden;background:#fff;font-size:15px;margin:6px 0 4px}
+.tb th,.tb td{padding:5px 10px;text-align:center;border-bottom:1px solid #ddd;border-left:1px solid #ddd}
+.tb th{background:#ffe066;font-weight:900}.tb .rh{background:#f1f3f7;color:#555;font-weight:700;width:34px}
+.tb tr:last-child td{border-bottom:none}.tb th:first-child,.tb td:first-child{border-left:none}
+.tbwrap{background:#fff;border:2px dashed #1f2d4d;border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.tbwrap b{font-size:15px}
+</style></head><body>
+<header><h1>함수 결과 <b>계산 드릴</b></h1><p>"다음 수식의 결과는?" 31문항 · 보기만 보지 말고 직접 계산해 보세요</p></header>
+<div class="bar"><span class="cnt" id="cnt">0 / 31 풀이</span><button class="main" id="grade">채점하기</button><button id="onlywrong" style="display:none">틀린 문제만 보기</button><button id="reset">다시 풀기</button></div>
+<main><div id="result"></div><div id="list"></div></main>
+<script>
+const Q = [{"s": 0, "q": "=ROUND(3456.789, -2)의 결과는?", "o": ["3400", "3500", "3460", "3456.79"], "a": 2, "e": "자릿수 -2 → 십의 자리에서 반올림해 백의 자리까지 표시. 3456.789 → 십의 자리 5에서 올림 → 3500"}, {"s": 0, "q": "=ROUNDUP(12.341, 1)의 결과는?", "o": ["12.4", "12.35", "13", "12.3"], "a": 1, "e": "ROUNDUP은 무조건 올림. 소수 첫째 자리까지 표시하므로 12.341 → 12.4"}, {"s": 0, "q": "=ROUNDDOWN(-3.78, 0)의 결과는?", "o": ["-3.7", "-3.8", "-4", "-3"], "a": 4, "e": "ROUNDDOWN은 0 쪽으로 버림(부호와 상관없이 숫자만 잘라냄). -3.78 → -3"}, {"s": 0, "q": "=INT(-7.2)의 결과는?", "o": ["-7", "-7.2", "-8", "7"], "a": 3, "e": "INT는 그 수보다 크지 않은 가장 큰 정수(더 작은 쪽으로 내림). -7.2 → -8  ※ TRUNC(-7.2)는 -7"}, {"s": 0, "q": "=TRUNC(8.97, 1)의 결과는?", "o": ["9", "8.9", "9.0", "8.97"], "a": 2, "e": "TRUNC는 지정한 자릿수 아래를 그냥 잘라냄(반올림 X). 소수 첫째 자리까지 → 8.9"}, {"s": 1, "q": "=MOD(-7, 3)의 결과는?", "o": ["2", "-2", "-1", "1"], "a": 1, "e": "엑셀의 MOD 결과는 나누는 수(3)와 부호가 같다. -7 = 3×(-3) + 2 → 나머지 2"}, {"s": 1, "q": "=QUOTIENT(17, 5) * MOD(17, 5)의 결과는?", "o": ["10", "15", "3.4", "6"], "a": 4, "e": "QUOTIENT(17,5) = 몫 3, MOD(17,5) = 나머지 2 → 3 × 2 = 6"}, {"s": 1, "q": "=SQRT(16) + FACT(3)의 결과는?", "o": ["19", "7", "10", "22"], "a": 3, "e": "SQRT(16) = 4(제곱근), FACT(3) = 3×2×1 = 6(팩토리얼) → 4 + 6 = 10"}, {"s": 2, "q": "=MID(\"2026-12-20\", 6, 2)의 결과는?", "o": ["-1", "12", "20", "26"], "a": 2, "e": "6번째 글자부터 2글자. 2·0·2·6·-·1·2 → 6번째는 '1', 2글자 → \"12\""}, {"s": 2, "q": "=LEFT(\"Microsoft\", LEN(\"Micro\"))의 결과는?", "o": ["Micro", "soft", "Microsoft", "M"], "a": 1, "e": "LEN(\"Micro\") = 5 → LEFT(\"Microsoft\", 5) = \"Micro\""}, {"s": 2, "q": "=PROPER(\"hello WORLD\")의 결과는?", "o": ["Hello world", "HELLO WORLD", "hello world", "Hello World"], "a": 4, "e": "PROPER는 각 단어의 첫 글자만 대문자, 나머지는 소문자로 → \"Hello World\"  (UPPER: 모두 대문자, LOWER: 모두 소문자)"}, {"s": 2, "q": "=REPLACE(\"ABCDEF\", 2, 3, \"*\")의 결과는?", "o": ["AB*F", "*DEF", "A*EF", "A***EF"], "a": 3, "e": "2번째 글자부터 3글자(B, C, D)를 \"*\" 하나로 바꿈 → \"A*EF\""}, {"s": 2, "q": "=TRIM(\"  컴활   2급  \") & \"합격\"의 결과는?", "o": ["컴활2급합격", "컴활 2급합격", "컴활 2급 합격", "  컴활   2급  합격"], "a": 2, "e": "TRIM은 앞뒤 공백을 지우고, 단어 사이 공백은 하나만 남김 → \"컴활 2급\". &로 연결 → \"컴활 2급합격\""}, {"s": 2, "q": "=FIND(\"e\", \"Excel\") + SEARCH(\"e\", \"Excel\")의 결과는?", "o": ["5", "8", "#VALUE!", "2"], "a": 1, "e": "FIND는 대·소문자 구분 → 소문자 e는 4번째 = 4. SEARCH는 구분 안 함 → 맨 앞 E = 1. 4 + 1 = 5"}, {"s": 3, "q": "2026-12-20은 일요일이다. =WEEKDAY(\"2026-12-20\", 2)의 결과는?", "o": ["1", "0", "6", "7"], "a": 4, "e": "유형 2는 월요일=1 ~ 일요일=7 → 7  (유형 1(생략 시): 일요일=1 ~ 토요일=7)"}, {"s": 3, "q": "=DATE(2026, 12, 20) - DATE(2026, 12, 1)의 결과는?", "o": ["21", "2026-12-19", "19", "20"], "a": 3, "e": "날짜는 일련번호(숫자)라 빼면 일수 차이가 나옴 → 20 - 1 = 19"}, {"s": 3, "q": "=EDATE(\"2026-01-31\", 1)의 결과는? (날짜 형식으로 표시)", "o": ["2026-03-03", "2026-02-28", "2026-03-01", "2026-02-31"], "a": 2, "e": "EDATE는 몇 개월 뒤 같은 날짜. 2월에는 31일이 없으므로 그 달의 마지막 날 → 2026-02-28"}, {"s": 3, "q": "=MONTH(DATE(2026, 13, 1))의 결과는?", "o": ["1", "12", "#NUM!", "13"], "a": 1, "e": "DATE에서 13월은 다음 해 1월로 넘어감 → DATE(2026,13,1) = 2027-01-01 → MONTH = 1"}, {"s": 4, "q": "[표]에서 =COUNTIF(C2:C6, \">=80\")의 결과는?", "o": ["4", "245", "2", "3"], "a": 4, "e": "점수 80, 95, 70, 60, 90 중 80 이상 → 80, 95, 90 → 3개"}, {"s": 4, "q": "[표]에서 =SUMIF(B2:B6, 1, C2:C6)의 결과는?", "o": ["395", "3", "240", "155"], "a": 3, "e": "반이 1인 사람(김가 80, 박다 70, 정마 90)의 점수 합 → 240"}, {"s": 4, "q": "[표]에서 =COUNTIFS(B2:B6, 1, C2:C6, \">=80\")의 결과는?", "o": ["1", "2", "3", "4"], "a": 2, "e": "반이 1이면서 점수 80 이상 → 김가(80), 정마(90) → 2명"}, {"s": 4, "q": "[표]에서 =LARGE(C2:C6, 2)의 결과는?", "o": ["90", "80", "70", "95"], "a": 1, "e": "LARGE(범위, 2) = 두 번째로 큰 값. 95 > 90 → 90  (SMALL은 작은 쪽부터)"}, {"s": 4, "q": "[표]에서 =RANK.EQ(C4, C2:C6)의 결과는?", "o": ["5", "2", "3", "4"], "a": 4, "e": "C4 = 70(박다). 순위 방식 생략 = 내림차순(큰 값이 1등): 95, 90, 80, 70, 60 → 4등"}, {"s": 4, "q": "[표]에서 =MEDIAN(C2:C6)의 결과는?", "o": ["70", "79", "80", "90"], "a": 3, "e": "MEDIAN은 크기순 가운데 값. 60, 70, 80, 90, 95 → 가운데 80  (AVERAGE는 79)"}, {"s": 5, "q": "[표]에서 =INDEX(A2:D6, 3, 1)의 결과는?", "o": ["이나", "박다", "최라", "70"], "a": 2, "e": "범위 A2:D6의 3번째 행(4행), 1번째 열(A열) → 박다"}, {"s": 5, "q": "[표]에서 =MATCH(90, C2:C6, 0)의 결과는?", "o": ["5", "90", "3", "4"], "a": 1, "e": "MATCH는 위치(몇 번째)를 돌려줌. 80, 95, 70, 60, 90 중 90은 5번째 → 5"}, {"s": 5, "q": "[표]에서 =VLOOKUP(\"최라\", A2:D6, 3, FALSE)의 결과는?", "o": ["0", "#N/A", "2", "60"], "a": 4, "e": "첫 열(A열)에서 \"최라\"를 정확히 찾아 3번째 열(C열 점수) → 60"}, {"s": 5, "q": "2026-12-20은 일요일이다. =CHOOSE(WEEKDAY(\"2026-12-20\"), \"일\", \"월\", \"화\", \"수\", \"목\", \"금\", \"토\")의 결과는?", "o": ["토", "#VALUE!", "일", "월"], "a": 3, "e": "WEEKDAY 유형 생략(1) → 일요일 = 1 → CHOOSE의 1번째 값 \"일\""}, {"s": 6, "q": "[표]에서 =IF(OR(C3>=90, D3=0), \"우수\", \"보통\")의 결과는?", "o": ["FALSE", "우수", "보통", "TRUE"], "a": 2, "e": "3행 이나: 점수 95 → C3>=90 참. OR는 하나만 참이어도 참 → \"우수\""}, {"s": 6, "q": "[표]에서 =IFERROR(VLOOKUP(\"한빛\", A2:D6, 3, 0), \"없음\")의 결과는?", "o": ["없음", "한빛", "0", "#N/A"], "a": 1, "e": "표에 \"한빛\"이 없어 VLOOKUP이 #N/A 오류 → IFERROR가 오류 대신 \"없음\" 표시"}, {"s": 6, "q": "[표]에서 =IF(AND(C2>=80, D2>=1), \"A\", IF(C2>=80, \"B\", \"C\"))의 결과는?", "o": ["C", "FALSE", "A", "B"], "a": 4, "e": "2행 김가: 점수 80, 결석 0 → AND(참, 거짓) = 거짓 → 안쪽 IF: C2>=80 참 → \"B\""}];
+const SEC = [{"n": "반올림·자르기 함수", "c": "#1c7ed6", "t": false}, {"n": "수학 함수", "c": "#0ca678", "t": false}, {"n": "문자열 함수", "c": "#e8590c", "t": false}, {"n": "날짜 함수", "c": "#7048e8", "t": false}, {"n": "통계·조건 함수", "c": "#c2255c", "t": true}, {"n": "찾기·참조 함수", "c": "#2b8a3e", "t": true}, {"n": "논리·오류 함수", "c": "#f08c00", "t": true}];
+const KEY = "func-drill-v1";
+const TOTAL = Q.length;
+let st = {ans:{}, done:false};
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v) st = v; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const list = document.getElementById("list");
+const N = ["①","②","③","④"];
+const ROWS = [["이름","반","점수","결석"],["김가",1,80,0],["이나",2,95,2],["박다",1,70,1],["최라",2,60,0],["정마",1,90,3]];
+function table(){
+  const w = document.createElement("div"); w.className = "tbwrap";
+  const t = document.createElement("b"); t.textContent = "[표] 아래 문제는 이 표를 보고 계산하세요"; w.appendChild(t);
+  const tb = document.createElement("table"); tb.className = "tb";
+  const th = document.createElement("thead"); const hr = document.createElement("tr");
+  ["", "A", "B", "C", "D"].forEach(x => { const c = document.createElement("th"); c.scope = "col"; c.textContent = x; hr.appendChild(c); });
+  th.appendChild(hr); tb.appendChild(th);
+  const bd = document.createElement("tbody");
+  ROWS.forEach((r, i) => { const tr = document.createElement("tr"); const h = document.createElement("th"); h.scope = "row"; h.className = "rh"; h.textContent = i + 1; tr.appendChild(h);
+    r.forEach(v => { const c = document.createElement("td"); c.textContent = v; if (i === 0) c.style.fontWeight = "800"; tr.appendChild(c); }); bd.appendChild(tr); });
+  tb.appendChild(bd); w.appendChild(tb); return w;
+}
+function render(){
+  list.innerHTML = "";
+  let last = -1, no = 0;
+  Q.forEach((q, i) => {
+    if (q.s !== last) {
+      last = q.s;
+      const h = document.createElement("div"); h.className = "sec"; h.style.setProperty("--c", SEC[q.s].c);
+      h.innerHTML = "<span></span>"; h.querySelector("span").textContent = SEC[q.s].n;
+      list.appendChild(h);
+      if (SEC[q.s].t) list.appendChild(table());
+    }
+    no++;
+    const d = document.createElement("div"); d.className = "q"; d.style.setProperty("--c", SEC[q.s].c);
+    const t = document.createElement("div"); t.className = "t";
+    const n = document.createElement("span"); n.className = "n"; n.textContent = no;
+    const tx = document.createElement("span"); tx.textContent = q.q;
+    t.append(n, tx); d.appendChild(t);
+    q.o.forEach((o, j) => {
+      const l = document.createElement("label"); l.className = "o";
+      const r = document.createElement("input"); r.type = "radio"; r.name = "q" + i; r.disabled = st.done;
+      r.checked = st.ans[i] === j + 1;
+      r.addEventListener("change", () => { st.ans[i] = j + 1; save(); render(); });
+      const s = document.createElement("span"); s.textContent = N[j] + " " + o;
+      l.append(r, s);
+      if (st.ans[i] === j + 1) l.classList.add("sel");
+      if (st.done) { if (q.a === j + 1) l.classList.add("ok"); else if (st.ans[i] === j + 1) l.classList.add("bad"); }
+      d.appendChild(l);
+    });
+    const ex = document.createElement("div"); ex.className = "ex";
+    const b = document.createElement("b"); b.textContent = "정답 " + N[q.a - 1] + "  ";
+    ex.append(b, document.createTextNode(q.e)); d.appendChild(ex);
+    if (st.done) { d.classList.add("done", st.ans[i] === q.a ? "right" : "wrong"); }
+    list.appendChild(d);
+  });
+  document.getElementById("cnt").textContent = Object.keys(st.ans).length + " / " + TOTAL + " 풀이";
+  document.getElementById("grade").disabled = st.done;
+  document.getElementById("onlywrong").style.display = st.done ? "" : "none";
+  showResult();
+}
+function showResult(){
+  const box = document.getElementById("result");
+  if (!st.done) { box.style.display = "none"; return; }
+  const per = SEC.map(() => [0, 0]); let ok = 0;
+  Q.forEach((q, i) => { per[q.s][1]++; if (st.ans[i] === q.a) { per[q.s][0]++; ok++; } });
+  box.style.display = "block";
+  box.innerHTML = "";
+  const h = document.createElement("h2"); h.textContent = "채점 결과: " + ok + " / " + TOTAL + "문항"; box.appendChild(h);
+  const sc = document.createElement("div"); sc.className = "sc";
+  SEC.forEach((s, k) => { const c = document.createElement("div"); if (per[k][0] < per[k][1] / 2) c.className = "fail";
+    c.textContent = s.n; const b = document.createElement("b"); b.textContent = per[k][0] + " / " + per[k][1]; c.appendChild(b); sc.appendChild(c); });
+  box.appendChild(sc);
+  const v = document.createElement("div"); v.className = "rule"; v.textContent = "빨간 칸은 절반 이상 틀린 유형이에요. 해설의 계산 과정을 보고 다시 풀어 보세요."; box.appendChild(v);
+}
+document.getElementById("grade").onclick = () => {
+  const left = TOTAL - Object.keys(st.ans).length;
+  if (left > 0 && !confirm("아직 " + left + "문항을 풀지 않았어요. 그래도 채점할까요?")) return;
+  st.done = true; save(); render(); window.scrollTo({top: 0, behavior: "smooth"});
+};
+document.getElementById("reset").onclick = () => {
+  if (!confirm("답을 모두 지우고 처음부터 다시 풀까요?")) return;
+  st = {ans:{}, done:false}; save(); document.body.classList.remove("hidecorrect");
+  document.getElementById("onlywrong").textContent = "틀린 문제만 보기"; render(); window.scrollTo({top: 0});
+};
+document.getElementById("onlywrong").onclick = (e) => {
+  const on = document.body.classList.toggle("hidecorrect");
+  e.target.textContent = on ? "전체 문제 보기" : "틀린 문제만 보기";
+};
+render();
+</script></body></html>
