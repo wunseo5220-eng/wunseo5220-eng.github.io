@@ -47,8 +47,8 @@ const Q = [{"s": 0, "q": "다음 중 한글 Windows 10의 바로 가기 키에 �
 const SEC = [{n:"1과목 · 컴퓨터 일반",c:"#1c7ed6"},{n:"2과목 · 스프레드시트 일반",c:"#2b8a3e"}];
 const KEY = "final-mock2-v2";
 let st = {ans:{}, done:false};
-try { const v = JSON.parse(localStorage.getItem(KEY)); if (v) st = v; } catch(e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+try { localStorage.removeItem(KEY); } catch(e) {}  // 접속할 때마다 새로 시작 (예전에 저장된 답도 지움)
+const save = () => {};
 const list = document.getElementById("list");
 const N = ["①","②","③","④"];
 function render(){
