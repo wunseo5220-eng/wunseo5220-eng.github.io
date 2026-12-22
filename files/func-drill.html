@@ -54,8 +54,8 @@ const SEC = [{"n": "반올림·자르기 함수", "c": "#1c7ed6", "t": false}, {
 const KEY = "func-drill-v1";
 const TOTAL = Q.length;
 let st = {ans:{}, done:false};
-try { const v = JSON.parse(localStorage.getItem(KEY)); if (v) st = v; } catch(e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+try { localStorage.removeItem(KEY); } catch(e) {}  // 접속할 때마다 새로 시작 (예전에 저장된 답도 지움)
+const save = () => {};
 const list = document.getElementById("list");
 const N = ["①","②","③","④"];
 const ROWS = [["이름","반","점수","결석"],["김가",1,80,0],["이나",2,95,2],["박다",1,70,1],["최라",2,60,0],["정마",1,90,3]];
